@@ -1,0 +1,4635 @@
+
+MDR_project.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         000018cd  08000000  08000000  00010000  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .mySegment    00000004  0801ff00  0801ff00  0002ff00  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  2 .data         000000c8  20000000  0801ff04  00030000  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  3 .bss          000003d0  200000c8  0801ffcc  000300c8  2**2
+                  ALLOC
+  4 .stack_dummy  00001000  20000498  20000498  000300c8  2**3
+                  CONTENTS, READONLY
+  5 .debug_info   0000bef1  00000000  00000000  000310c8  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  6 .debug_abbrev 0000272c  00000000  00000000  0003cfb9  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  7 .debug_loclists 000038d1  00000000  00000000  0003f6e5  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  8 .debug_aranges 00000c38  00000000  00000000  00042fb8  2**3
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  9 .debug_rnglists 00000901  00000000  00000000  00043bf0  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 10 .debug_line   00006f73  00000000  00000000  000444f1  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 11 .debug_str    000052a7  00000000  00000000  0004b464  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 12 .comment      00000045  00000000  00000000  0005070b  2**0
+                  CONTENTS, READONLY
+ 13 .ARM.attributes 0000002b  00000000  00000000  00050750  2**0
+                  CONTENTS, READONLY
+ 14 .debug_frame  00001960  00000000  00000000  0005077c  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 15 .debug_line_str 0000008c  00000000  00000000  000520dc  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+
+Disassembly of section .text:
+
+08000000 <__isr_vector>:
+ 8000000:	20008000 	.word	0x20008000
+ 8000004:	08001831 	.word	0x08001831
+ 8000008:	0800186d 	.word	0x0800186d
+ 800000c:	08000169 	.word	0x08000169
+ 8000010:	0800016b 	.word	0x0800016b
+ 8000014:	0800016d 	.word	0x0800016d
+ 8000018:	0800016f 	.word	0x0800016f
+	...
+ 800002c:	08000171 	.word	0x08000171
+ 8000030:	08000173 	.word	0x08000173
+ 8000034:	00000000 	.word	0x00000000
+ 8000038:	08000175 	.word	0x08000175
+ 800003c:	0800144d 	.word	0x0800144d
+ 8000040:	08000177 	.word	0x08000177
+ 8000044:	08000179 	.word	0x08000179
+ 8000048:	08001119 	.word	0x08001119
+	...
+ 8000054:	0800017b 	.word	0x0800017b
+ 8000058:	0800017d 	.word	0x0800017d
+ 800005c:	0800017f 	.word	0x0800017f
+ 8000060:	08000181 	.word	0x08000181
+ 8000064:	00000000 	.word	0x00000000
+ 8000068:	08000183 	.word	0x08000183
+ 800006c:	08000185 	.word	0x08000185
+ 8000070:	08000187 	.word	0x08000187
+ 8000074:	00000000 	.word	0x00000000
+ 8000078:	08000189 	.word	0x08000189
+ 800007c:	0800018b 	.word	0x0800018b
+ 8000080:	080014a1 	.word	0x080014a1
+ 8000084:	0800018d 	.word	0x0800018d
+ 8000088:	00000000 	.word	0x00000000
+ 800008c:	0800018f 	.word	0x0800018f
+ 8000090:	08000191 	.word	0x08000191
+	...
+ 80000ac:	08000193 	.word	0x08000193
+ 80000b0:	08000195 	.word	0x08000195
+ 80000b4:	08000197 	.word	0x08000197
+ 80000b8:	08000199 	.word	0x08000199
+ 80000bc:	0800019b 	.word	0x0800019b
+
+080000c0 <SystemCoreClockUpdate>:
+    uint32_t pll_mul;
+
+    /* Compute CPU_CLK frequency */
+
+    /* Determine CPU_C1 frequency */
+    if ((MDR_RST_CLK->CPU_CLOCK & (uint32_t)0x00000002) == (uint32_t)0x00000002)
+ 80000c0:	4b17      	ldr	r3, [pc, #92]	; (8000120 <SystemCoreClockUpdate+0x60>)
+ 80000c2:	68da      	ldr	r2, [r3, #12]
+    else
+    {
+        cpu_c1_freq = HSI_Value;
+    }
+
+    if ((MDR_RST_CLK->CPU_CLOCK & (uint32_t)0x00000001) == (uint32_t)0x00000001)
+ 80000c4:	68db      	ldr	r3, [r3, #12]
+ 80000c6:	f013 0f01 	tst.w	r3, #1
+ 80000ca:	4b16      	ldr	r3, [pc, #88]	; (8000124 <SystemCoreClockUpdate+0x64>)
+ 80000cc:	4a16      	ldr	r2, [pc, #88]	; (8000128 <SystemCoreClockUpdate+0x68>)
+ 80000ce:	bf08      	it	eq
+ 80000d0:	4613      	moveq	r3, r2
+    }
+
+    /* Determine CPU_C2 frequency */
+    cpu_c2_freq = cpu_c1_freq;
+
+    if ((MDR_RST_CLK->CPU_CLOCK & (uint32_t)0x00000004) == (uint32_t)0x00000004)
+ 80000d2:	4a13      	ldr	r2, [pc, #76]	; (8000120 <SystemCoreClockUpdate+0x60>)
+ 80000d4:	68d2      	ldr	r2, [r2, #12]
+ 80000d6:	f012 0f04 	tst.w	r2, #4
+ 80000da:	d005      	beq.n	80000e8 <SystemCoreClockUpdate+0x28>
+    {
+        /* Determine CPU PLL output frequency */
+        pll_mul = ((MDR_RST_CLK->PLL_CONTROL >> 8) & (uint32_t)0x0F) + 1;
+ 80000dc:	4a10      	ldr	r2, [pc, #64]	; (8000120 <SystemCoreClockUpdate+0x60>)
+ 80000de:	6852      	ldr	r2, [r2, #4]
+ 80000e0:	f3c2 2203 	ubfx	r2, r2, #8, #4
+        cpu_c2_freq *= pll_mul;
+ 80000e4:	fb02 3303 	mla	r3, r2, r3, r3
+    }
+
+    /*Select CPU_CLK from HSI, CPU_C3, LSE, LSI cases */
+    switch ((MDR_RST_CLK->CPU_CLOCK >> 8) & (uint32_t)0x03)
+ 80000e8:	4a0d      	ldr	r2, [pc, #52]	; (8000120 <SystemCoreClockUpdate+0x60>)
+ 80000ea:	68d2      	ldr	r2, [r2, #12]
+ 80000ec:	f3c2 2201 	ubfx	r2, r2, #8, #2
+ 80000f0:	2a01      	cmp	r2, #1
+ 80000f2:	d00a      	beq.n	800010a <SystemCoreClockUpdate+0x4a>
+ 80000f4:	2a02      	cmp	r2, #2
+ 80000f6:	d010      	beq.n	800011a <SystemCoreClockUpdate+0x5a>
+ 80000f8:	490b      	ldr	r1, [pc, #44]	; (8000128 <SystemCoreClockUpdate+0x68>)
+ 80000fa:	f649 4340 	movw	r3, #40000	; 0x9c40
+ 80000fe:	2a00      	cmp	r2, #0
+ 8000100:	bf08      	it	eq
+ 8000102:	460b      	moveq	r3, r1
+    {
+        case 0 :
+            /* HSI */
+            SystemCoreClock = HSI_Value;
+ 8000104:	4a09      	ldr	r2, [pc, #36]	; (800012c <SystemCoreClockUpdate+0x6c>)
+ 8000106:	6013      	str	r3, [r2, #0]
+        default : /* case 3 */
+            /* LSI */
+            SystemCoreClock = LSI_Value;
+            break;
+    }
+}
+ 8000108:	4770      	bx	lr
+            cpu_c3_freq = cpu_c2_freq / ((MDR_RST_CLK->CPU_CLOCK >> 4 & (uint32_t)0x0F) + 1);
+ 800010a:	4a05      	ldr	r2, [pc, #20]	; (8000120 <SystemCoreClockUpdate+0x60>)
+ 800010c:	68d2      	ldr	r2, [r2, #12]
+ 800010e:	f3c2 1203 	ubfx	r2, r2, #4, #4
+ 8000112:	3201      	adds	r2, #1
+ 8000114:	fbb3 f3f2 	udiv	r3, r3, r2
+            break;
+ 8000118:	e7f4      	b.n	8000104 <SystemCoreClockUpdate+0x44>
+    switch ((MDR_RST_CLK->CPU_CLOCK >> 8) & (uint32_t)0x03)
+ 800011a:	f44f 4300 	mov.w	r3, #32768	; 0x8000
+ 800011e:	e7f1      	b.n	8000104 <SystemCoreClockUpdate+0x44>
+ 8000120:	40020000 	.word	0x40020000
+ 8000124:	003d0900 	.word	0x003d0900
+ 8000128:	007a1200 	.word	0x007a1200
+ 800012c:	20000000 	.word	0x20000000
+
+08000130 <SystemInit>:
+  * @note   This function should be used only after reset.
+  * @param  None
+  * @retval None
+  */
+void SystemInit(void)
+{
+ 8000130:	b508      	push	{r3, lr}
+    /* Configure the Vector Table location address */
+    SCB->VTOR = (uint32_t) __VECTOR_TABLE_ADDRESS;
+ 8000132:	4a0a      	ldr	r2, [pc, #40]	; (800015c <SystemInit+0x2c>)
+ 8000134:	4b0a      	ldr	r3, [pc, #40]	; (8000160 <SystemInit+0x30>)
+ 8000136:	609a      	str	r2, [r3, #8]
+
+    /* Reset the RST clock configuration to the default reset state */
+
+    /* Reset all clock but RST_CLK bit */
+    MDR_RST_CLK->PER_CLOCK     = (uint32_t)0x00000010;
+ 8000138:	4b0a      	ldr	r3, [pc, #40]	; (8000164 <SystemInit+0x34>)
+ 800013a:	2210      	movs	r2, #16
+ 800013c:	61da      	str	r2, [r3, #28]
+
+    /* Reset CPU_CLOCK bits */
+    MDR_RST_CLK->CPU_CLOCK     = (uint32_t)0x00000000;
+ 800013e:	2200      	movs	r2, #0
+ 8000140:	60da      	str	r2, [r3, #12]
+
+    /* Reset PLL_CONTROL bits */
+    MDR_RST_CLK->PLL_CONTROL   = (uint32_t)0x00000000;
+ 8000142:	605a      	str	r2, [r3, #4]
+
+    /* Reset HSEON and HSEBYP bits */
+    MDR_RST_CLK->HS_CONTROL    = (uint32_t)0x00000000;
+ 8000144:	609a      	str	r2, [r3, #8]
+
+    /* Reset USB_CLOCK bits */
+    MDR_RST_CLK->USB_CLOCK     = (uint32_t)0x00000000;
+ 8000146:	611a      	str	r2, [r3, #16]
+
+    /* Reset ADC_MCO_CLOCK bits */
+    MDR_RST_CLK->ADC_MCO_CLOCK = (uint32_t)0x00000000;
+ 8000148:	615a      	str	r2, [r3, #20]
+
+    /* Reset RTC_CLOCK bits */
+    MDR_RST_CLK->RTC_CLOCK     = (uint32_t)0x00000000;
+ 800014a:	619a      	str	r2, [r3, #24]
+
+    /* Reset CAN_CLOCK bits */
+    MDR_RST_CLK->CAN_CLOCK     = (uint32_t)0x00000000;
+ 800014c:	621a      	str	r2, [r3, #32]
+
+    /* Reset TIM_CLOCK bits */
+    MDR_RST_CLK->TIM_CLOCK     = (uint32_t)0x00000000;
+ 800014e:	625a      	str	r2, [r3, #36]	; 0x24
+
+    /* Reset UART_CLOCK bits */
+    MDR_RST_CLK->UART_CLOCK    = (uint32_t)0x00000000;
+ 8000150:	629a      	str	r2, [r3, #40]	; 0x28
+
+    /* Reset SSP_CLOCK bits */
+    MDR_RST_CLK->SSP_CLOCK     = (uint32_t)0x00000000;
+ 8000152:	62da      	str	r2, [r3, #44]	; 0x2c
+
+    SystemCoreClockUpdate();
+ 8000154:	f7ff ffb4 	bl	80000c0 <SystemCoreClockUpdate>
+}
+ 8000158:	bd08      	pop	{r3, pc}
+ 800015a:	bf00      	nop
+ 800015c:	08000000 	.word	0x08000000
+ 8000160:	e000ed00 	.word	0xe000ed00
+ 8000164:	40020000 	.word	0x40020000
+
+08000168 <HardFault_Handler>:
+
+    /* Go to infinite loop when Hard Fault exception occurs */
+    while (1);
+
+#endif /* #if defined (_USE_DEBUG_UART_) */
+}
+ 8000168:	4770      	bx	lr
+
+0800016a <MemManage_Handler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void MemManage_Handler(void)
+{
+}
+ 800016a:	4770      	bx	lr
+
+0800016c <BusFault_Handler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void BusFault_Handler(void)
+{
+}
+ 800016c:	4770      	bx	lr
+
+0800016e <UsageFault_Handler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void UsageFault_Handler(void)
+{
+}
+ 800016e:	4770      	bx	lr
+
+08000170 <SVC_Handler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void SVC_Handler(void)
+{
+}
+ 8000170:	4770      	bx	lr
+
+08000172 <DebugMon_Handler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void DebugMon_Handler(void)
+{
+}
+ 8000172:	4770      	bx	lr
+
+08000174 <PendSV_Handler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void PendSV_Handler(void)
+{
+}
+ 8000174:	4770      	bx	lr
+
+08000176 <CAN1_IRQHandler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void CAN1_IRQHandler(void)
+{
+}
+ 8000176:	4770      	bx	lr
+
+08000178 <CAN2_IRQHandler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void CAN2_IRQHandler(void)
+{
+}
+ 8000178:	4770      	bx	lr
+
+0800017a <DMA_IRQHandler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void DMA_IRQHandler(void)
+{
+}
+ 800017a:	4770      	bx	lr
+
+0800017c <UART1_IRQHandler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void UART1_IRQHandler(void)
+{
+}
+ 800017c:	4770      	bx	lr
+
+0800017e <UART2_IRQHandler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void UART2_IRQHandler(void)
+{
+}
+ 800017e:	4770      	bx	lr
+
+08000180 <SSP1_IRQHandler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void SSP1_IRQHandler(void)
+{
+}
+ 8000180:	4770      	bx	lr
+
+08000182 <I2C_IRQHandler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void I2C_IRQHandler(void)
+{
+}
+ 8000182:	4770      	bx	lr
+
+08000184 <POWER_IRQHandler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void POWER_IRQHandler(void)
+{
+}
+ 8000184:	4770      	bx	lr
+
+08000186 <WWDG_IRQHandler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void WWDG_IRQHandler(void)
+{
+}
+ 8000186:	4770      	bx	lr
+
+08000188 <Timer1_IRQHandler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void Timer1_IRQHandler(void)
+{
+}
+ 8000188:	4770      	bx	lr
+
+0800018a <Timer2_IRQHandler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void Timer2_IRQHandler(void)
+{
+}
+ 800018a:	4770      	bx	lr
+
+0800018c <ADC_IRQHandler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void ADC_IRQHandler(void)
+{
+}
+ 800018c:	4770      	bx	lr
+
+0800018e <COMPARATOR_IRQHandler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void COMPARATOR_IRQHandler(void)
+{
+}
+ 800018e:	4770      	bx	lr
+
+08000190 <SSP2_IRQHandler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void SSP2_IRQHandler(void)
+{
+}
+ 8000190:	4770      	bx	lr
+
+08000192 <BACKUP_IRQHandler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void BACKUP_IRQHandler(void)
+{
+}
+ 8000192:	4770      	bx	lr
+
+08000194 <EXT_INT1_IRQHandler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void EXT_INT1_IRQHandler(void)
+{
+}
+ 8000194:	4770      	bx	lr
+
+08000196 <EXT_INT2_IRQHandler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void EXT_INT2_IRQHandler(void)
+{
+}
+ 8000196:	4770      	bx	lr
+
+08000198 <EXT_INT3_IRQHandler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void EXT_INT3_IRQHandler(void)
+{
+}
+ 8000198:	4770      	bx	lr
+
+0800019a <EXT_INT4_IRQHandler>:
+* Output         : None
+* Return         : None
+*******************************************************************************/
+__attribute__((weak)) void EXT_INT4_IRQHandler(void)
+{
+}
+ 800019a:	4770      	bx	lr
+
+0800019c <BKP_DUccMode>:
+
+    /* Check the parameters */
+    assert_param(IS_BKP_DUCC_MODE(DUccMode));
+
+    /* Clear BKP_REG0E[5:0] bits */
+    tmpreg  = MDR_BKP -> REG_0E & (uint32_t) (~DUcc_Mask);
+ 800019c:	4a04      	ldr	r2, [pc, #16]	; (80001b0 <BKP_DUccMode+0x14>)
+ 800019e:	6b93      	ldr	r3, [r2, #56]	; 0x38
+ 80001a0:	f023 033f 	bic.w	r3, r3, #63	; 0x3f
+
+    /* Set BKP_REG0E[5:0] bits according to DUcc mode */
+    tmpreg |= DUcc_Mask & DUccMode;
+ 80001a4:	f000 003f 	and.w	r0, r0, #63	; 0x3f
+ 80001a8:	4318      	orrs	r0, r3
+
+    MDR_BKP -> REG_0E = tmpreg;
+ 80001aa:	6390      	str	r0, [r2, #56]	; 0x38
+}
+ 80001ac:	4770      	bx	lr
+ 80001ae:	bf00      	nop
+ 80001b0:	400d8000 	.word	0x400d8000
+
+080001b4 <EEPROM_SetLatency>:
+{
+    /* Check the parameters */
+    assert_param(IS_EEPROM_LATENCY(EEPROM_Latency));
+
+    /* Set the new latency value */
+    MDR_EEPROM->CMD = EEPROM_Latency;
+ 80001b4:	4b01      	ldr	r3, [pc, #4]	; (80001bc <EEPROM_SetLatency+0x8>)
+ 80001b6:	6018      	str	r0, [r3, #0]
+}
+ 80001b8:	4770      	bx	lr
+ 80001ba:	bf00      	nop
+ 80001bc:	40018000 	.word	0x40018000
+
+080001c0 <RST_CLK_HSEconfig>:
+{
+    /* Check the parameters */
+    assert_param(IS_RST_CLK_HSE(RST_CLK_HSE));
+
+    /* Reset HSEON and HSEBYP bits before configuring the HSE */
+    MDR_RST_CLK->HS_CONTROL &= ~((uint32_t)(RST_CLK_HSE_ON | RST_CLK_HSE_Bypass));
+ 80001c0:	4a0a      	ldr	r2, [pc, #40]	; (80001ec <RST_CLK_HSEconfig+0x2c>)
+ 80001c2:	6893      	ldr	r3, [r2, #8]
+ 80001c4:	f023 0303 	bic.w	r3, r3, #3
+ 80001c8:	6093      	str	r3, [r2, #8]
+
+    /* Configure HSE (RCC_HSE_OFF is already covered by the code section above) */
+    switch (RST_CLK_HSE)
+ 80001ca:	2801      	cmp	r0, #1
+ 80001cc:	d002      	beq.n	80001d4 <RST_CLK_HSEconfig+0x14>
+ 80001ce:	2802      	cmp	r0, #2
+ 80001d0:	d006      	beq.n	80001e0 <RST_CLK_HSEconfig+0x20>
+ 80001d2:	4770      	bx	lr
+    {
+        case RST_CLK_HSE_ON:
+            /* Set HSEON bit */
+            MDR_RST_CLK->HS_CONTROL |= RST_CLK_HSE_ON;
+ 80001d4:	4a05      	ldr	r2, [pc, #20]	; (80001ec <RST_CLK_HSEconfig+0x2c>)
+ 80001d6:	6893      	ldr	r3, [r2, #8]
+ 80001d8:	f043 0301 	orr.w	r3, r3, #1
+ 80001dc:	6093      	str	r3, [r2, #8]
+            break;
+ 80001de:	4770      	bx	lr
+    
+        case RST_CLK_HSE_Bypass:
+            /* Set HSEBYP and HSEON bits */
+            MDR_RST_CLK->HS_CONTROL |= RST_CLK_HSE_ON | RST_CLK_HSE_Bypass;
+ 80001e0:	4a02      	ldr	r2, [pc, #8]	; (80001ec <RST_CLK_HSEconfig+0x2c>)
+ 80001e2:	6893      	ldr	r3, [r2, #8]
+ 80001e4:	f043 0303 	orr.w	r3, r3, #3
+ 80001e8:	6093      	str	r3, [r2, #8]
+            break;
+
+        default:
+            break;
+    }
+}
+ 80001ea:	4770      	bx	lr
+ 80001ec:	40020000 	.word	0x40020000
+
+080001f0 <RST_CLK_HSIcmd>:
+#endif
+    /* Check the parameters */
+    assert_param(IS_FUNCTIONAL_STATE(NewState));
+
+#if defined (USE_MDR32F9xI) || defined (USE_MDR32FG16S1QI)
+    *(__IO uint32_t *) HSION_BB = (uint32_t)NewState;
+ 80001f0:	4b01      	ldr	r3, [pc, #4]	; (80001f8 <RST_CLK_HSIcmd+0x8>)
+ 80001f2:	f8c3 07d8 	str.w	r0, [r3, #2008]	; 0x7d8
+        temp &= ~BKP_REG_0F_HSI_ON;
+    }
+    /* Configure REG_0F register with new value */
+    MDR_BKP->REG_0F = temp;
+#endif /* defined (USE_MDR32F1QI) */
+}
+ 80001f6:	4770      	bx	lr
+ 80001f8:	43b00000 	.word	0x43b00000
+
+080001fc <RST_CLK_CPU_PLLconfig>:
+    /* Check the parameters */
+    assert_param(IS_RST_CLK_CPU_PLL_SOURCE(RST_CLK_CPU_PLLsource));
+    assert_param(IS_RST_CLK_CPU_PLL_MUL(RST_CLK_CPU_PLLmul));
+
+    /* Select CPUPLL source */
+    temp = MDR_RST_CLK->CPU_CLOCK;
+ 80001fc:	4a0b      	ldr	r2, [pc, #44]	; (800022c <RST_CLK_CPU_PLLconfig+0x30>)
+ 80001fe:	68d3      	ldr	r3, [r2, #12]
+    /* Clear CPU_C1_SEL bits */
+    temp &= CPU_C1_SELclr;
+ 8000200:	f023 0303 	bic.w	r3, r3, #3
+    /* Set the CPU_C1_SEL bits */
+    temp |= RST_CLK_CPU_PLLsource;
+ 8000204:	4318      	orrs	r0, r3
+    /* Store the new value */MDR_RST_CLK->CPU_CLOCK = temp;
+ 8000206:	60d0      	str	r0, [r2, #12]
+
+    /* Set CPUPLL multiplier */
+    temp = MDR_RST_CLK->PLL_CONTROL;
+ 8000208:	6853      	ldr	r3, [r2, #4]
+    /* Clear PLLMUL[3:0] bits */
+    temp &= PLLCPUmulclr;
+ 800020a:	f423 6370 	bic.w	r3, r3, #3840	; 0xf00
+    /* Set the PLLMUL[3:0] bits */
+    temp |= (RST_CLK_CPU_PLLmul << PLLCPUMUL_OFFSET);
+ 800020e:	ea43 2301 	orr.w	r3, r3, r1, lsl #8
+    /* Store the new value */
+    MDR_RST_CLK->PLL_CONTROL = temp;
+ 8000212:	6053      	str	r3, [r2, #4]
+
+#if defined (USE_MDR32F9xI) || defined (USE_MDR32FG16S1QI)
+    if (*(__IO uint32_t *) PLLCPUON_BB)
+ 8000214:	4b06      	ldr	r3, [pc, #24]	; (8000230 <RST_CLK_CPU_PLLconfig+0x34>)
+ 8000216:	f8d3 3088 	ldr.w	r3, [r3, #136]	; 0x88
+ 800021a:	b133      	cbz	r3, 800022a <RST_CLK_CPU_PLLconfig+0x2e>
+    {
+        *(__IO uint32_t *) PLLCPURLD_BB = (uint32_t)0x01;
+ 800021c:	4b04      	ldr	r3, [pc, #16]	; (8000230 <RST_CLK_CPU_PLLconfig+0x34>)
+ 800021e:	2201      	movs	r2, #1
+ 8000220:	f8c3 208c 	str.w	r2, [r3, #140]	; 0x8c
+        *(__IO uint32_t *) PLLCPURLD_BB = (uint32_t)0x00;
+ 8000224:	2200      	movs	r2, #0
+ 8000226:	f8c3 208c 	str.w	r2, [r3, #140]	; 0x8c
+        MDR_RST_CLK->PLL_CONTROL = temp;
+        temp &= ~RST_CLK_PLL_CONTROL_PLL_CPU_RLD;
+        MDR_RST_CLK->PLL_CONTROL = temp;
+    }
+#endif
+}
+ 800022a:	4770      	bx	lr
+ 800022c:	40020000 	.word	0x40020000
+ 8000230:	42400000 	.word	0x42400000
+
+08000234 <RST_CLK_CPU_PLLuse>:
+#endif /* #if defined (USE_MDR32F1QI) */
+    /* Check the parameters */
+    assert_param(IS_FUNCTIONAL_STATE(UsePLL));
+
+#if defined (USE_MDR32F9xI) || defined (USE_MDR32FG16S1QI)
+    *(__IO uint32_t *) CPU_C2_SEL_BB = (uint32_t) UsePLL;
+ 8000234:	4b01      	ldr	r3, [pc, #4]	; (800023c <RST_CLK_CPU_PLLuse+0x8>)
+ 8000236:	f8c3 0188 	str.w	r0, [r3, #392]	; 0x188
+        temp &= ~(1 << RST_CLK_CPU_CLOCK_CPU_C2_SEL_Pos);
+    }
+    /* Configure CPU_CLOCK register with new value */
+    MDR_RST_CLK->CPU_CLOCK = temp;
+#endif /* #if defined (USE_MDR32F1QI) */
+}
+ 800023a:	4770      	bx	lr
+ 800023c:	42400000 	.word	0x42400000
+
+08000240 <RST_CLK_CPU_PLLcmd>:
+#endif /* #if defined (USE_MDR32F1QI) */
+    /* Check the parameters */
+    assert_param(IS_FUNCTIONAL_STATE(NewState));
+
+#if defined (USE_MDR32F9xI) || defined (USE_MDR32FG16S1QI)
+    *(__IO uint32_t *) PLLCPUON_BB = (uint32_t) NewState;
+ 8000240:	4b01      	ldr	r3, [pc, #4]	; (8000248 <RST_CLK_CPU_PLLcmd+0x8>)
+ 8000242:	f8c3 0088 	str.w	r0, [r3, #136]	; 0x88
+    {
+        temp &= ~RST_CLK_PLL_CONTROL_PLL_CPU_ON;
+    }
+    MDR_RST_CLK->PLL_CONTROL = temp;
+#endif /* #if defined (USE_MDR32F1QI) */
+}
+ 8000246:	4770      	bx	lr
+ 8000248:	42400000 	.word	0x42400000
+
+0800024c <RST_CLK_CPUclkPrescaler>:
+    uint32_t temp;
+
+    /* Check the parameters */
+    assert_param(IS_RST_CLK_CPUclkDIV(CPUclkDivValue));
+
+    temp = MDR_RST_CLK->CPU_CLOCK;
+ 800024c:	4a03      	ldr	r2, [pc, #12]	; (800025c <RST_CLK_CPUclkPrescaler+0x10>)
+ 800024e:	68d3      	ldr	r3, [r2, #12]
+    /* Clear CPU_C3_SEL bits */
+    temp &= CPU_C3_SELclr;
+ 8000250:	f023 03f0 	bic.w	r3, r3, #240	; 0xf0
+    /* Set the CPU_C3_SEL bits */
+    temp |= ((uint32_t)CPUclkDivValue << RST_CLK_CPU_CLOCK_CPU_C3_SEL_Pos);
+ 8000254:	ea43 1300 	orr.w	r3, r3, r0, lsl #4
+
+    /* Store the new value */
+    MDR_RST_CLK->CPU_CLOCK = temp;
+ 8000258:	60d3      	str	r3, [r2, #12]
+}
+ 800025a:	4770      	bx	lr
+ 800025c:	40020000 	.word	0x40020000
+
+08000260 <RST_CLK_CPUclkSelection>:
+    uint32_t temp;
+
+    /* Check the parameters */
+    assert_param(IS_RST_CPU_CLK(CPU_CLK));
+
+    temp = MDR_RST_CLK->CPU_CLOCK;
+ 8000260:	4a03      	ldr	r2, [pc, #12]	; (8000270 <RST_CLK_CPUclkSelection+0x10>)
+ 8000262:	68d3      	ldr	r3, [r2, #12]
+    /* Clear CPU_C3_SEL bits */
+    temp &= CPU_HCLK_SELclr;
+ 8000264:	f423 7340 	bic.w	r3, r3, #768	; 0x300
+    /* Set the CPU_C3_SEL bits */
+    temp |= (uint32_t)CPU_CLK;
+ 8000268:	4318      	orrs	r0, r3
+
+    /* Store the new value */
+    MDR_RST_CLK->CPU_CLOCK = temp;
+ 800026a:	60d0      	str	r0, [r2, #12]
+}
+ 800026c:	4770      	bx	lr
+ 800026e:	bf00      	nop
+ 8000270:	40020000 	.word	0x40020000
+
+08000274 <RST_CLK_PCLKcmd>:
+{
+    /* Check the parameters */
+    assert_param(IS_FUNCTIONAL_STATE(NewState));
+    assert_param(IS_RST_CLK_PCLK(RST_CLK_PCLK));
+
+    if (NewState != DISABLE)
+ 8000274:	b121      	cbz	r1, 8000280 <RST_CLK_PCLKcmd+0xc>
+    {
+        MDR_RST_CLK->PER_CLOCK |= RST_CLK_PCLK;
+ 8000276:	4a05      	ldr	r2, [pc, #20]	; (800028c <RST_CLK_PCLKcmd+0x18>)
+ 8000278:	69d3      	ldr	r3, [r2, #28]
+ 800027a:	4303      	orrs	r3, r0
+ 800027c:	61d3      	str	r3, [r2, #28]
+ 800027e:	4770      	bx	lr
+    }
+    else
+    {
+        MDR_RST_CLK->PER_CLOCK &= ~RST_CLK_PCLK;
+ 8000280:	4a02      	ldr	r2, [pc, #8]	; (800028c <RST_CLK_PCLKcmd+0x18>)
+ 8000282:	69d3      	ldr	r3, [r2, #28]
+ 8000284:	ea23 0300 	bic.w	r3, r3, r0
+ 8000288:	61d3      	str	r3, [r2, #28]
+    }
+}
+ 800028a:	4770      	bx	lr
+ 800028c:	40020000 	.word	0x40020000
+
+08000290 <RST_CLK_GetFlagStatus>:
+
+    /* Check the parameters */
+    assert_param(IS_RST_CLK_FLAG(RST_CLK_FLAG));
+
+    /* Get the register */
+    if ((FLAG_SFR_MASK & (uint32_t)RST_CLK_FLAG) == (uint32_t)0x20)
+ 8000290:	f000 03e0 	and.w	r3, r0, #224	; 0xe0
+ 8000294:	2b20      	cmp	r3, #32
+    {
+        /* The flag to check is in CLOCK_STATUS register */
+        statusreg = MDR_RST_CLK->CLOCK_STATUS;
+ 8000296:	bf07      	ittee	eq
+ 8000298:	4b05      	ldreq	r3, [pc, #20]	; (80002b0 <RST_CLK_GetFlagStatus+0x20>)
+ 800029a:	681b      	ldreq	r3, [r3, #0]
+    }
+    else
+    {
+        /* The flag to check is in REG_0F register */
+        statusreg = MDR_BKP->REG_0F;
+ 800029c:	4b05      	ldrne	r3, [pc, #20]	; (80002b4 <RST_CLK_GetFlagStatus+0x24>)
+ 800029e:	6bdb      	ldrne	r3, [r3, #60]	; 0x3c
+    }
+
+    /* Get the flag status on proper position */
+    if ((statusreg & ((uint32_t)1 << ((uint32_t)RST_CLK_FLAG & FLAG_MASK))) != (uint32_t)0x00)
+ 80002a0:	f000 001f 	and.w	r0, r0, #31
+ 80002a4:	fa23 f000 	lsr.w	r0, r3, r0
+        bitstatus = RESET;
+    }
+
+    /* Return the flag status */
+    return bitstatus;
+}
+ 80002a8:	f000 0001 	and.w	r0, r0, #1
+ 80002ac:	4770      	bx	lr
+ 80002ae:	bf00      	nop
+ 80002b0:	40020000 	.word	0x40020000
+ 80002b4:	400d8000 	.word	0x400d8000
+
+080002b8 <RST_CLK_HSEstatus>:
+{
+ 80002b8:	b510      	push	{r4, lr}
+ 80002ba:	b082      	sub	sp, #8
+    __IO uint32_t startCounter = 0;
+ 80002bc:	2300      	movs	r3, #0
+ 80002be:	9301      	str	r3, [sp, #4]
+        flag = RST_CLK_GetFlagStatus(RST_CLK_FLAG_HSERDY);
+ 80002c0:	2422      	movs	r4, #34	; 0x22
+ 80002c2:	4620      	mov	r0, r4
+ 80002c4:	f7ff ffe4 	bl	8000290 <RST_CLK_GetFlagStatus>
+        startCounter++;
+ 80002c8:	9b01      	ldr	r3, [sp, #4]
+ 80002ca:	3301      	adds	r3, #1
+ 80002cc:	9301      	str	r3, [sp, #4]
+    } while ((startCounter < HSEonTimeOut) && (flag == RESET));
+ 80002ce:	9b01      	ldr	r3, [sp, #4]
+ 80002d0:	f5b3 6fc0 	cmp.w	r3, #1536	; 0x600
+ 80002d4:	d201      	bcs.n	80002da <RST_CLK_HSEstatus+0x22>
+ 80002d6:	2800      	cmp	r0, #0
+ 80002d8:	d0f3      	beq.n	80002c2 <RST_CLK_HSEstatus+0xa>
+    if (RST_CLK_GetFlagStatus(RST_CLK_FLAG_HSERDY) != RESET)
+ 80002da:	2022      	movs	r0, #34	; 0x22
+ 80002dc:	f7ff ffd8 	bl	8000290 <RST_CLK_GetFlagStatus>
+}
+ 80002e0:	3800      	subs	r0, #0
+ 80002e2:	bf18      	it	ne
+ 80002e4:	2001      	movne	r0, #1
+ 80002e6:	b002      	add	sp, #8
+ 80002e8:	bd10      	pop	{r4, pc}
+
+080002ea <RST_CLK_HSIstatus>:
+{
+ 80002ea:	b510      	push	{r4, lr}
+ 80002ec:	b082      	sub	sp, #8
+    __IO uint32_t startCounter = 0;
+ 80002ee:	2300      	movs	r3, #0
+ 80002f0:	9301      	str	r3, [sp, #4]
+        flag = RST_CLK_GetFlagStatus(RST_CLK_FLAG_HSIRDY);
+ 80002f2:	2417      	movs	r4, #23
+ 80002f4:	4620      	mov	r0, r4
+ 80002f6:	f7ff ffcb 	bl	8000290 <RST_CLK_GetFlagStatus>
+        startCounter++;
+ 80002fa:	9b01      	ldr	r3, [sp, #4]
+ 80002fc:	3301      	adds	r3, #1
+ 80002fe:	9301      	str	r3, [sp, #4]
+    } while ((startCounter < HSIonTimeOut) && (flag == RESET));
+ 8000300:	9b01      	ldr	r3, [sp, #4]
+ 8000302:	f5b3 6fc0 	cmp.w	r3, #1536	; 0x600
+ 8000306:	d201      	bcs.n	800030c <RST_CLK_HSIstatus+0x22>
+ 8000308:	2800      	cmp	r0, #0
+ 800030a:	d0f3      	beq.n	80002f4 <RST_CLK_HSIstatus+0xa>
+    if (RST_CLK_GetFlagStatus(RST_CLK_FLAG_HSIRDY) != RESET)
+ 800030c:	2017      	movs	r0, #23
+ 800030e:	f7ff ffbf 	bl	8000290 <RST_CLK_GetFlagStatus>
+}
+ 8000312:	3800      	subs	r0, #0
+ 8000314:	bf18      	it	ne
+ 8000316:	2001      	movne	r0, #1
+ 8000318:	b002      	add	sp, #8
+ 800031a:	bd10      	pop	{r4, pc}
+
+0800031c <RST_CLK_WarmDeInit>:
+{
+ 800031c:	b510      	push	{r4, lr}
+    MDR_RST_CLK->PER_CLOCK = (uint32_t)RST_CLK_PCLK_RST_CLK | RST_CLK_PCLK_BKP;
+ 800031e:	4c0a      	ldr	r4, [pc, #40]	; (8000348 <RST_CLK_WarmDeInit+0x2c>)
+ 8000320:	4b0a      	ldr	r3, [pc, #40]	; (800034c <RST_CLK_WarmDeInit+0x30>)
+ 8000322:	61e3      	str	r3, [r4, #28]
+    *(__IO uint32_t *) HSION_BB = (uint32_t)NewState;
+ 8000324:	4b0a      	ldr	r3, [pc, #40]	; (8000350 <RST_CLK_WarmDeInit+0x34>)
+ 8000326:	2201      	movs	r2, #1
+ 8000328:	f8c3 27d8 	str.w	r2, [r3, #2008]	; 0x7d8
+    RST_CLK_HSIstatus();
+ 800032c:	f7ff ffdd 	bl	80002ea <RST_CLK_HSIstatus>
+    MDR_RST_CLK->CPU_CLOCK     = (uint32_t)0x00000000;
+ 8000330:	2300      	movs	r3, #0
+ 8000332:	60e3      	str	r3, [r4, #12]
+    MDR_RST_CLK->PLL_CONTROL   = (uint32_t)0x00000000;
+ 8000334:	6063      	str	r3, [r4, #4]
+    MDR_RST_CLK->HS_CONTROL    = (uint32_t)0x00000000;
+ 8000336:	60a3      	str	r3, [r4, #8]
+    MDR_RST_CLK->USB_CLOCK     = (uint32_t)0x00000000;
+ 8000338:	6123      	str	r3, [r4, #16]
+    MDR_RST_CLK->ADC_MCO_CLOCK = (uint32_t)0x00000000;
+ 800033a:	6163      	str	r3, [r4, #20]
+    MDR_RST_CLK->RTC_CLOCK     = (uint32_t)0x00000000;
+ 800033c:	61a3      	str	r3, [r4, #24]
+    MDR_RST_CLK->CAN_CLOCK     = (uint32_t)0x00000000;
+ 800033e:	6223      	str	r3, [r4, #32]
+    MDR_RST_CLK->TIM_CLOCK     = (uint32_t)0x00000000;
+ 8000340:	6263      	str	r3, [r4, #36]	; 0x24
+    MDR_RST_CLK->UART_CLOCK    = (uint32_t)0x00000000;
+ 8000342:	62a3      	str	r3, [r4, #40]	; 0x28
+    MDR_RST_CLK->SSP_CLOCK     = (uint32_t)0x00000000;
+ 8000344:	62e3      	str	r3, [r4, #44]	; 0x2c
+}
+ 8000346:	bd10      	pop	{r4, pc}
+ 8000348:	40020000 	.word	0x40020000
+ 800034c:	08000010 	.word	0x08000010
+ 8000350:	43b00000 	.word	0x43b00000
+
+08000354 <RST_CLK_DeInit>:
+{
+ 8000354:	b508      	push	{r3, lr}
+    RST_CLK_WarmDeInit();
+ 8000356:	f7ff ffe1 	bl	800031c <RST_CLK_WarmDeInit>
+    MDR_BKP->REG_0E &= ~(BKP_REG_0E_SELECTRI_Msk | BKP_REG_0E_LOW_Msk); 
+ 800035a:	4b04      	ldr	r3, [pc, #16]	; (800036c <RST_CLK_DeInit+0x18>)
+ 800035c:	6b9a      	ldr	r2, [r3, #56]	; 0x38
+ 800035e:	f022 023f 	bic.w	r2, r2, #63	; 0x3f
+ 8000362:	639a      	str	r2, [r3, #56]	; 0x38
+    MDR_BKP->REG_0F = ((0x20 << BKP_REG_0F_HSI_TRIM_Pos) | BKP_REG_0F_HSI_ON |
+ 8000364:	4a02      	ldr	r2, [pc, #8]	; (8000370 <RST_CLK_DeInit+0x1c>)
+ 8000366:	63da      	str	r2, [r3, #60]	; 0x3c
+}
+ 8000368:	bd08      	pop	{r3, pc}
+ 800036a:	bf00      	nop
+ 800036c:	400d8000 	.word	0x400d8000
+ 8000370:	20508000 	.word	0x20508000
+
+08000374 <TIMER_DeInit>:
+void TIMER_DeInit(MDR_TIMER_TypeDef* TIMERx)
+{
+    /* Check the parameters */
+    assert_param(IS_TIMER_ALL_PERIPH(TIMERx));
+
+    TIMERx->CNTRL = 0;
+ 8000374:	2300      	movs	r3, #0
+ 8000376:	60c3      	str	r3, [r0, #12]
+    TIMERx->CNT   = 0;
+ 8000378:	6003      	str	r3, [r0, #0]
+    TIMERx->PSG   = 0;
+ 800037a:	6043      	str	r3, [r0, #4]
+    TIMERx->ARR   = 0;
+ 800037c:	6083      	str	r3, [r0, #8]
+
+    TIMERx->CH1_CNTRL  = 0;
+ 800037e:	6203      	str	r3, [r0, #32]
+    TIMERx->CH2_CNTRL  = 0;
+ 8000380:	6243      	str	r3, [r0, #36]	; 0x24
+    TIMERx->CH3_CNTRL  = 0;
+ 8000382:	6283      	str	r3, [r0, #40]	; 0x28
+    TIMERx->CH4_CNTRL  = 0;
+ 8000384:	62c3      	str	r3, [r0, #44]	; 0x2c
+    TIMERx->CH1_CNTRL1 = 0;
+ 8000386:	6303      	str	r3, [r0, #48]	; 0x30
+    TIMERx->CH2_CNTRL1 = 0;
+ 8000388:	6343      	str	r3, [r0, #52]	; 0x34
+    TIMERx->CH3_CNTRL1 = 0;
+ 800038a:	6383      	str	r3, [r0, #56]	; 0x38
+    TIMERx->CH4_CNTRL1 = 0;
+ 800038c:	63c3      	str	r3, [r0, #60]	; 0x3c
+    TIMERx->CH1_CNTRL2 = 0;
+ 800038e:	6603      	str	r3, [r0, #96]	; 0x60
+    TIMERx->CH2_CNTRL2 = 0;
+ 8000390:	6643      	str	r3, [r0, #100]	; 0x64
+    TIMERx->CH3_CNTRL2 = 0;
+ 8000392:	6683      	str	r3, [r0, #104]	; 0x68
+    TIMERx->CH4_CNTRL2 = 0;
+ 8000394:	66c3      	str	r3, [r0, #108]	; 0x6c
+
+    TIMERx->CCR1         = 0;
+ 8000396:	6103      	str	r3, [r0, #16]
+    TIMERx->CCR2         = 0;
+ 8000398:	6143      	str	r3, [r0, #20]
+    TIMERx->CCR3         = 0;
+ 800039a:	6183      	str	r3, [r0, #24]
+    TIMERx->CCR4         = 0;
+ 800039c:	61c3      	str	r3, [r0, #28]
+    TIMERx->CCR11        = 0;
+ 800039e:	6703      	str	r3, [r0, #112]	; 0x70
+    TIMERx->CCR21        = 0;
+ 80003a0:	6743      	str	r3, [r0, #116]	; 0x74
+    TIMERx->CCR31        = 0;
+ 80003a2:	6783      	str	r3, [r0, #120]	; 0x78
+    TIMERx->CCR41        = 0;
+ 80003a4:	67c3      	str	r3, [r0, #124]	; 0x7c
+    TIMERx->CH1_DTG      = 0;
+ 80003a6:	6403      	str	r3, [r0, #64]	; 0x40
+    TIMERx->CH2_DTG      = 0;
+ 80003a8:	6443      	str	r3, [r0, #68]	; 0x44
+    TIMERx->CH3_DTG      = 0;
+ 80003aa:	6483      	str	r3, [r0, #72]	; 0x48
+    TIMERx->CH4_DTG      = 0;
+ 80003ac:	64c3      	str	r3, [r0, #76]	; 0x4c
+    TIMERx->BRKETR_CNTRL = 0;
+ 80003ae:	6503      	str	r3, [r0, #80]	; 0x50
+    TIMERx->STATUS       = 0;
+ 80003b0:	6543      	str	r3, [r0, #84]	; 0x54
+    TIMERx->IE           = 0;
+ 80003b2:	6583      	str	r3, [r0, #88]	; 0x58
+    TIMERx->DMA_RE       = 0;
+ 80003b4:	65c3      	str	r3, [r0, #92]	; 0x5c
+#if defined (USE_MDR32F1QI)
+    TIMERx->DMA_REChx[0] = TIMERx->DMA_REChx[1] =
+            TIMERx->DMA_REChx[2] = TIMERx->DMA_REChx[3] = 0;
+#endif /* #if  defined (USE_MDR32F1QI) */
+}
+ 80003b6:	4770      	bx	lr
+
+080003b8 <TIMER_CntInit>:
+    assert_param(IS_TIMER_FILTER_CONF(TIMER_CntInitStruct->TIMER_ETR_FilterConf));
+    assert_param(IS_TIMER_ETR_PRESCALER(TIMER_CntInitStruct->TIMER_ETR_Prescaler));
+    assert_param(IS_TIMER_ETR_POLARITY(TIMER_CntInitStruct->TIMER_ETR_Polarity));
+    assert_param(IS_TIMER_BRK_POLARITY(TIMER_CntInitStruct->TIMER_BRK_Polarity));
+
+    TIMERx->CNT = TIMER_CntInitStruct->TIMER_IniCounter;
+ 80003b8:	880b      	ldrh	r3, [r1, #0]
+ 80003ba:	6003      	str	r3, [r0, #0]
+    TIMERx->PSG = TIMER_CntInitStruct->TIMER_Prescaler;
+ 80003bc:	884b      	ldrh	r3, [r1, #2]
+ 80003be:	6043      	str	r3, [r0, #4]
+    TIMERx->ARR = TIMER_CntInitStruct->TIMER_Period;
+ 80003c0:	888b      	ldrh	r3, [r1, #4]
+ 80003c2:	6083      	str	r3, [r0, #8]
+    /* Form new value for the CNTRL register */
+    tmpreg_CNTRL = TIMER_CntInitStruct->TIMER_CounterMode
+                 | TIMER_CntInitStruct->TIMER_CounterDirection
+                 | TIMER_CntInitStruct->TIMER_EventSource
+                 | TIMER_CntInitStruct->TIMER_FilterSampling
+                 | TIMER_CntInitStruct->TIMER_ARR_UpdateMode;
+ 80003c4:	88cb      	ldrh	r3, [r1, #6]
+ 80003c6:	890a      	ldrh	r2, [r1, #8]
+ 80003c8:	4313      	orrs	r3, r2
+ 80003ca:	894a      	ldrh	r2, [r1, #10]
+ 80003cc:	4313      	orrs	r3, r2
+ 80003ce:	898a      	ldrh	r2, [r1, #12]
+ 80003d0:	4313      	orrs	r3, r2
+ 80003d2:	89ca      	ldrh	r2, [r1, #14]
+ 80003d4:	4313      	orrs	r3, r2
+    tmpreg_CNTRL = TIMER_CntInitStruct->TIMER_CounterMode
+ 80003d6:	b29b      	uxth	r3, r3
+
+    /* Configure CNTRL register with new value */
+    TIMERx->CNTRL = tmpreg_CNTRL;
+ 80003d8:	60c3      	str	r3, [r0, #12]
+
+    /* Form new value for the BRKETR_CNTRL register */
+    tmpreg_BRKETR_CNTRL = (TIMER_CntInitStruct->TIMER_ETR_FilterConf << TIMER_BRKETR_CNTRL_ETR_FILTER_Pos)
+                         | TIMER_CntInitStruct->TIMER_ETR_Prescaler
+                         | TIMER_CntInitStruct->TIMER_ETR_Polarity
+                         | TIMER_CntInitStruct->TIMER_BRK_Polarity;
+ 80003da:	8a4b      	ldrh	r3, [r1, #18]
+ 80003dc:	8a8a      	ldrh	r2, [r1, #20]
+ 80003de:	4313      	orrs	r3, r2
+ 80003e0:	8aca      	ldrh	r2, [r1, #22]
+ 80003e2:	4313      	orrs	r3, r2
+ 80003e4:	b29b      	uxth	r3, r3
+    tmpreg_BRKETR_CNTRL = (TIMER_CntInitStruct->TIMER_ETR_FilterConf << TIMER_BRKETR_CNTRL_ETR_FILTER_Pos)
+ 80003e6:	8a0a      	ldrh	r2, [r1, #16]
+                         | TIMER_CntInitStruct->TIMER_BRK_Polarity;
+ 80003e8:	ea43 1302 	orr.w	r3, r3, r2, lsl #4
+
+    /* Configure BRKETR_CNTRL register with new value */
+    TIMERx->BRKETR_CNTRL = tmpreg_BRKETR_CNTRL;
+ 80003ec:	6503      	str	r3, [r0, #80]	; 0x50
+}
+ 80003ee:	4770      	bx	lr
+
+080003f0 <TIMER_Cmd>:
+
+    /* Check the parameters */
+    assert_param(IS_TIMER_ALL_PERIPH(TIMERx));
+    assert_param(IS_FUNCTIONAL_STATE(NewState));
+
+    tmpreg_CNTRL = TIMERx->CNTRL;
+ 80003f0:	68c3      	ldr	r3, [r0, #12]
+
+    /* Form new value */
+    if (NewState != DISABLE)
+ 80003f2:	b119      	cbz	r1, 80003fc <TIMER_Cmd+0xc>
+    {
+        /* Enable TIMERx by setting the CNT_EN bit in the CNTRL register */
+        tmpreg_CNTRL |= TIMER_CNTRL_CNT_EN;
+ 80003f4:	f043 0301 	orr.w	r3, r3, #1
+        /* Disable TIMERx by clearing the CNT_EN bit in the CNTRL register */
+        tmpreg_CNTRL &= ~TIMER_CNTRL_CNT_EN;
+    }
+
+    /* Configure CNTRL register with new value */
+    TIMERx->CNTRL = tmpreg_CNTRL;
+ 80003f8:	60c3      	str	r3, [r0, #12]
+}
+ 80003fa:	4770      	bx	lr
+        tmpreg_CNTRL &= ~TIMER_CNTRL_CNT_EN;
+ 80003fc:	f023 0301 	bic.w	r3, r3, #1
+ 8000400:	e7fa      	b.n	80003f8 <TIMER_Cmd+0x8>
+
+08000402 <TIMER_ClearFlag>:
+{
+    /* Check the parameters */
+    assert_param(IS_TIMER_ALL_PERIPH(TIMERx));
+    assert_param(IS_TIMER_STATUS(Flags));
+
+    TIMERx->STATUS = ~Flags;
+ 8000402:	43c9      	mvns	r1, r1
+ 8000404:	6541      	str	r1, [r0, #84]	; 0x54
+}
+ 8000406:	4770      	bx	lr
+
+08000408 <TIMER_ITConfig>:
+    /* Check the parameters */
+    assert_param(IS_TIMER_ALL_PERIPH(TIMERx));
+    assert_param(IS_TIMER_STATUS(TIMER_IT));
+    assert_param(IS_FUNCTIONAL_STATE(NewState));
+
+    tmpreg_IE = TIMERx->IE;
+ 8000408:	6d83      	ldr	r3, [r0, #88]	; 0x58
+
+    /* Form new value */
+    if (NewState != DISABLE)
+ 800040a:	b112      	cbz	r2, 8000412 <TIMER_ITConfig+0xa>
+    {
+        /* Enable the TIMERx Interrupt requests by setting bits in the IE register */
+        tmpreg_IE |= TIMER_IT;
+ 800040c:	430b      	orrs	r3, r1
+        /* Disable the TIMERx Interrupt requests by clearing bits in the IE register */
+        tmpreg_IE &= ~TIMER_IT;
+    }
+
+    /* Configure IE register with new value */
+    TIMERx->IE = tmpreg_IE;
+ 800040e:	6583      	str	r3, [r0, #88]	; 0x58
+}
+ 8000410:	4770      	bx	lr
+        tmpreg_IE &= ~TIMER_IT;
+ 8000412:	ea23 0301 	bic.w	r3, r3, r1
+ 8000416:	e7fa      	b.n	800040e <TIMER_ITConfig+0x6>
+
+08000418 <TIMER_GetITStatus>:
+
+    /* Check the parameters */
+    assert_param(IS_TIMER_ALL_PERIPH(TIMERx));
+    assert_param(IS_TIMER_STATUS_FLAG(TIMER_IT));
+
+    tmpreg = TIMERx->IE;
+ 8000418:	6d82      	ldr	r2, [r0, #88]	; 0x58
+    tmpreg = TIMERx->STATUS & tmpreg & (uint32_t)TIMER_IT;
+ 800041a:	6d43      	ldr	r3, [r0, #84]	; 0x54
+ 800041c:	4013      	ands	r3, r2
+
+    if (tmpreg == 0)
+ 800041e:	420b      	tst	r3, r1
+    {
+        bitstatus = SET;
+    }
+
+    return bitstatus;
+}
+ 8000420:	bf14      	ite	ne
+ 8000422:	2001      	movne	r0, #1
+ 8000424:	2000      	moveq	r0, #0
+ 8000426:	4770      	bx	lr
+
+08000428 <TIMER_BRGInit>:
+#if defined (USE_MDR32F1QI)
+    if(TIMERx == MDR_TIMER4)
+        tmpreg = MDR_RST_CLK->UART_CLOCK;
+    else
+#endif /* #if defined (USE_MDR32F1QI) */
+        tmpreg = MDR_RST_CLK->TIM_CLOCK;
+ 8000428:	4b10      	ldr	r3, [pc, #64]	; (800046c <TIMER_BRGInit+0x44>)
+ 800042a:	6a5b      	ldr	r3, [r3, #36]	; 0x24
+
+    if(TIMERx == MDR_TIMER1)
+ 800042c:	4a10      	ldr	r2, [pc, #64]	; (8000470 <TIMER_BRGInit+0x48>)
+ 800042e:	4290      	cmp	r0, r2
+ 8000430:	d008      	beq.n	8000444 <TIMER_BRGInit+0x1c>
+    {
+        tmpreg &= ~RST_CLK_TIM_CLOCK_TIM1_BRG_Msk;
+        tmpreg |= TIMER_BRG << RST_CLK_TIM_CLOCK_TIM1_BRG_Pos;
+        tmpreg |= RST_CLK_TIM_CLOCK_TIM1_CLK_EN;
+    }
+    else if(TIMERx == MDR_TIMER2)
+ 8000432:	4a10      	ldr	r2, [pc, #64]	; (8000474 <TIMER_BRGInit+0x4c>)
+ 8000434:	4290      	cmp	r0, r2
+ 8000436:	d00b      	beq.n	8000450 <TIMER_BRGInit+0x28>
+    {
+        tmpreg &= ~RST_CLK_TIM_CLOCK_TIM2_BRG_Msk;
+        tmpreg |= TIMER_BRG << RST_CLK_TIM_CLOCK_TIM2_BRG_Pos;
+        tmpreg |= RST_CLK_TIM_CLOCK_TIM2_CLK_EN;
+    }
+    else if(TIMERx == MDR_TIMER3)
+ 8000438:	4a0f      	ldr	r2, [pc, #60]	; (8000478 <TIMER_BRGInit+0x50>)
+ 800043a:	4290      	cmp	r0, r2
+ 800043c:	d00f      	beq.n	800045e <TIMER_BRGInit+0x36>
+
+    if(TIMERx == MDR_TIMER4)
+        MDR_RST_CLK->UART_CLOCK = tmpreg;
+    else
+#endif /* #if defined (USE_MDR32F1QI) */
+        MDR_RST_CLK->TIM_CLOCK = tmpreg;
+ 800043e:	4a0b      	ldr	r2, [pc, #44]	; (800046c <TIMER_BRGInit+0x44>)
+ 8000440:	6253      	str	r3, [r2, #36]	; 0x24
+}
+ 8000442:	4770      	bx	lr
+        tmpreg &= ~RST_CLK_TIM_CLOCK_TIM1_BRG_Msk;
+ 8000444:	f023 03ff 	bic.w	r3, r3, #255	; 0xff
+        tmpreg |= TIMER_BRG << RST_CLK_TIM_CLOCK_TIM1_BRG_Pos;
+ 8000448:	4319      	orrs	r1, r3
+        tmpreg |= RST_CLK_TIM_CLOCK_TIM1_CLK_EN;
+ 800044a:	f041 7380 	orr.w	r3, r1, #16777216	; 0x1000000
+ 800044e:	e7f6      	b.n	800043e <TIMER_BRGInit+0x16>
+        tmpreg &= ~RST_CLK_TIM_CLOCK_TIM2_BRG_Msk;
+ 8000450:	f423 437f 	bic.w	r3, r3, #65280	; 0xff00
+        tmpreg |= TIMER_BRG << RST_CLK_TIM_CLOCK_TIM2_BRG_Pos;
+ 8000454:	ea43 2101 	orr.w	r1, r3, r1, lsl #8
+        tmpreg |= RST_CLK_TIM_CLOCK_TIM2_CLK_EN;
+ 8000458:	f041 7300 	orr.w	r3, r1, #33554432	; 0x2000000
+ 800045c:	e7ef      	b.n	800043e <TIMER_BRGInit+0x16>
+        tmpreg &= ~RST_CLK_TIM_CLOCK_TIM3_BRG_Msk;
+ 800045e:	f423 037f 	bic.w	r3, r3, #16711680	; 0xff0000
+        tmpreg |= TIMER_BRG << RST_CLK_TIM_CLOCK_TIM3_BRG_Pos;
+ 8000462:	ea43 4101 	orr.w	r1, r3, r1, lsl #16
+        tmpreg |= RST_CLK_TIM_CLOCK_TIM3_CLK_EN;
+ 8000466:	f041 6380 	orr.w	r3, r1, #67108864	; 0x4000000
+ 800046a:	e7e8      	b.n	800043e <TIMER_BRGInit+0x16>
+ 800046c:	40020000 	.word	0x40020000
+ 8000470:	40070000 	.word	0x40070000
+ 8000474:	40078000 	.word	0x40078000
+ 8000478:	40080000 	.word	0x40080000
+
+0800047c <USB_BRGInit>:
+
+    /* Check the parameters */
+    assert_param(IS_USB_CLOCK(USB_Clock_InitStruct->USB_USBC1_Source, USB_Clock_InitStruct->USB_PLLUSBMUL));
+
+    /* USB_CLOCK Configuration */
+    tmpreg  = MDR_RST_CLK->USB_CLOCK;
+ 800047c:	4a09      	ldr	r2, [pc, #36]	; (80004a4 <USB_BRGInit+0x28>)
+ 800047e:	6911      	ldr	r1, [r2, #16]
+    tmpreg |= RST_CLK_USB_CLOCK_USB_CLK_EN;
+    tmpreg |= USB_Clock_InitStruct->USB_USBC1_Source;
+ 8000480:	7803      	ldrb	r3, [r0, #0]
+ 8000482:	430b      	orrs	r3, r1
+    tmpreg |= USB_PLL;
+ 8000484:	f443 7382 	orr.w	r3, r3, #260	; 0x104
+
+    MDR_RST_CLK->USB_CLOCK = tmpreg;
+ 8000488:	6113      	str	r3, [r2, #16]
+
+    /* PLL_CONTROL Configuration */
+    tmpreg  = MDR_RST_CLK->PLL_CONTROL;
+ 800048a:	6853      	ldr	r3, [r2, #4]
+    tmpreg |= RST_CLK_PLL_CONTROL_PLL_USB_ON;
+    tmpreg |= (USB_Clock_InitStruct->USB_PLLUSBMUL << RST_CLK_PLL_CONTROL_PLL_USB_MUL_Pos);
+ 800048c:	7841      	ldrb	r1, [r0, #1]
+ 800048e:	ea43 1301 	orr.w	r3, r3, r1, lsl #4
+ 8000492:	f043 0301 	orr.w	r3, r3, #1
+
+    MDR_RST_CLK->PLL_CONTROL = tmpreg;
+ 8000496:	6053      	str	r3, [r2, #4]
+    while ((MDR_RST_CLK->CLOCK_STATUS & RST_CLK_CLOCK_STATUS_PLL_USB_RDY) != SET);
+ 8000498:	6813      	ldr	r3, [r2, #0]
+ 800049a:	f013 0f01 	tst.w	r3, #1
+ 800049e:	d0fb      	beq.n	8000498 <USB_BRGInit+0x1c>
+}
+ 80004a0:	4770      	bx	lr
+ 80004a2:	bf00      	nop
+ 80004a4:	40020000 	.word	0x40020000
+
+080004a8 <USB_SetHSCR>:
+void USB_SetHSCR(uint32_t RegValue)
+{
+    /* Check the parameters */
+    assert_param(IS_USB_HSCR_VALUE(RegValue));
+
+    USB_SFR_SET(MDR_USB->HSCR, RegValue);
+ 80004a8:	4a04      	ldr	r2, [pc, #16]	; (80004bc <USB_SetHSCR+0x14>)
+ 80004aa:	f8d2 1380 	ldr.w	r1, [r2, #896]	; 0x380
+ 80004ae:	b283      	uxth	r3, r0
+ 80004b0:	430b      	orrs	r3, r1
+ 80004b2:	ea23 4010 	bic.w	r0, r3, r0, lsr #16
+ 80004b6:	f8c2 0380 	str.w	r0, [r2, #896]	; 0x380
+}
+ 80004ba:	4770      	bx	lr
+ 80004bc:	40010000 	.word	0x40010000
+
+080004c0 <USB_Reset>:
+{
+ 80004c0:	b508      	push	{r3, lr}
+    USB_SetHSCR(USB_HSCR_RESET_CORE_Reset); /* Set RESET_CORE bit */
+ 80004c2:	2002      	movs	r0, #2
+ 80004c4:	f7ff fff0 	bl	80004a8 <USB_SetHSCR>
+ 80004c8:	f44f 737a 	mov.w	r3, #1000	; 0x3e8
+    for (count = 0; count < 1000; count++); /* Hold Reset */
+ 80004cc:	3b01      	subs	r3, #1
+ 80004ce:	d1fd      	bne.n	80004cc <USB_Reset+0xc>
+    USB_SetHSCR(USB_HSCR_RESET_CORE_Work);
+ 80004d0:	f44f 3000 	mov.w	r0, #131072	; 0x20000
+ 80004d4:	f7ff ffe8 	bl	80004a8 <USB_SetHSCR>
+}
+ 80004d8:	bd08      	pop	{r3, pc}
+	...
+
+080004dc <USB_GetSEPxCTRL>:
+uint32_t USB_GetSEPxCTRL(USB_EP_TypeDef EndPointNumber)
+{
+    /* Check the parameters */
+    assert_param(IS_USB_ENDPOINT(EndPointNumber));
+
+    return MDR_USB->USB_SEP[EndPointNumber].CTRL;
+ 80004dc:	3010      	adds	r0, #16
+ 80004de:	0100      	lsls	r0, r0, #4
+ 80004e0:	4b01      	ldr	r3, [pc, #4]	; (80004e8 <USB_GetSEPxCTRL+0xc>)
+ 80004e2:	5818      	ldr	r0, [r3, r0]
+}
+ 80004e4:	4770      	bx	lr
+ 80004e6:	bf00      	nop
+ 80004e8:	40010000 	.word	0x40010000
+
+080004ec <USB_SetSEPxCTRL>:
+{
+    /* Check the parameters */
+    assert_param(IS_USB_ENDPOINT(EndPointNumber));
+    assert_param(IS_USB_SEPx_CTRL_VALUE(RegValue));
+
+    USB_SFR_SET(MDR_USB->USB_SEP[EndPointNumber].CTRL, RegValue);
+ 80004ec:	0100      	lsls	r0, r0, #4
+ 80004ee:	f100 4080 	add.w	r0, r0, #1073741824	; 0x40000000
+ 80004f2:	f500 3080 	add.w	r0, r0, #65536	; 0x10000
+ 80004f6:	f8d0 2100 	ldr.w	r2, [r0, #256]	; 0x100
+ 80004fa:	b28b      	uxth	r3, r1
+ 80004fc:	4313      	orrs	r3, r2
+ 80004fe:	ea23 4111 	bic.w	r1, r3, r1, lsr #16
+ 8000502:	f8c0 1100 	str.w	r1, [r0, #256]	; 0x100
+}
+ 8000506:	4770      	bx	lr
+
+08000508 <USB_GetSEPxSTS>:
+uint32_t USB_GetSEPxSTS(USB_EP_TypeDef EndPointNumber)
+{
+    /* Check the parameters */
+    assert_param(IS_USB_ENDPOINT(EndPointNumber));
+
+    return MDR_USB->USB_SEP[EndPointNumber].STS;
+ 8000508:	0100      	lsls	r0, r0, #4
+ 800050a:	4b01      	ldr	r3, [pc, #4]	; (8000510 <USB_GetSEPxSTS+0x8>)
+ 800050c:	5818      	ldr	r0, [r3, r0]
+}
+ 800050e:	4770      	bx	lr
+ 8000510:	40010104 	.word	0x40010104
+
+08000514 <USB_GetSEPxTS>:
+uint32_t USB_GetSEPxTS(USB_EP_TypeDef EndPointNumber)
+{
+    /* Check the parameters */
+    assert_param(IS_USB_ENDPOINT(EndPointNumber));
+
+    return MDR_USB->USB_SEP[EndPointNumber].TS;
+ 8000514:	0100      	lsls	r0, r0, #4
+ 8000516:	f100 4080 	add.w	r0, r0, #1073741824	; 0x40000000
+ 800051a:	f500 3080 	add.w	r0, r0, #65536	; 0x10000
+ 800051e:	f8d0 0108 	ldr.w	r0, [r0, #264]	; 0x108
+}
+ 8000522:	4770      	bx	lr
+
+08000524 <USB_SetSC>:
+void USB_SetSC(uint32_t RegValue)
+{
+    /* Check the parameters */
+    assert_param(IS_USB_SC_VALUE(RegValue));
+
+    USB_SFR_SET(MDR_USB->SC, RegValue);
+ 8000524:	4a04      	ldr	r2, [pc, #16]	; (8000538 <USB_SetSC+0x14>)
+ 8000526:	f8d2 1140 	ldr.w	r1, [r2, #320]	; 0x140
+ 800052a:	b283      	uxth	r3, r0
+ 800052c:	430b      	orrs	r3, r1
+ 800052e:	ea23 4010 	bic.w	r0, r3, r0, lsr #16
+ 8000532:	f8c2 0140 	str.w	r0, [r2, #320]	; 0x140
+}
+ 8000536:	4770      	bx	lr
+ 8000538:	40010000 	.word	0x40010000
+
+0800053c <USB_GetSIS>:
+  * @param  None
+  * @retval USB_SIS register value
+  */
+uint32_t USB_GetSIS(void)
+{
+    return MDR_USB->SIS;
+ 800053c:	4b01      	ldr	r3, [pc, #4]	; (8000544 <USB_GetSIS+0x8>)
+ 800053e:	f8d3 0148 	ldr.w	r0, [r3, #328]	; 0x148
+}
+ 8000542:	4770      	bx	lr
+ 8000544:	40010000 	.word	0x40010000
+
+08000548 <USB_SetSIS>:
+{
+    /* Check the parameters */
+    assert_param(IS_USB_SIS_VALUE(RegValue));
+
+    /* USB_SIS bits may be only cleared by writing 1 */
+    MDR_USB->SIS = RegValue;
+ 8000548:	4b01      	ldr	r3, [pc, #4]	; (8000550 <USB_SetSIS+0x8>)
+ 800054a:	f8c3 0148 	str.w	r0, [r3, #328]	; 0x148
+}
+ 800054e:	4770      	bx	lr
+ 8000550:	40010000 	.word	0x40010000
+
+08000554 <USB_SetSIM>:
+void USB_SetSIM(uint32_t RegValue)
+{
+    /* Check the parameters */
+    assert_param(IS_USB_SIM_VALUE(RegValue));
+
+    USB_SFR_SET(MDR_USB->SIM, RegValue);
+ 8000554:	4a04      	ldr	r2, [pc, #16]	; (8000568 <USB_SetSIM+0x14>)
+ 8000556:	f8d2 114c 	ldr.w	r1, [r2, #332]	; 0x14c
+ 800055a:	b283      	uxth	r3, r0
+ 800055c:	430b      	orrs	r3, r1
+ 800055e:	ea23 4010 	bic.w	r0, r3, r0, lsr #16
+ 8000562:	f8c2 014c 	str.w	r0, [r2, #332]	; 0x14c
+}
+ 8000566:	4770      	bx	lr
+ 8000568:	40010000 	.word	0x40010000
+
+0800056c <USB_SetSA>:
+void USB_SetSA(uint32_t RegValue)
+{
+    /* Check the parameters */
+    assert_param(IS_USB_SA_VALUE(RegValue));
+
+    MDR_USB->SA = RegValue;
+ 800056c:	4b01      	ldr	r3, [pc, #4]	; (8000574 <USB_SetSA+0x8>)
+ 800056e:	f8c3 0150 	str.w	r0, [r3, #336]	; 0x150
+}
+ 8000572:	4770      	bx	lr
+ 8000574:	40010000 	.word	0x40010000
+
+08000578 <USB_GetSEPxRXFD>:
+uint32_t USB_GetSEPxRXFD(USB_EP_TypeDef EndPointNumber)
+{
+    /* Check the parameters */
+    assert_param(IS_USB_ENDPOINT(EndPointNumber));
+
+    return MDR_USB->USB_SEP_FIFO[EndPointNumber].RXFD;
+ 8000578:	3003      	adds	r0, #3
+ 800057a:	01c0      	lsls	r0, r0, #7
+ 800057c:	4b01      	ldr	r3, [pc, #4]	; (8000584 <USB_GetSEPxRXFD+0xc>)
+ 800057e:	5818      	ldr	r0, [r3, r0]
+}
+ 8000580:	4770      	bx	lr
+ 8000582:	bf00      	nop
+ 8000584:	40010000 	.word	0x40010000
+
+08000588 <USB_GetSEPxRXFDC>:
+uint32_t USB_GetSEPxRXFDC(USB_EP_TypeDef EndPointNumber)
+{
+    /* Check the parameters */
+    assert_param(IS_USB_ENDPOINT(EndPointNumber));
+
+    return MDR_USB->USB_SEP_FIFO[EndPointNumber].RXFDC_H;
+ 8000588:	01c0      	lsls	r0, r0, #7
+ 800058a:	f100 4080 	add.w	r0, r0, #1073741824	; 0x40000000
+ 800058e:	f500 3080 	add.w	r0, r0, #65536	; 0x10000
+ 8000592:	f8d0 018c 	ldr.w	r0, [r0, #396]	; 0x18c
+}
+ 8000596:	4770      	bx	lr
+
+08000598 <USB_SetSEPxRXFC>:
+{
+    /* Check the parameters */
+    assert_param(IS_USB_ENDPOINT(EndPointNumber));
+    assert_param(IS_USB_SEPx_RXFC_VALUE(RegValue));
+
+    MDR_USB->USB_SEP_FIFO[EndPointNumber].RXFC = RegValue;
+ 8000598:	01c0      	lsls	r0, r0, #7
+ 800059a:	f100 4080 	add.w	r0, r0, #1073741824	; 0x40000000
+ 800059e:	f500 3080 	add.w	r0, r0, #65536	; 0x10000
+ 80005a2:	f8c0 1190 	str.w	r1, [r0, #400]	; 0x190
+}
+ 80005a6:	4770      	bx	lr
+
+080005a8 <USB_SetSEPxTXFD>:
+{
+    /* Check the parameters */
+    assert_param(IS_USB_ENDPOINT(EndPointNumber));
+    assert_param(IS_USB_SEPx_TXFD_VALUE(RegValue));
+
+    MDR_USB->USB_SEP_FIFO[EndPointNumber].TXFD = RegValue;
+ 80005a8:	01c0      	lsls	r0, r0, #7
+ 80005aa:	f100 4080 	add.w	r0, r0, #1073741824	; 0x40000000
+ 80005ae:	f500 3080 	add.w	r0, r0, #65536	; 0x10000
+ 80005b2:	f8c0 11c0 	str.w	r1, [r0, #448]	; 0x1c0
+}
+ 80005b6:	4770      	bx	lr
+
+080005b8 <USB_SetSEPxTXFDC>:
+{
+    /* Check the parameters */
+    assert_param(IS_USB_ENDPOINT(EndPointNumber));
+    assert_param(IS_USB_SEPx_TXFDC_VALUE(RegValue));
+
+    MDR_USB->USB_SEP_FIFO[EndPointNumber].TXFDC = RegValue;
+ 80005b8:	01c0      	lsls	r0, r0, #7
+ 80005ba:	f100 4080 	add.w	r0, r0, #1073741824	; 0x40000000
+ 80005be:	f500 3080 	add.w	r0, r0, #65536	; 0x10000
+ 80005c2:	f8c0 11d0 	str.w	r1, [r0, #464]	; 0x1d0
+}
+ 80005c6:	4770      	bx	lr
+
+080005c8 <USB_SEPxToggleEPDATASEQ>:
+    uint32_t tmpreg;
+
+    /* Check the parameters */
+    assert_param(IS_USB_ENDPOINT(EndPointNumber));
+
+    tmpreg = MDR_USB->USB_SEP[EndPointNumber].CTRL;
+ 80005c8:	0100      	lsls	r0, r0, #4
+ 80005ca:	f100 4080 	add.w	r0, r0, #1073741824	; 0x40000000
+ 80005ce:	f500 3080 	add.w	r0, r0, #65536	; 0x10000
+ 80005d2:	f8d0 3100 	ldr.w	r3, [r0, #256]	; 0x100
+    tmpreg = tmpreg ^ USB_SEPx_CTRL_EPDATASEQ_Data1;
+ 80005d6:	f083 0304 	eor.w	r3, r3, #4
+    MDR_USB->USB_SEP[EndPointNumber].CTRL = tmpreg;
+ 80005da:	f8c0 3100 	str.w	r3, [r0, #256]	; 0x100
+}
+ 80005de:	4770      	bx	lr
+
+080005e0 <DELAY_SYSTICK_Init>:
+  * @param  None.
+  * @retval None.
+  */
+void DELAY_SYSTICK_Init(void)
+{
+    SysTick->LOAD = SysTick_LOAD_RELOAD_Msk;
+ 80005e0:	f04f 23e0 	mov.w	r3, #3758153728	; 0xe000e000
+ 80005e4:	f06f 427f 	mvn.w	r2, #4278190080	; 0xff000000
+ 80005e8:	615a      	str	r2, [r3, #20]
+    SysTick->VAL  = 0UL;
+ 80005ea:	2200      	movs	r2, #0
+ 80005ec:	619a      	str	r2, [r3, #24]
+    SysTick->CTRL = SysTick_CTRL_CLKSOURCE_Msk |
+ 80005ee:	2205      	movs	r2, #5
+ 80005f0:	611a      	str	r2, [r3, #16]
+                    SysTick_CTRL_ENABLE_Msk;
+}
+ 80005f2:	4770      	bx	lr
+
+080005f4 <DELAY_TIMER_Init>:
+void DELAY_TIMER_Init(MDR_TIMER_TypeDef* TIMERx)
+{
+    /* Check the parameters */
+    assert_param(IS_DELAY_TIMER_ALL_PERIPH(TIMERx));
+
+    MDR_RST_CLK->PER_CLOCK |= PCLK_BIT(TIMERx);
+ 80005f4:	4a1d      	ldr	r2, [pc, #116]	; (800066c <DELAY_TIMER_Init+0x78>)
+ 80005f6:	69d1      	ldr	r1, [r2, #28]
+ 80005f8:	f3c0 3cc4 	ubfx	ip, r0, #15, #5
+ 80005fc:	2301      	movs	r3, #1
+ 80005fe:	fa03 f30c 	lsl.w	r3, r3, ip
+ 8000602:	430b      	orrs	r3, r1
+ 8000604:	61d3      	str	r3, [r2, #28]
+
+    if(TIMERx == MDR_TIMER1)
+ 8000606:	4b1a      	ldr	r3, [pc, #104]	; (8000670 <DELAY_TIMER_Init+0x7c>)
+ 8000608:	4298      	cmp	r0, r3
+ 800060a:	d00f      	beq.n	800062c <DELAY_TIMER_Init+0x38>
+    {
+        MDR_RST_CLK->TIM_CLOCK &= ~RST_CLK_TIM_CLOCK_TIM1_BRG_Msk;
+        MDR_RST_CLK->TIM_CLOCK |= RST_CLK_TIM_CLOCK_TIM1_CLK_EN;
+    }
+    else if(TIMERx == MDR_TIMER2)
+ 800060c:	4b19      	ldr	r3, [pc, #100]	; (8000674 <DELAY_TIMER_Init+0x80>)
+ 800060e:	4298      	cmp	r0, r3
+ 8000610:	d016      	beq.n	8000640 <DELAY_TIMER_Init+0x4c>
+    {
+        MDR_RST_CLK->TIM_CLOCK &= ~RST_CLK_TIM_CLOCK_TIM2_BRG_Msk;
+        MDR_RST_CLK->TIM_CLOCK |= RST_CLK_TIM_CLOCK_TIM2_CLK_EN;
+    }
+    else if(TIMERx == MDR_TIMER3)
+ 8000612:	4b19      	ldr	r3, [pc, #100]	; (8000678 <DELAY_TIMER_Init+0x84>)
+ 8000614:	4298      	cmp	r0, r3
+ 8000616:	d01e      	beq.n	8000656 <DELAY_TIMER_Init+0x62>
+        MDR_RST_CLK->UART_CLOCK &= ~RST_CLK_UART_CLOCK_TIM4_BRG_Msk;
+        MDR_RST_CLK->UART_CLOCK |= RST_CLK_UART_CLOCK_TIM4_CLK_EN;
+    }
+#endif
+
+    TIMERx->CNTRL = 0UL;
+ 8000618:	2300      	movs	r3, #0
+ 800061a:	60c3      	str	r3, [r0, #12]
+#if ((defined (USE_MDR32F9xI)) || (defined (USE_MDR32FG16S1QI)))
+    TIMERx->ARR = 0xFFFF;
+ 800061c:	f64f 72ff 	movw	r2, #65535	; 0xffff
+ 8000620:	6082      	str	r2, [r0, #8]
+#elif (defined (USE_MDR32F1QI))
+    TIMERx->ARR = 0xFFFFFFFF;
+#endif
+    TIMERx->PSG = 0UL;
+ 8000622:	6043      	str	r3, [r0, #4]
+    TIMERx->STATUS = 0UL;
+ 8000624:	6543      	str	r3, [r0, #84]	; 0x54
+    TIMERx->CNTRL = TIMER_CNTRL_CNT_EN;
+ 8000626:	2301      	movs	r3, #1
+ 8000628:	60c3      	str	r3, [r0, #12]
+}
+ 800062a:	4770      	bx	lr
+        MDR_RST_CLK->TIM_CLOCK &= ~RST_CLK_TIM_CLOCK_TIM1_BRG_Msk;
+ 800062c:	4613      	mov	r3, r2
+ 800062e:	6a52      	ldr	r2, [r2, #36]	; 0x24
+ 8000630:	f022 02ff 	bic.w	r2, r2, #255	; 0xff
+ 8000634:	625a      	str	r2, [r3, #36]	; 0x24
+        MDR_RST_CLK->TIM_CLOCK |= RST_CLK_TIM_CLOCK_TIM1_CLK_EN;
+ 8000636:	6a5a      	ldr	r2, [r3, #36]	; 0x24
+ 8000638:	f042 7280 	orr.w	r2, r2, #16777216	; 0x1000000
+ 800063c:	625a      	str	r2, [r3, #36]	; 0x24
+ 800063e:	e7eb      	b.n	8000618 <DELAY_TIMER_Init+0x24>
+        MDR_RST_CLK->TIM_CLOCK &= ~RST_CLK_TIM_CLOCK_TIM2_BRG_Msk;
+ 8000640:	f5a3 23b0 	sub.w	r3, r3, #360448	; 0x58000
+ 8000644:	6a5a      	ldr	r2, [r3, #36]	; 0x24
+ 8000646:	f422 427f 	bic.w	r2, r2, #65280	; 0xff00
+ 800064a:	625a      	str	r2, [r3, #36]	; 0x24
+        MDR_RST_CLK->TIM_CLOCK |= RST_CLK_TIM_CLOCK_TIM2_CLK_EN;
+ 800064c:	6a5a      	ldr	r2, [r3, #36]	; 0x24
+ 800064e:	f042 7200 	orr.w	r2, r2, #33554432	; 0x2000000
+ 8000652:	625a      	str	r2, [r3, #36]	; 0x24
+ 8000654:	e7e0      	b.n	8000618 <DELAY_TIMER_Init+0x24>
+        MDR_RST_CLK->TIM_CLOCK &= ~RST_CLK_TIM_CLOCK_TIM3_BRG_Msk;
+ 8000656:	f5a3 23c0 	sub.w	r3, r3, #393216	; 0x60000
+ 800065a:	6a5a      	ldr	r2, [r3, #36]	; 0x24
+ 800065c:	f422 027f 	bic.w	r2, r2, #16711680	; 0xff0000
+ 8000660:	625a      	str	r2, [r3, #36]	; 0x24
+        MDR_RST_CLK->TIM_CLOCK |= RST_CLK_TIM_CLOCK_TIM3_CLK_EN;
+ 8000662:	6a5a      	ldr	r2, [r3, #36]	; 0x24
+ 8000664:	f042 6280 	orr.w	r2, r2, #67108864	; 0x4000000
+ 8000668:	625a      	str	r2, [r3, #36]	; 0x24
+ 800066a:	e7d5      	b.n	8000618 <DELAY_TIMER_Init+0x24>
+ 800066c:	40020000 	.word	0x40020000
+ 8000670:	40070000 	.word	0x40070000
+ 8000674:	40078000 	.word	0x40078000
+ 8000678:	40080000 	.word	0x40080000
+
+0800067c <DELAY_DWT_Init>:
+  * @param  None.
+  * @retval None.
+  */
+void DELAY_DWT_Init(void)
+{
+    CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
+ 800067c:	4a06      	ldr	r2, [pc, #24]	; (8000698 <DELAY_DWT_Init+0x1c>)
+ 800067e:	f8d2 30fc 	ldr.w	r3, [r2, #252]	; 0xfc
+ 8000682:	f043 7380 	orr.w	r3, r3, #16777216	; 0x1000000
+ 8000686:	f8c2 30fc 	str.w	r3, [r2, #252]	; 0xfc
+    DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
+ 800068a:	f5a2 425d 	sub.w	r2, r2, #56576	; 0xdd00
+ 800068e:	6813      	ldr	r3, [r2, #0]
+ 8000690:	f043 0301 	orr.w	r3, r3, #1
+ 8000694:	6013      	str	r3, [r2, #0]
+}
+ 8000696:	4770      	bx	lr
+ 8000698:	e000ed00 	.word	0xe000ed00
+
+0800069c <DELAY_Init>:
+    DelayMode = Mode;
+ 800069c:	4b21      	ldr	r3, [pc, #132]	; (8000724 <DELAY_Init+0x88>)
+ 800069e:	6018      	str	r0, [r3, #0]
+    if(DelayMode == DELAY_MODE_PROGRAM)
+ 80006a0:	b970      	cbnz	r0, 80006c0 <DELAY_Init+0x24>
+        DelayProgramConstUs = DELAY_PROGRAM_GET_CONST_US(SystemCoreClock);
+ 80006a2:	4b21      	ldr	r3, [pc, #132]	; (8000728 <DELAY_Init+0x8c>)
+ 80006a4:	681b      	ldr	r3, [r3, #0]
+ 80006a6:	4a21      	ldr	r2, [pc, #132]	; (800072c <DELAY_Init+0x90>)
+ 80006a8:	fba2 1203 	umull	r1, r2, r2, r3
+ 80006ac:	0b12      	lsrs	r2, r2, #12
+ 80006ae:	4920      	ldr	r1, [pc, #128]	; (8000730 <DELAY_Init+0x94>)
+ 80006b0:	600a      	str	r2, [r1, #0]
+        DelayProgramConstMs = DELAY_PROGRAM_GET_CONST_MS(SystemCoreClock);
+ 80006b2:	4a20      	ldr	r2, [pc, #128]	; (8000734 <DELAY_Init+0x98>)
+ 80006b4:	fba2 2303 	umull	r2, r3, r2, r3
+ 80006b8:	09db      	lsrs	r3, r3, #7
+ 80006ba:	4a1f      	ldr	r2, [pc, #124]	; (8000738 <DELAY_Init+0x9c>)
+ 80006bc:	6013      	str	r3, [r2, #0]
+ 80006be:	4770      	bx	lr
+{
+ 80006c0:	b510      	push	{r4, lr}
+        DelayCounterConstUs = DELAY_COUNTER_GET_CONST_US(SystemCoreClock);
+ 80006c2:	4b19      	ldr	r3, [pc, #100]	; (8000728 <DELAY_Init+0x8c>)
+ 80006c4:	681b      	ldr	r3, [r3, #0]
+ 80006c6:	4a1d      	ldr	r2, [pc, #116]	; (800073c <DELAY_Init+0xa0>)
+ 80006c8:	fba2 1203 	umull	r1, r2, r2, r3
+ 80006cc:	0c92      	lsrs	r2, r2, #18
+ 80006ce:	491c      	ldr	r1, [pc, #112]	; (8000740 <DELAY_Init+0xa4>)
+ 80006d0:	600a      	str	r2, [r1, #0]
+        DelayCounterConstMs = DELAY_COUNTER_GET_CONST_MS(SystemCoreClock);
+ 80006d2:	4a1c      	ldr	r2, [pc, #112]	; (8000744 <DELAY_Init+0xa8>)
+ 80006d4:	fba2 2303 	umull	r2, r3, r2, r3
+ 80006d8:	099b      	lsrs	r3, r3, #6
+ 80006da:	4a1b      	ldr	r2, [pc, #108]	; (8000748 <DELAY_Init+0xac>)
+ 80006dc:	6013      	str	r3, [r2, #0]
+        switch (DelayMode)
+ 80006de:	3801      	subs	r0, #1
+ 80006e0:	2804      	cmp	r0, #4
+ 80006e2:	d806      	bhi.n	80006f2 <DELAY_Init+0x56>
+ 80006e4:	e8df f000 	tbb	[pc, r0]
+ 80006e8:	140d0603 	.word	0x140d0603
+ 80006ec:	1b          	.byte	0x1b
+ 80006ed:	00          	.byte	0x00
+                DELAY_SYSTICK_Init();
+ 80006ee:	f7ff ff77 	bl	80005e0 <DELAY_SYSTICK_Init>
+}
+ 80006f2:	bd10      	pop	{r4, pc}
+                DELAY_TIMER_Init(MDR_TIMER1);
+ 80006f4:	4c15      	ldr	r4, [pc, #84]	; (800074c <DELAY_Init+0xb0>)
+ 80006f6:	4620      	mov	r0, r4
+ 80006f8:	f7ff ff7c 	bl	80005f4 <DELAY_TIMER_Init>
+                DelayTimer = MDR_TIMER1;
+ 80006fc:	4b14      	ldr	r3, [pc, #80]	; (8000750 <DELAY_Init+0xb4>)
+ 80006fe:	601c      	str	r4, [r3, #0]
+                break;
+ 8000700:	e7f7      	b.n	80006f2 <DELAY_Init+0x56>
+                DELAY_TIMER_Init(MDR_TIMER2);
+ 8000702:	4c14      	ldr	r4, [pc, #80]	; (8000754 <DELAY_Init+0xb8>)
+ 8000704:	4620      	mov	r0, r4
+ 8000706:	f7ff ff75 	bl	80005f4 <DELAY_TIMER_Init>
+                DelayTimer = MDR_TIMER2;
+ 800070a:	4b11      	ldr	r3, [pc, #68]	; (8000750 <DELAY_Init+0xb4>)
+ 800070c:	601c      	str	r4, [r3, #0]
+                break;
+ 800070e:	e7f0      	b.n	80006f2 <DELAY_Init+0x56>
+                DELAY_TIMER_Init(MDR_TIMER3);
+ 8000710:	4c11      	ldr	r4, [pc, #68]	; (8000758 <DELAY_Init+0xbc>)
+ 8000712:	4620      	mov	r0, r4
+ 8000714:	f7ff ff6e 	bl	80005f4 <DELAY_TIMER_Init>
+                DelayTimer = MDR_TIMER3;
+ 8000718:	4b0d      	ldr	r3, [pc, #52]	; (8000750 <DELAY_Init+0xb4>)
+ 800071a:	601c      	str	r4, [r3, #0]
+                break;
+ 800071c:	e7e9      	b.n	80006f2 <DELAY_Init+0x56>
+                DELAY_DWT_Init();
+ 800071e:	f7ff ffad 	bl	800067c <DELAY_DWT_Init>
+}
+ 8000722:	e7e6      	b.n	80006f2 <DELAY_Init+0x56>
+ 8000724:	200000c8 	.word	0x200000c8
+ 8000728:	20000000 	.word	0x20000000
+ 800072c:	b2e0782f 	.word	0xb2e0782f
+ 8000730:	20000010 	.word	0x20000010
+ 8000734:	057619f1 	.word	0x057619f1
+ 8000738:	2000000c 	.word	0x2000000c
+ 800073c:	431bde83 	.word	0x431bde83
+ 8000740:	20000008 	.word	0x20000008
+ 8000744:	10624dd3 	.word	0x10624dd3
+ 8000748:	20000004 	.word	0x20000004
+ 800074c:	40070000 	.word	0x40070000
+ 8000750:	20000014 	.word	0x20000014
+ 8000754:	40078000 	.word	0x40078000
+ 8000758:	40080000 	.word	0x40080000
+
+0800075c <USB_CDC_OnDataSent>:
+  * @retval @ref USB_Result.
+  */
+static USB_Result USB_CDC_OnDataSent(USB_EP_TypeDef EPx, uint8_t* Buffer, uint32_t Length)
+{
+    /* Release "busy" flag and call user's handler */
+    USB_CDCContext.CDC_SendDataStatus = USB_SUCCESS;
+ 800075c:	2000      	movs	r0, #0
+ 800075e:	4b01      	ldr	r3, [pc, #4]	; (8000764 <USB_CDC_OnDataSent+0x8>)
+ 8000760:	8118      	strh	r0, [r3, #8]
+
+    return USB_CDC_HANDLE_DATA_SENT;
+}
+ 8000762:	4770      	bx	lr
+ 8000764:	200000d4 	.word	0x200000d4
+
+08000768 <USB_CDC_OnDataReceive>:
+  * @param  Buffer: Pointer to the user's buffer with received data
+  * @param  Length: Length of data
+  * @retval @ref USB_Result.
+  */
+static USB_Result USB_CDC_OnDataReceive(USB_EP_TypeDef EPx, uint8_t* Buffer, uint32_t Length)
+{
+ 8000768:	b508      	push	{r3, lr}
+ 800076a:	4608      	mov	r0, r1
+    /* Call user's handler */
+    USB_Result result = USB_CDC_HANDLE_DATA_RECEIVE(Buffer, Length);
+ 800076c:	4611      	mov	r1, r2
+ 800076e:	f000 ffbb 	bl	80016e8 <USB_CDC_RecieveData>
+
+    /* If handler returns USB_SUCCESS, wait for another portion. Otherwise, stop to receive
+    * incoming data */
+    if (result != USB_SUCCESS)
+ 8000772:	b118      	cbz	r0, 800077c <USB_CDC_OnDataReceive+0x14>
+    {
+        USB_CDCContext.CDC_ReceiveDataStatus = USB_ERR_BUSY;
+ 8000774:	4b08      	ldr	r3, [pc, #32]	; (8000798 <USB_CDC_OnDataReceive+0x30>)
+ 8000776:	f44f 7200 	mov.w	r2, #512	; 0x200
+ 800077a:	815a      	strh	r2, [r3, #10]
+    }
+    if (USB_CDCContext.CDC_ReceiveDataStatus == USB_SUCCESS)
+ 800077c:	4b06      	ldr	r3, [pc, #24]	; (8000798 <USB_CDC_OnDataReceive+0x30>)
+ 800077e:	895b      	ldrh	r3, [r3, #10]
+ 8000780:	b29b      	uxth	r3, r3
+ 8000782:	b10b      	cbz	r3, 8000788 <USB_CDC_OnDataReceive+0x20>
+        return USB_EP_doDataOut(USB_CDC_EP_RECEIVE, USB_CDCContext.CDC_ReceiveBuffer,
+                USB_CDCContext.CDC_DataPortionLength, USB_CDC_OnDataReceive);
+    }
+    else
+    {
+        return USB_ERROR;
+ 8000784:	2001      	movs	r0, #1
+    }
+}
+ 8000786:	bd08      	pop	{r3, pc}
+        return USB_EP_doDataOut(USB_CDC_EP_RECEIVE, USB_CDCContext.CDC_ReceiveBuffer,
+ 8000788:	4903      	ldr	r1, [pc, #12]	; (8000798 <USB_CDC_OnDataReceive+0x30>)
+ 800078a:	4b04      	ldr	r3, [pc, #16]	; (800079c <USB_CDC_OnDataReceive+0x34>)
+ 800078c:	684a      	ldr	r2, [r1, #4]
+ 800078e:	6809      	ldr	r1, [r1, #0]
+ 8000790:	2003      	movs	r0, #3
+ 8000792:	f000 f9d3 	bl	8000b3c <USB_EP_doDataOut>
+ 8000796:	e7f6      	b.n	8000786 <USB_CDC_OnDataReceive+0x1e>
+ 8000798:	200000d4 	.word	0x200000d4
+ 800079c:	08000769 	.word	0x08000769
+
+080007a0 <USB_CDC_DoDataOut>:
+  */
+static USB_Result USB_CDC_DoDataOut(USB_EP_TypeDef EPx, uint8_t* Buffer, uint32_t Length)
+{
+    USB_Result result;
+
+    switch (USB_CurrentSetupPacket.bRequest)
+ 80007a0:	4b0a      	ldr	r3, [pc, #40]	; (80007cc <USB_CDC_DoDataOut+0x2c>)
+ 80007a2:	785b      	ldrb	r3, [r3, #1]
+ 80007a4:	2b20      	cmp	r3, #32
+ 80007a6:	d001      	beq.n	80007ac <USB_CDC_DoDataOut+0xc>
+            result = USB_CDC_HANDLE_SET_LINE_CODING(USB_CurrentSetupPacket.wIndex,
+                                                    (const USB_CDC_LineCoding_TypeDef*)Buffer);
+            break;
+#endif /* USB_CDC_LINE_CODING_SUPPORTED */
+        default:
+            result = USB_ERR_INV_REQ;
+ 80007a8:	2002      	movs	r0, #2
+    }
+
+    /* Initiate Status Stage */
+    return result == USB_SUCCESS ? USB_EP_doDataIn(EPx, 0, 0, 0) : result;
+}
+ 80007aa:	4770      	bx	lr
+{
+ 80007ac:	b510      	push	{r4, lr}
+ 80007ae:	4604      	mov	r4, r0
+            result = USB_CDC_HANDLE_SET_LINE_CODING(USB_CurrentSetupPacket.wIndex,
+ 80007b0:	4b06      	ldr	r3, [pc, #24]	; (80007cc <USB_CDC_DoDataOut+0x2c>)
+ 80007b2:	8898      	ldrh	r0, [r3, #4]
+ 80007b4:	f001 f800 	bl	80017b8 <USB_CDC_SetLineCoding>
+ 80007b8:	4603      	mov	r3, r0
+    return result == USB_SUCCESS ? USB_EP_doDataIn(EPx, 0, 0, 0) : result;
+ 80007ba:	b100      	cbz	r0, 80007be <USB_CDC_DoDataOut+0x1e>
+}
+ 80007bc:	bd10      	pop	{r4, pc}
+    return result == USB_SUCCESS ? USB_EP_doDataIn(EPx, 0, 0, 0) : result;
+ 80007be:	4602      	mov	r2, r0
+ 80007c0:	4601      	mov	r1, r0
+ 80007c2:	4620      	mov	r0, r4
+ 80007c4:	f000 f996 	bl	8000af4 <USB_EP_doDataIn>
+ 80007c8:	e7f8      	b.n	80007bc <USB_CDC_DoDataOut+0x1c>
+ 80007ca:	bf00      	nop
+ 80007cc:	200000f4 	.word	0x200000f4
+
+080007d0 <USB_CDC_Init>:
+    USB_CDCContext.CDC_ReceiveBuffer = ReceiveBuffer;
+ 80007d0:	4b05      	ldr	r3, [pc, #20]	; (80007e8 <USB_CDC_Init+0x18>)
+ 80007d2:	6018      	str	r0, [r3, #0]
+    USB_CDCContext.CDC_DataPortionLength = DataPortionLength;
+ 80007d4:	6059      	str	r1, [r3, #4]
+    USB_CDCContext.CDC_SendDataStatus = USB_SUCCESS;
+ 80007d6:	2000      	movs	r0, #0
+ 80007d8:	8118      	strh	r0, [r3, #8]
+    USB_CDCContext.CDC_ReceiveDataStatus = StartReceiving ? USB_SUCCESS : USB_ERR_BUSY;
+ 80007da:	fab2 f282 	clz	r2, r2
+ 80007de:	0952      	lsrs	r2, r2, #5
+ 80007e0:	0252      	lsls	r2, r2, #9
+ 80007e2:	815a      	strh	r2, [r3, #10]
+}
+ 80007e4:	4770      	bx	lr
+ 80007e6:	bf00      	nop
+ 80007e8:	200000d4 	.word	0x200000d4
+
+080007ec <USB_CDC_SetReceiveBuffer>:
+    USB_CDCContext.CDC_ReceiveBuffer = ReceiveBuffer;
+ 80007ec:	4b02      	ldr	r3, [pc, #8]	; (80007f8 <USB_CDC_SetReceiveBuffer+0xc>)
+ 80007ee:	6018      	str	r0, [r3, #0]
+    USB_CDCContext.CDC_DataPortionLength = DataPortionLength;
+ 80007f0:	6059      	str	r1, [r3, #4]
+}
+ 80007f2:	2000      	movs	r0, #0
+ 80007f4:	4770      	bx	lr
+ 80007f6:	bf00      	nop
+ 80007f8:	200000d4 	.word	0x200000d4
+
+080007fc <USB_CDC_ReceiveStart>:
+{
+ 80007fc:	b508      	push	{r3, lr}
+    USB_CDCContext.CDC_ReceiveDataStatus = USB_SUCCESS;
+ 80007fe:	4905      	ldr	r1, [pc, #20]	; (8000814 <USB_CDC_ReceiveStart+0x18>)
+ 8000800:	2300      	movs	r3, #0
+ 8000802:	814b      	strh	r3, [r1, #10]
+    return USB_EP_doDataOut(USB_CDC_EP_RECEIVE, USB_CDCContext.CDC_ReceiveBuffer,
+ 8000804:	4b04      	ldr	r3, [pc, #16]	; (8000818 <USB_CDC_ReceiveStart+0x1c>)
+ 8000806:	684a      	ldr	r2, [r1, #4]
+ 8000808:	6809      	ldr	r1, [r1, #0]
+ 800080a:	2003      	movs	r0, #3
+ 800080c:	f000 f996 	bl	8000b3c <USB_EP_doDataOut>
+}
+ 8000810:	bd08      	pop	{r3, pc}
+ 8000812:	bf00      	nop
+ 8000814:	200000d4 	.word	0x200000d4
+ 8000818:	08000769 	.word	0x08000769
+
+0800081c <USB_CDC_SendDataReady>:
+    USB_Result result = USB_CDCContext.CDC_SendDataStatus;
+ 800081c:	4b01      	ldr	r3, [pc, #4]	; (8000824 <USB_CDC_SendDataReady+0x8>)
+ 800081e:	8918      	ldrh	r0, [r3, #8]
+}
+ 8000820:	b280      	uxth	r0, r0
+ 8000822:	4770      	bx	lr
+ 8000824:	200000d4 	.word	0x200000d4
+
+08000828 <USB_CDC_SendData>:
+{
+ 8000828:	b508      	push	{r3, lr}
+ 800082a:	4684      	mov	ip, r0
+    USB_Result result = USB_CDCContext.CDC_SendDataStatus;
+ 800082c:	4b07      	ldr	r3, [pc, #28]	; (800084c <USB_CDC_SendData+0x24>)
+ 800082e:	891b      	ldrh	r3, [r3, #8]
+ 8000830:	b298      	uxth	r0, r3
+    if (result == USB_SUCCESS)
+ 8000832:	b100      	cbz	r0, 8000836 <USB_CDC_SendData+0xe>
+}
+ 8000834:	bd08      	pop	{r3, pc}
+        USB_CDCContext.CDC_SendDataStatus = USB_ERR_BUSY;
+ 8000836:	4b05      	ldr	r3, [pc, #20]	; (800084c <USB_CDC_SendData+0x24>)
+ 8000838:	f44f 7200 	mov.w	r2, #512	; 0x200
+ 800083c:	811a      	strh	r2, [r3, #8]
+        result = USB_EP_doDataIn(USB_CDC_EP_SEND, Buffer, Length, USB_CDC_OnDataSent);
+ 800083e:	4b04      	ldr	r3, [pc, #16]	; (8000850 <USB_CDC_SendData+0x28>)
+ 8000840:	460a      	mov	r2, r1
+ 8000842:	4661      	mov	r1, ip
+ 8000844:	2001      	movs	r0, #1
+ 8000846:	f000 f955 	bl	8000af4 <USB_EP_doDataIn>
+ 800084a:	e7f3      	b.n	8000834 <USB_CDC_SendData+0xc>
+ 800084c:	200000d4 	.word	0x200000d4
+ 8000850:	0800075d 	.word	0x0800075d
+
+08000854 <USB_CDC_Reset>:
+{
+ 8000854:	b510      	push	{r4, lr}
+    result = USB_DeviceReset();
+ 8000856:	f000 fb21 	bl	8000e9c <USB_DeviceReset>
+    if (result == USB_SUCCESS)
+ 800085a:	4604      	mov	r4, r0
+ 800085c:	b108      	cbz	r0, 8000862 <USB_CDC_Reset+0xe>
+}
+ 800085e:	4620      	mov	r0, r4
+ 8000860:	bd10      	pop	{r4, pc}
+        USB_EP_Init(USB_CDC_EP_SEND, USB_SEPx_CTRL_EPEN_Enable | USB_SEPx_CTRL_EPDATASEQ_Data1,
+ 8000862:	2200      	movs	r2, #0
+ 8000864:	2105      	movs	r1, #5
+ 8000866:	2001      	movs	r0, #1
+ 8000868:	f000 f8e8 	bl	8000a3c <USB_EP_Init>
+        USB_EP_Init(USB_CDC_EP_STATE, USB_SEPx_CTRL_EPEN_Enable | USB_SEPx_CTRL_EPDATASEQ_Data1,
+ 800086c:	2200      	movs	r2, #0
+ 800086e:	2105      	movs	r1, #5
+ 8000870:	2002      	movs	r0, #2
+ 8000872:	f000 f8e3 	bl	8000a3c <USB_EP_Init>
+        USB_EP_Init(USB_CDC_EP_RECEIVE, USB_SEPx_CTRL_EPEN_Enable, 0);
+ 8000876:	2200      	movs	r2, #0
+ 8000878:	2101      	movs	r1, #1
+ 800087a:	2003      	movs	r0, #3
+ 800087c:	f000 f8de 	bl	8000a3c <USB_EP_Init>
+        if (USB_CDCContext.CDC_ReceiveDataStatus == USB_SUCCESS)
+ 8000880:	4b06      	ldr	r3, [pc, #24]	; (800089c <USB_CDC_Reset+0x48>)
+ 8000882:	895b      	ldrh	r3, [r3, #10]
+ 8000884:	b29b      	uxth	r3, r3
+ 8000886:	2b00      	cmp	r3, #0
+ 8000888:	d1e9      	bne.n	800085e <USB_CDC_Reset+0xa>
+            result = USB_EP_doDataOut(USB_CDC_EP_RECEIVE, USB_CDCContext.CDC_ReceiveBuffer,
+ 800088a:	4904      	ldr	r1, [pc, #16]	; (800089c <USB_CDC_Reset+0x48>)
+ 800088c:	4b04      	ldr	r3, [pc, #16]	; (80008a0 <USB_CDC_Reset+0x4c>)
+ 800088e:	684a      	ldr	r2, [r1, #4]
+ 8000890:	6809      	ldr	r1, [r1, #0]
+ 8000892:	2003      	movs	r0, #3
+ 8000894:	f000 f952 	bl	8000b3c <USB_EP_doDataOut>
+ 8000898:	4604      	mov	r4, r0
+ 800089a:	e7e0      	b.n	800085e <USB_CDC_Reset+0xa>
+ 800089c:	200000d4 	.word	0x200000d4
+ 80008a0:	08000769 	.word	0x08000769
+
+080008a4 <USB_CDC_GetDescriptor>:
+{
+ 80008a4:	b508      	push	{r3, lr}
+        switch (wVALUE>>8)      /* Descriptor type */
+ 80008a6:	0a03      	lsrs	r3, r0, #8
+ 80008a8:	3b01      	subs	r3, #1
+ 80008aa:	2b03      	cmp	r3, #3
+ 80008ac:	d816      	bhi.n	80008dc <USB_CDC_GetDescriptor+0x38>
+ 80008ae:	e8df f003 	tbb	[pc, r3]
+ 80008b2:	190b      	.short	0x190b
+ 80008b4:	1c02      	.short	0x1c02
+                if ((uint32_t)index < sizeof(string_descriptors) / sizeof(string_descriptors[0]))
+ 80008b6:	f010 0ffc 	tst.w	r0, #252	; 0xfc
+ 80008ba:	d111      	bne.n	80008e0 <USB_CDC_GetDescriptor+0x3c>
+        int index = (int)(wVALUE&0xFF); 
+ 80008bc:	b2c0      	uxtb	r0, r0
+                    pDescr = (uint8_t*)string_descriptors[index];
+ 80008be:	4b0c      	ldr	r3, [pc, #48]	; (80008f0 <USB_CDC_GetDescriptor+0x4c>)
+ 80008c0:	f853 1020 	ldr.w	r1, [r3, r0, lsl #2]
+                    length = pDescr[0]; // Первый байт дескриптора содержит его длину
+ 80008c4:	7808      	ldrb	r0, [r1, #0]
+ 80008c6:	e001      	b.n	80008cc <USB_CDC_GetDescriptor+0x28>
+        switch (wVALUE>>8)      /* Descriptor type */
+ 80008c8:	2012      	movs	r0, #18
+ 80008ca:	490a      	ldr	r1, [pc, #40]	; (80008f4 <USB_CDC_GetDescriptor+0x50>)
+        result = USB_EP_doDataIn(USB_EP0, pDescr, length, USB_DeviceDoStatusOutAck);
+ 80008cc:	4b0a      	ldr	r3, [pc, #40]	; (80008f8 <USB_CDC_GetDescriptor+0x54>)
+ 80008ce:	4282      	cmp	r2, r0
+ 80008d0:	bf28      	it	cs
+ 80008d2:	4602      	movcs	r2, r0
+ 80008d4:	2000      	movs	r0, #0
+ 80008d6:	f000 f90d 	bl	8000af4 <USB_EP_doDataIn>
+}
+ 80008da:	bd08      	pop	{r3, pc}
+        switch (wVALUE>>8)      /* Descriptor type */
+ 80008dc:	2001      	movs	r0, #1
+ 80008de:	e7fc      	b.n	80008da <USB_CDC_GetDescriptor+0x36>
+ 80008e0:	2001      	movs	r0, #1
+    return result;
+ 80008e2:	e7fa      	b.n	80008da <USB_CDC_GetDescriptor+0x36>
+                length = 0x43;
+ 80008e4:	2043      	movs	r0, #67	; 0x43
+                pDescr = Usb_CDC_Configuration_Descriptor;
+ 80008e6:	4905      	ldr	r1, [pc, #20]	; (80008fc <USB_CDC_GetDescriptor+0x58>)
+ 80008e8:	e7f0      	b.n	80008cc <USB_CDC_GetDescriptor+0x28>
+        switch (wVALUE>>8)      /* Descriptor type */
+ 80008ea:	2009      	movs	r0, #9
+ 80008ec:	4904      	ldr	r1, [pc, #16]	; (8000900 <USB_CDC_GetDescriptor+0x5c>)
+    if (result == USB_SUCCESS)
+ 80008ee:	e7ed      	b.n	80008cc <USB_CDC_GetDescriptor+0x28>
+ 80008f0:	20000018 	.word	0x20000018
+ 80008f4:	2000007c 	.word	0x2000007c
+ 80008f8:	08000b71 	.word	0x08000b71
+ 80008fc:	20000038 	.word	0x20000038
+ 8000900:	20000028 	.word	0x20000028
+
+08000904 <USB_CDC_ClassRequest>:
+{
+ 8000904:	b510      	push	{r4, lr}
+            wIndex = USB_CurrentSetupPacket.wIndex,
+ 8000906:	4b1f      	ldr	r3, [pc, #124]	; (8000984 <USB_CDC_ClassRequest+0x80>)
+ 8000908:	8898      	ldrh	r0, [r3, #4]
+            wLength = USB_CurrentSetupPacket.wLength;
+ 800090a:	88dc      	ldrh	r4, [r3, #6]
+    switch (USB_CurrentSetupPacket.bRequest)
+ 800090c:	785b      	ldrb	r3, [r3, #1]
+ 800090e:	2b21      	cmp	r3, #33	; 0x21
+ 8000910:	d01e      	beq.n	8000950 <USB_CDC_ClassRequest+0x4c>
+ 8000912:	2b22      	cmp	r3, #34	; 0x22
+ 8000914:	d00f      	beq.n	8000936 <USB_CDC_ClassRequest+0x32>
+ 8000916:	2b20      	cmp	r3, #32
+ 8000918:	d001      	beq.n	800091e <USB_CDC_ClassRequest+0x1a>
+ 800091a:	2001      	movs	r0, #1
+}
+ 800091c:	bd10      	pop	{r4, pc}
+            if (wLength == 7)
+ 800091e:	2c07      	cmp	r4, #7
+ 8000920:	d001      	beq.n	8000926 <USB_CDC_ClassRequest+0x22>
+                result = USB_ERR_INV_REQ;
+ 8000922:	2002      	movs	r0, #2
+ 8000924:	e7fa      	b.n	800091c <USB_CDC_ClassRequest+0x18>
+                result = USB_EP_doDataOut(USB_EP0, (uint8_t*)&CDC_ClassPacketData, wLength, USB_CDC_DoDataOut);
+ 8000926:	4b18      	ldr	r3, [pc, #96]	; (8000988 <USB_CDC_ClassRequest+0x84>)
+ 8000928:	2207      	movs	r2, #7
+ 800092a:	4918      	ldr	r1, [pc, #96]	; (800098c <USB_CDC_ClassRequest+0x88>)
+ 800092c:	2000      	movs	r0, #0
+ 800092e:	f000 f905 	bl	8000b3c <USB_EP_doDataOut>
+    if (result == USB_SUCCESS && wLength == 0)
+ 8000932:	2800      	cmp	r0, #0
+ 8000934:	d1f2      	bne.n	800091c <USB_CDC_ClassRequest+0x18>
+ 8000936:	bb14      	cbnz	r4, 800097e <USB_CDC_ClassRequest+0x7a>
+        result = (USB_CurrentSetupPacket.mRequestTypeData & 0x80) == USB_DEVICE_TO_HOST ?
+ 8000938:	4b12      	ldr	r3, [pc, #72]	; (8000984 <USB_CDC_ClassRequest+0x80>)
+                 USB_EP_doDataOut(USB_EP0, 0, 0, 0) :
+ 800093a:	f993 3000 	ldrsb.w	r3, [r3]
+ 800093e:	2b00      	cmp	r3, #0
+ 8000940:	db16      	blt.n	8000970 <USB_CDC_ClassRequest+0x6c>
+                 USB_EP_doDataIn(USB_EP0, 0, 0, 0);
+ 8000942:	2300      	movs	r3, #0
+ 8000944:	461a      	mov	r2, r3
+ 8000946:	4619      	mov	r1, r3
+ 8000948:	4618      	mov	r0, r3
+ 800094a:	f000 f8d3 	bl	8000af4 <USB_EP_doDataIn>
+ 800094e:	e7e5      	b.n	800091c <USB_CDC_ClassRequest+0x18>
+            if (wLength == 7)
+ 8000950:	2c07      	cmp	r4, #7
+ 8000952:	d001      	beq.n	8000958 <USB_CDC_ClassRequest+0x54>
+                result = USB_ERR_INV_REQ;
+ 8000954:	2002      	movs	r0, #2
+ 8000956:	e7e1      	b.n	800091c <USB_CDC_ClassRequest+0x18>
+                result = USB_CDC_HANDLE_GET_LINE_CODING(wIndex, &CDC_ClassPacketData.LineCoding);
+ 8000958:	490c      	ldr	r1, [pc, #48]	; (800098c <USB_CDC_ClassRequest+0x88>)
+ 800095a:	f000 ff1f 	bl	800179c <USB_CDC_GetLineCoding>
+                if (result == USB_SUCCESS)
+ 800095e:	2800      	cmp	r0, #0
+ 8000960:	d1dc      	bne.n	800091c <USB_CDC_ClassRequest+0x18>
+                    result = USB_EP_doDataIn(USB_EP0, (uint8_t*)&CDC_ClassPacketData, wLength, USB_DeviceDoStatusOutAck);
+ 8000962:	4b0b      	ldr	r3, [pc, #44]	; (8000990 <USB_CDC_ClassRequest+0x8c>)
+ 8000964:	2207      	movs	r2, #7
+ 8000966:	4909      	ldr	r1, [pc, #36]	; (800098c <USB_CDC_ClassRequest+0x88>)
+ 8000968:	2000      	movs	r0, #0
+ 800096a:	f000 f8c3 	bl	8000af4 <USB_EP_doDataIn>
+ 800096e:	e7e0      	b.n	8000932 <USB_CDC_ClassRequest+0x2e>
+                 USB_EP_doDataOut(USB_EP0, 0, 0, 0) :
+ 8000970:	2300      	movs	r3, #0
+ 8000972:	461a      	mov	r2, r3
+ 8000974:	4619      	mov	r1, r3
+ 8000976:	4618      	mov	r0, r3
+ 8000978:	f000 f8e0 	bl	8000b3c <USB_EP_doDataOut>
+ 800097c:	e7ce      	b.n	800091c <USB_CDC_ClassRequest+0x18>
+ 800097e:	2000      	movs	r0, #0
+ 8000980:	e7cc      	b.n	800091c <USB_CDC_ClassRequest+0x18>
+ 8000982:	bf00      	nop
+ 8000984:	200000f4 	.word	0x200000f4
+ 8000988:	080007a1 	.word	0x080007a1
+ 800098c:	200000cc 	.word	0x200000cc
+ 8000990:	08000b71 	.word	0x08000b71
+
+08000994 <USB_EP_SetReady>:
+  *             USB_EP0, USB_EP1, USB_EP2, USB_EP3.
+  * @param  val: Value for SEPxCTRL register.
+  * @retval None.
+  */
+static void USB_EP_SetReady(USB_EP_TypeDef EPx, uint32_t val)
+{
+ 8000994:	b538      	push	{r3, r4, r5, lr}
+ 8000996:	4604      	mov	r4, r0
+ 8000998:	460d      	mov	r5, r1
+    USB_EPContext_TypeDef *ep = USB_EPContext + EPx;
+
+    /* Clear pending bits */
+    USB_SetSIS(USB_SIS_Msk);
+ 800099a:	201f      	movs	r0, #31
+ 800099c:	f7ff fdd4 	bl	8000548 <USB_SetSIS>
+
+    ep->EP_WasScdone = RESET;
+ 80009a0:	222c      	movs	r2, #44	; 0x2c
+ 80009a2:	4b05      	ldr	r3, [pc, #20]	; (80009b8 <USB_EP_SetReady+0x24>)
+ 80009a4:	fb02 3304 	mla	r3, r2, r4, r3
+ 80009a8:	2200      	movs	r2, #0
+ 80009aa:	761a      	strb	r2, [r3, #24]
+
+    /* Set CTRL bits */
+    USB_SetSEPxCTRL(EPx, val);
+ 80009ac:	4629      	mov	r1, r5
+ 80009ae:	4620      	mov	r0, r4
+ 80009b0:	f7ff fd9c 	bl	80004ec <USB_SetSEPxCTRL>
+}
+ 80009b4:	bd38      	pop	{r3, r4, r5, pc}
+ 80009b6:	bf00      	nop
+ 80009b8:	200000fc 	.word	0x200000fc
+
+080009bc <USB_EP_sendInDataPortion>:
+{
+ 80009bc:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 80009be:	4607      	mov	r7, r0
+ 80009c0:	460c      	mov	r4, r1
+    USB_EPContext_TypeDef *ep = USB_EPContext + EPx;
+ 80009c2:	232c      	movs	r3, #44	; 0x2c
+ 80009c4:	4e14      	ldr	r6, [pc, #80]	; (8000a18 <USB_EP_sendInDataPortion+0x5c>)
+ 80009c6:	fb03 6600 	mla	r6, r3, r0, r6
+    TX_FIFO_FORCE_EMPTY(EPx);
+ 80009ca:	2101      	movs	r1, #1
+ 80009cc:	f7ff fdf4 	bl	80005b8 <USB_SetSEPxTXFDC>
+    switch (DataBitChange)
+ 80009d0:	2c01      	cmp	r4, #1
+ 80009d2:	d017      	beq.n	8000a04 <USB_EP_sendInDataPortion+0x48>
+ 80009d4:	2c02      	cmp	r4, #2
+ 80009d6:	d019      	beq.n	8000a0c <USB_EP_sendInDataPortion+0x50>
+    total = (ep->Buffer.IO_Buffer.offset + ep->Buffer.IO_Buffer.bytesToAck < ep->Buffer.IO_Buffer.length ?
+ 80009d8:	68f4      	ldr	r4, [r6, #12]
+ 80009da:	6935      	ldr	r5, [r6, #16]
+ 80009dc:	4425      	add	r5, r4
+ 80009de:	68b3      	ldr	r3, [r6, #8]
+ 80009e0:	429d      	cmp	r5, r3
+ 80009e2:	bf28      	it	cs
+ 80009e4:	461d      	movcs	r5, r3
+    for (i = ep->Buffer.IO_Buffer.offset; i < total; i++)
+ 80009e6:	42ac      	cmp	r4, r5
+ 80009e8:	d207      	bcs.n	80009fa <USB_EP_sendInDataPortion+0x3e>
+        USB_SetSEPxTXFD(EPx, ep->Buffer.IO_Buffer.pBuffer[i]);
+ 80009ea:	6873      	ldr	r3, [r6, #4]
+ 80009ec:	5d19      	ldrb	r1, [r3, r4]
+ 80009ee:	4638      	mov	r0, r7
+ 80009f0:	f7ff fdda 	bl	80005a8 <USB_SetSEPxTXFD>
+    for (i = ep->Buffer.IO_Buffer.offset; i < total; i++)
+ 80009f4:	3401      	adds	r4, #1
+ 80009f6:	42a5      	cmp	r5, r4
+ 80009f8:	d8f7      	bhi.n	80009ea <USB_EP_sendInDataPortion+0x2e>
+    USB_EP_SetReady(EPx, USB_SEPx_CTRL_EPRDY_Ready);
+ 80009fa:	2102      	movs	r1, #2
+ 80009fc:	4638      	mov	r0, r7
+ 80009fe:	f7ff ffc9 	bl	8000994 <USB_EP_SetReady>
+}
+ 8000a02:	bdf8      	pop	{r3, r4, r5, r6, r7, pc}
+            USB_SEPxToggleEPDATASEQ(EPx);
+ 8000a04:	4638      	mov	r0, r7
+ 8000a06:	f7ff fddf 	bl	80005c8 <USB_SEPxToggleEPDATASEQ>
+            break;
+ 8000a0a:	e7e5      	b.n	80009d8 <USB_EP_sendInDataPortion+0x1c>
+            USB_SetSEPxCTRL(EPx, USB_SEPx_CTRL_EPDATASEQ_Data1);
+ 8000a0c:	2104      	movs	r1, #4
+ 8000a0e:	4638      	mov	r0, r7
+ 8000a10:	f7ff fd6c 	bl	80004ec <USB_SetSEPxCTRL>
+            break;
+ 8000a14:	e7e0      	b.n	80009d8 <USB_EP_sendInDataPortion+0x1c>
+ 8000a16:	bf00      	nop
+ 8000a18:	200000fc 	.word	0x200000fc
+
+08000a1c <USB_Device_setAddressWork>:
+  * @param  Buffer: Pointer to the user's buffer with portion of data to be sent
+  * @param  Length: Length of data portion
+  * @retval @ref USB_Result.
+  */
+static USB_Result USB_Device_setAddressWork(USB_EP_TypeDef EPx, uint8_t* Buffer, uint32_t Length)
+{
+ 8000a1c:	b510      	push	{r4, lr}
+    /* Set address */
+    USB_SetSA(USB_DeviceContext.Address);
+ 8000a1e:	4c06      	ldr	r4, [pc, #24]	; (8000a38 <USB_Device_setAddressWork+0x1c>)
+ 8000a20:	68a0      	ldr	r0, [r4, #8]
+ 8000a22:	f7ff fda3 	bl	800056c <USB_SetSA>
+    /* Adjust device state */
+    USB_DeviceContext.USB_DeviceState = (USB_DeviceContext.Address ? USB_DEV_STATE_ADDRESS : USB_DEV_STATE_DEFAULT);
+ 8000a26:	68a3      	ldr	r3, [r4, #8]
+ 8000a28:	2b00      	cmp	r3, #0
+ 8000a2a:	bf0c      	ite	eq
+ 8000a2c:	2203      	moveq	r2, #3
+ 8000a2e:	2204      	movne	r2, #4
+ 8000a30:	7022      	strb	r2, [r4, #0]
+
+    return USB_SUCCESS;
+}
+ 8000a32:	2000      	movs	r0, #0
+ 8000a34:	bd10      	pop	{r4, pc}
+ 8000a36:	bf00      	nop
+ 8000a38:	200000e8 	.word	0x200000e8
+
+08000a3c <USB_EP_Init>:
+{
+ 8000a3c:	b538      	push	{r3, r4, r5, lr}
+    USB_EPContext_TypeDef *ep = USB_EPContext + EPx;
+ 8000a3e:	232c      	movs	r3, #44	; 0x2c
+ 8000a40:	fb03 fc00 	mul.w	ip, r3, r0
+ 8000a44:	4d0a      	ldr	r5, [pc, #40]	; (8000a70 <USB_EP_Init+0x34>)
+ 8000a46:	eb0c 0305 	add.w	r3, ip, r5
+    ep->Buffer.IO_Buffer.pBuffer    = 0;
+ 8000a4a:	2400      	movs	r4, #0
+ 8000a4c:	605c      	str	r4, [r3, #4]
+    ep->Buffer.IO_Buffer.length     = 0;
+ 8000a4e:	609c      	str	r4, [r3, #8]
+    ep->Buffer.IO_Buffer.bytesToAck = 0;
+ 8000a50:	611c      	str	r4, [r3, #16]
+    ep->Buffer.IO_Buffer.offset     = 0;
+ 8000a52:	60dc      	str	r4, [r3, #12]
+    ep->Buffer.pSetupPacket         = 0;
+ 8000a54:	615c      	str	r4, [r3, #20]
+    ep->InHandler                   = 0;
+ 8000a56:	61dc      	str	r4, [r3, #28]
+    ep->OutHandler                  = 0;
+ 8000a58:	621c      	str	r4, [r3, #32]
+    ep->SetupHandler                = 0;
+ 8000a5a:	625c      	str	r4, [r3, #36]	; 0x24
+    ep->ErrorHandler                = onError;
+ 8000a5c:	629a      	str	r2, [r3, #40]	; 0x28
+    ep->EP_Halt                     = USB_STALL_PROTO;
+ 8000a5e:	705c      	strb	r4, [r3, #1]
+    ep->EP_State                    = USB_EP_NAK;
+ 8000a60:	f805 400c 	strb.w	r4, [r5, ip]
+    ep->EP_WasScdone                = RESET;
+ 8000a64:	761c      	strb	r4, [r3, #24]
+    USB_SetSEPxCTRL(EPx, USB_EP_Ctrl);
+ 8000a66:	f7ff fd41 	bl	80004ec <USB_SetSEPxCTRL>
+}
+ 8000a6a:	4620      	mov	r0, r4
+ 8000a6c:	bd38      	pop	{r3, r4, r5, pc}
+ 8000a6e:	bf00      	nop
+ 8000a70:	200000fc 	.word	0x200000fc
+
+08000a74 <USB_EP_Idle>:
+{
+ 8000a74:	b510      	push	{r4, lr}
+    USB_EPContext_TypeDef *ep = USB_EPContext + EPx;
+ 8000a76:	222c      	movs	r2, #44	; 0x2c
+ 8000a78:	fb00 f202 	mul.w	r2, r0, r2
+ 8000a7c:	4c0c      	ldr	r4, [pc, #48]	; (8000ab0 <USB_EP_Idle+0x3c>)
+ 8000a7e:	1911      	adds	r1, r2, r4
+    if (ep->EP_WaitOut || ep->EP_WaitSetup)
+ 8000a80:	698b      	ldr	r3, [r1, #24]
+ 8000a82:	f023 437f 	bic.w	r3, r3, #4278190080	; 0xff000000
+ 8000a86:	f023 03ff 	bic.w	r3, r3, #255	; 0xff
+        ep->EP_State = USB_EP_IDLE;
+ 8000a8a:	f1b3 0c00 	subs.w	ip, r3, #0
+ 8000a8e:	bf18      	it	ne
+ 8000a90:	f04f 0c01 	movne.w	ip, #1
+ 8000a94:	2b00      	cmp	r3, #0
+ 8000a96:	f804 c002 	strb.w	ip, [r4, r2]
+    ep->EP_Halt = USB_STALL_PROTO;
+ 8000a9a:	f04f 0400 	mov.w	r4, #0
+ 8000a9e:	704c      	strb	r4, [r1, #1]
+    USB_EP_SetReady(EPx, val);
+ 8000aa0:	4904      	ldr	r1, [pc, #16]	; (8000ab4 <USB_EP_Idle+0x40>)
+ 8000aa2:	bf08      	it	eq
+ 8000aa4:	f44f 2100 	moveq.w	r1, #524288	; 0x80000
+ 8000aa8:	f7ff ff74 	bl	8000994 <USB_EP_SetReady>
+}
+ 8000aac:	4620      	mov	r0, r4
+ 8000aae:	bd10      	pop	{r4, pc}
+ 8000ab0:	200000fc 	.word	0x200000fc
+ 8000ab4:	00080002 	.word	0x00080002
+
+08000ab8 <USB_EP_Stall>:
+{
+ 8000ab8:	b510      	push	{r4, lr}
+    USB_EPContext_TypeDef *ep = USB_EPContext + EPx;
+ 8000aba:	232c      	movs	r3, #44	; 0x2c
+ 8000abc:	fb00 f303 	mul.w	r3, r0, r3
+ 8000ac0:	4a0b      	ldr	r2, [pc, #44]	; (8000af0 <USB_EP_Stall+0x38>)
+ 8000ac2:	eb03 0c02 	add.w	ip, r3, r2
+    if (bHalt == USB_STALL_HALT && EPx == USB_EP0)
+ 8000ac6:	2901      	cmp	r1, #1
+ 8000ac8:	d00b      	beq.n	8000ae2 <USB_EP_Stall+0x2a>
+    if (bHalt == USB_STALL_HALT || ep->EP_WaitSetup)
+ 8000aca:	f89c 401a 	ldrb.w	r4, [ip, #26]
+ 8000ace:	b164      	cbz	r4, 8000aea <USB_EP_Stall+0x32>
+        ep->EP_Halt  = bHalt;
+ 8000ad0:	f88c 1001 	strb.w	r1, [ip, #1]
+        ep->EP_State = USB_EP_STALL;
+ 8000ad4:	2105      	movs	r1, #5
+ 8000ad6:	54d1      	strb	r1, [r2, r3]
+        val = USB_SEPx_CTRL_EPSSTALL_Reply /* Set STALL reply */
+ 8000ad8:	210a      	movs	r1, #10
+    USB_EP_SetReady(EPx, val);
+ 8000ada:	f7ff ff5b 	bl	8000994 <USB_EP_SetReady>
+    return USB_SUCCESS;
+ 8000ade:	2000      	movs	r0, #0
+}
+ 8000ae0:	bd10      	pop	{r4, pc}
+    if (bHalt == USB_STALL_HALT && EPx == USB_EP0)
+ 8000ae2:	2800      	cmp	r0, #0
+ 8000ae4:	d1f4      	bne.n	8000ad0 <USB_EP_Stall+0x18>
+        return USB_ERROR;
+ 8000ae6:	2001      	movs	r0, #1
+ 8000ae8:	e7fa      	b.n	8000ae0 <USB_EP_Stall+0x28>
+    uint32_t val = 0;
+ 8000aea:	2100      	movs	r1, #0
+ 8000aec:	e7f5      	b.n	8000ada <USB_EP_Stall+0x22>
+ 8000aee:	bf00      	nop
+ 8000af0:	200000fc 	.word	0x200000fc
+
+08000af4 <USB_EP_doDataIn>:
+{
+ 8000af4:	b570      	push	{r4, r5, r6, lr}
+    USB_EPContext_TypeDef *ep = USB_EPContext + EPx;
+ 8000af6:	242c      	movs	r4, #44	; 0x2c
+ 8000af8:	fb00 f404 	mul.w	r4, r0, r4
+ 8000afc:	4e0e      	ldr	r6, [pc, #56]	; (8000b38 <USB_EP_doDataIn+0x44>)
+ 8000afe:	eb04 0c06 	add.w	ip, r4, r6
+    USB_EPData_Bit_TypeDef StartInStage = (ep->EP_WaitSetup ? USB_DATA_BIT_DATA1 : USB_DATA_BIT_TOGGLE);
+ 8000b02:	f89c 501a 	ldrb.w	r5, [ip, #26]
+ 8000b06:	2d00      	cmp	r5, #0
+    ep->Buffer.IO_Buffer.pBuffer    = Buffer;
+ 8000b08:	f8cc 1004 	str.w	r1, [ip, #4]
+    ep->Buffer.IO_Buffer.length     = Length;
+ 8000b0c:	f8cc 2008 	str.w	r2, [ip, #8]
+    ep->Buffer.IO_Buffer.bytesToAck = MAX_PACKET_SIZE;
+ 8000b10:	f04f 0240 	mov.w	r2, #64	; 0x40
+ 8000b14:	f8cc 2010 	str.w	r2, [ip, #16]
+    ep->Buffer.IO_Buffer.offset     = 0;
+ 8000b18:	f04f 0500 	mov.w	r5, #0
+ 8000b1c:	f8cc 500c 	str.w	r5, [ip, #12]
+    ep->InHandler                   = onInDone;
+ 8000b20:	f8cc 301c 	str.w	r3, [ip, #28]
+    USB_EP_sendInDataPortion(EPx, StartInStage);
+ 8000b24:	bf0c      	ite	eq
+ 8000b26:	2101      	moveq	r1, #1
+ 8000b28:	2102      	movne	r1, #2
+ 8000b2a:	f7ff ff47 	bl	80009bc <USB_EP_sendInDataPortion>
+    ep->EP_State                    = USB_EP_IN;
+ 8000b2e:	2302      	movs	r3, #2
+ 8000b30:	5533      	strb	r3, [r6, r4]
+}
+ 8000b32:	4628      	mov	r0, r5
+ 8000b34:	bd70      	pop	{r4, r5, r6, pc}
+ 8000b36:	bf00      	nop
+ 8000b38:	200000fc 	.word	0x200000fc
+
+08000b3c <USB_EP_doDataOut>:
+{
+ 8000b3c:	b510      	push	{r4, lr}
+    USB_EPContext_TypeDef *ep = USB_EPContext + EPx;
+ 8000b3e:	f04f 0c2c 	mov.w	ip, #44	; 0x2c
+ 8000b42:	4c0a      	ldr	r4, [pc, #40]	; (8000b6c <USB_EP_doDataOut+0x30>)
+ 8000b44:	fb0c 4c00 	mla	ip, ip, r0, r4
+    ep->Buffer.IO_Buffer.pBuffer    = Buffer;
+ 8000b48:	f8cc 1004 	str.w	r1, [ip, #4]
+    ep->Buffer.IO_Buffer.length     = Length;
+ 8000b4c:	f8cc 2008 	str.w	r2, [ip, #8]
+    ep->Buffer.IO_Buffer.bytesToAck = 0;
+ 8000b50:	2400      	movs	r4, #0
+ 8000b52:	f8cc 4010 	str.w	r4, [ip, #16]
+    ep->Buffer.IO_Buffer.offset     = 0;
+ 8000b56:	f8cc 400c 	str.w	r4, [ip, #12]
+    ep->OutHandler                  = onOutDone;
+ 8000b5a:	f8cc 3020 	str.w	r3, [ip, #32]
+    ep->EP_WaitOut                  = SET;
+ 8000b5e:	2301      	movs	r3, #1
+ 8000b60:	f88c 3019 	strb.w	r3, [ip, #25]
+    USB_EP_Idle(EPx);
+ 8000b64:	f7ff ff86 	bl	8000a74 <USB_EP_Idle>
+}
+ 8000b68:	4620      	mov	r0, r4
+ 8000b6a:	bd10      	pop	{r4, pc}
+ 8000b6c:	200000fc 	.word	0x200000fc
+
+08000b70 <USB_DeviceDoStatusOutAck>:
+{
+ 8000b70:	b508      	push	{r3, lr}
+    return USB_EP_doDataOut(EPx, 0, 0, 0);
+ 8000b72:	2300      	movs	r3, #0
+ 8000b74:	461a      	mov	r2, r3
+ 8000b76:	4619      	mov	r1, r3
+ 8000b78:	f7ff ffe0 	bl	8000b3c <USB_EP_doDataOut>
+}
+ 8000b7c:	bd08      	pop	{r3, pc}
+	...
+
+08000b80 <USB_EP_setSetupHandler>:
+{
+ 8000b80:	b510      	push	{r4, lr}
+    USB_EPContext_TypeDef *ep = USB_EPContext + EPx;
+ 8000b82:	242c      	movs	r4, #44	; 0x2c
+ 8000b84:	4b08      	ldr	r3, [pc, #32]	; (8000ba8 <USB_EP_setSetupHandler+0x28>)
+ 8000b86:	fb04 3300 	mla	r3, r4, r0, r3
+    ep->Buffer.pSetupPacket         = USB_SetupPacket;
+ 8000b8a:	6159      	str	r1, [r3, #20]
+    ep->Buffer.IO_Buffer.length     = 0;
+ 8000b8c:	2400      	movs	r4, #0
+ 8000b8e:	609c      	str	r4, [r3, #8]
+    ep->Buffer.IO_Buffer.bytesToAck = 0;
+ 8000b90:	611c      	str	r4, [r3, #16]
+    ep->Buffer.IO_Buffer.offset     = 0;
+ 8000b92:	60dc      	str	r4, [r3, #12]
+    ep->SetupHandler                = onSetupPacket;
+ 8000b94:	625a      	str	r2, [r3, #36]	; 0x24
+    ep->EP_WaitSetup                = onSetupPacket ? SET : RESET;
+ 8000b96:	1b12      	subs	r2, r2, r4
+ 8000b98:	bf18      	it	ne
+ 8000b9a:	2201      	movne	r2, #1
+ 8000b9c:	769a      	strb	r2, [r3, #26]
+    USB_EP_Idle(EPx);
+ 8000b9e:	f7ff ff69 	bl	8000a74 <USB_EP_Idle>
+}
+ 8000ba2:	4620      	mov	r0, r4
+ 8000ba4:	bd10      	pop	{r4, pc}
+ 8000ba6:	bf00      	nop
+ 8000ba8:	200000fc 	.word	0x200000fc
+
+08000bac <USB_EP_dispatchEvent>:
+{
+ 8000bac:	e92d 4ff0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+ 8000bb0:	b083      	sub	sp, #12
+ 8000bb2:	4605      	mov	r5, r0
+ 8000bb4:	460e      	mov	r6, r1
+    tmpSTS = USB_GetSEPxSTS(EPx);
+ 8000bb6:	f7ff fca7 	bl	8000508 <USB_GetSEPxSTS>
+ 8000bba:	9001      	str	r0, [sp, #4]
+    tmpTS  = (USB_GetSEPxTS(EPx) & USB_SEPx_TS_SCTTYPE_Msk);
+ 8000bbc:	4628      	mov	r0, r5
+ 8000bbe:	f7ff fca9 	bl	8000514 <USB_GetSEPxTS>
+ 8000bc2:	f000 0b03 	and.w	fp, r0, #3
+    tmpCTRL = USB_GetSEPxCTRL(EPx);
+ 8000bc6:	4628      	mov	r0, r5
+ 8000bc8:	f7ff fc88 	bl	80004dc <USB_GetSEPxCTRL>
+ 8000bcc:	4607      	mov	r7, r0
+    ep = USB_EPContext + EPx;
+ 8000bce:	f04f 092c 	mov.w	r9, #44	; 0x2c
+ 8000bd2:	fb09 f905 	mul.w	r9, r9, r5
+ 8000bd6:	4b95      	ldr	r3, [pc, #596]	; (8000e2c <USB_EP_dispatchEvent+0x280>)
+ 8000bd8:	eb09 0403 	add.w	r4, r9, r3
+    if (USB_IT & USB_SIS_SCTDONE)
+ 8000bdc:	f016 0f01 	tst.w	r6, #1
+        ep->EP_WasScdone = SET;
+ 8000be0:	bf1c      	itt	ne
+ 8000be2:	2301      	movne	r3, #1
+ 8000be4:	7623      	strbne	r3, [r4, #24]
+{
+ 8000be6:	f04f 0800 	mov.w	r8, #0
+ 8000bea:	4646      	mov	r6, r8
+ 8000bec:	e06c      	b.n	8000cc8 <USB_EP_dispatchEvent+0x11c>
+                if (!(tmpCTRL & USB_SEP_CTRL_EPRDY) && ep->EP_WasScdone)
+ 8000bee:	f017 0f02 	tst.w	r7, #2
+ 8000bf2:	d165      	bne.n	8000cc0 <USB_EP_dispatchEvent+0x114>
+ 8000bf4:	7e23      	ldrb	r3, [r4, #24]
+ 8000bf6:	2b00      	cmp	r3, #0
+ 8000bf8:	d062      	beq.n	8000cc0 <USB_EP_dispatchEvent+0x114>
+                    if ((tmpTS == USB_SEPx_TS_SCTTYPE_Outdata) && ep->EP_WaitOut)
+ 8000bfa:	f1bb 0f02 	cmp.w	fp, #2
+ 8000bfe:	d007      	beq.n	8000c10 <USB_EP_dispatchEvent+0x64>
+                    else if ((tmpTS == USB_SEPx_TS_SCTTYPE_Setup) && ep->EP_WaitSetup)
+ 8000c00:	f1bb 0f00 	cmp.w	fp, #0
+ 8000c04:	d10b      	bne.n	8000c1e <USB_EP_dispatchEvent+0x72>
+ 8000c06:	7ea3      	ldrb	r3, [r4, #26]
+ 8000c08:	b14b      	cbz	r3, 8000c1e <USB_EP_dispatchEvent+0x72>
+                        ep->EP_State = USB_EP_SETUP;
+ 8000c0a:	2304      	movs	r3, #4
+ 8000c0c:	7023      	strb	r3, [r4, #0]
+                        nextIteration = SET;
+ 8000c0e:	e05a      	b.n	8000cc6 <USB_EP_dispatchEvent+0x11a>
+                    if ((tmpTS == USB_SEPx_TS_SCTTYPE_Outdata) && ep->EP_WaitOut)
+ 8000c10:	7e63      	ldrb	r3, [r4, #25]
+ 8000c12:	b123      	cbz	r3, 8000c1e <USB_EP_dispatchEvent+0x72>
+                        ep->EP_State = USB_EP_OUT;
+ 8000c14:	2303      	movs	r3, #3
+ 8000c16:	7023      	strb	r3, [r4, #0]
+                        ep->EP_WaitOut = RESET;
+ 8000c18:	2300      	movs	r3, #0
+ 8000c1a:	7663      	strb	r3, [r4, #25]
+                        nextIteration = SET;
+ 8000c1c:	e053      	b.n	8000cc6 <USB_EP_dispatchEvent+0x11a>
+                        USB_EP_Stall(EPx, USB_STALL_PROTO);
+ 8000c1e:	2100      	movs	r1, #0
+ 8000c20:	4628      	mov	r0, r5
+ 8000c22:	f7ff ff49 	bl	8000ab8 <USB_EP_Stall>
+                        result = USB_ERROR;
+ 8000c26:	f04f 0801 	mov.w	r8, #1
+ 8000c2a:	e049      	b.n	8000cc0 <USB_EP_dispatchEvent+0x114>
+                if ((!(tmpCTRL & USB_SEP_CTRL_EPRDY)) && ep->EP_WasScdone &&
+ 8000c2c:	f017 0f02 	tst.w	r7, #2
+ 8000c30:	d104      	bne.n	8000c3c <USB_EP_dispatchEvent+0x90>
+ 8000c32:	7e23      	ldrb	r3, [r4, #24]
+ 8000c34:	b113      	cbz	r3, 8000c3c <USB_EP_dispatchEvent+0x90>
+ 8000c36:	f1bb 0f01 	cmp.w	fp, #1
+ 8000c3a:	d014      	beq.n	8000c66 <USB_EP_dispatchEvent+0xba>
+                else if (tmpSTS & (USB_SEP_STS_SCRXOF
+ 8000c3c:	9901      	ldr	r1, [sp, #4]
+ 8000c3e:	f011 0f0f 	tst.w	r1, #15
+ 8000c42:	d03d      	beq.n	8000cc0 <USB_EP_dispatchEvent+0x114>
+                    ep->EP_State = USB_EP_NAK;
+ 8000c44:	2300      	movs	r3, #0
+ 8000c46:	7023      	strb	r3, [r4, #0]
+                    if (ep->ErrorHandler != 0)
+ 8000c48:	f8d4 a028 	ldr.w	sl, [r4, #40]	; 0x28
+ 8000c4c:	f1ba 0f00 	cmp.w	sl, #0
+ 8000c50:	f000 80d6 	beq.w	8000e00 <USB_EP_dispatchEvent+0x254>
+                        result = ep->ErrorHandler(EPx, tmpSTS, tmpTS, tmpCTRL);
+ 8000c54:	463b      	mov	r3, r7
+ 8000c56:	465a      	mov	r2, fp
+ 8000c58:	4628      	mov	r0, r5
+ 8000c5a:	47d0      	blx	sl
+                    if (result == USB_SUCCESS)
+ 8000c5c:	4680      	mov	r8, r0
+ 8000c5e:	bb28      	cbnz	r0, 8000cac <USB_EP_dispatchEvent+0x100>
+                        if (ep->EP_State == USB_EP_NAK)
+ 8000c60:	7823      	ldrb	r3, [r4, #0]
+ 8000c62:	bb6b      	cbnz	r3, 8000cc0 <USB_EP_dispatchEvent+0x114>
+ 8000c64:	e0d0      	b.n	8000e08 <USB_EP_dispatchEvent+0x25c>
+                    (tmpTS == USB_SEPx_TS_SCTTYPE_In) && (tmpSTS & USB_SEP_STS_SCACKRXED))
+ 8000c66:	9b01      	ldr	r3, [sp, #4]
+ 8000c68:	f013 0f40 	tst.w	r3, #64	; 0x40
+ 8000c6c:	d0e6      	beq.n	8000c3c <USB_EP_dispatchEvent+0x90>
+                    ep->Buffer.IO_Buffer.offset += ep->Buffer.IO_Buffer.bytesToAck;
+ 8000c6e:	68e3      	ldr	r3, [r4, #12]
+ 8000c70:	6922      	ldr	r2, [r4, #16]
+ 8000c72:	4413      	add	r3, r2
+ 8000c74:	60e3      	str	r3, [r4, #12]
+                    if (ep->Buffer.IO_Buffer.offset >= ep->Buffer.IO_Buffer.length)
+ 8000c76:	68a2      	ldr	r2, [r4, #8]
+ 8000c78:	4293      	cmp	r3, r2
+ 8000c7a:	d312      	bcc.n	8000ca2 <USB_EP_dispatchEvent+0xf6>
+                        ep->EP_State = USB_EP_NAK;
+ 8000c7c:	2300      	movs	r3, #0
+ 8000c7e:	7023      	strb	r3, [r4, #0]
+                        if (ep->InHandler != 0)
+ 8000c80:	69e3      	ldr	r3, [r4, #28]
+ 8000c82:	2b00      	cmp	r3, #0
+ 8000c84:	f000 80b2 	beq.w	8000dec <USB_EP_dispatchEvent+0x240>
+                            result = ep->InHandler(EPx, ep->Buffer.IO_Buffer.pBuffer, ep->Buffer.IO_Buffer.length);
+ 8000c88:	6861      	ldr	r1, [r4, #4]
+ 8000c8a:	4628      	mov	r0, r5
+ 8000c8c:	4798      	blx	r3
+                        if (result == USB_SUCCESS)
+ 8000c8e:	4680      	mov	r8, r0
+ 8000c90:	b910      	cbnz	r0, 8000c98 <USB_EP_dispatchEvent+0xec>
+                            if (ep->EP_State == USB_EP_NAK)
+ 8000c92:	7823      	ldrb	r3, [r4, #0]
+ 8000c94:	b9a3      	cbnz	r3, 8000cc0 <USB_EP_dispatchEvent+0x114>
+ 8000c96:	e0ad      	b.n	8000df4 <USB_EP_dispatchEvent+0x248>
+                            USB_EP_Stall(EPx, USB_STALL_PROTO);
+ 8000c98:	2100      	movs	r1, #0
+ 8000c9a:	4628      	mov	r0, r5
+ 8000c9c:	f7ff ff0c 	bl	8000ab8 <USB_EP_Stall>
+ 8000ca0:	e00e      	b.n	8000cc0 <USB_EP_dispatchEvent+0x114>
+                        USB_EP_sendInDataPortion(EPx, USB_DATA_BIT_TOGGLE);
+ 8000ca2:	2101      	movs	r1, #1
+ 8000ca4:	4628      	mov	r0, r5
+ 8000ca6:	f7ff fe89 	bl	80009bc <USB_EP_sendInDataPortion>
+ 8000caa:	e009      	b.n	8000cc0 <USB_EP_dispatchEvent+0x114>
+                        USB_EP_Stall(EPx, USB_STALL_PROTO);
+ 8000cac:	2100      	movs	r1, #0
+ 8000cae:	4628      	mov	r0, r5
+ 8000cb0:	f7ff ff02 	bl	8000ab8 <USB_EP_Stall>
+ 8000cb4:	e004      	b.n	8000cc0 <USB_EP_dispatchEvent+0x114>
+                if (!(tmpCTRL & USB_SEP_CTRL_EPRDY) && ep->EP_WasScdone)
+ 8000cb6:	f017 0a02 	ands.w	sl, r7, #2
+ 8000cba:	d101      	bne.n	8000cc0 <USB_EP_dispatchEvent+0x114>
+ 8000cbc:	7e23      	ldrb	r3, [r4, #24]
+ 8000cbe:	b9ab      	cbnz	r3, 8000cec <USB_EP_dispatchEvent+0x140>
+    } while (nextIteration);
+ 8000cc0:	2e00      	cmp	r6, #0
+ 8000cc2:	f000 808f 	beq.w	8000de4 <USB_EP_dispatchEvent+0x238>
+{
+ 8000cc6:	2601      	movs	r6, #1
+        switch (ep->EP_State)
+ 8000cc8:	7823      	ldrb	r3, [r4, #0]
+ 8000cca:	2b05      	cmp	r3, #5
+ 8000ccc:	d8f8      	bhi.n	8000cc0 <USB_EP_dispatchEvent+0x114>
+ 8000cce:	a201      	add	r2, pc, #4	; (adr r2, 8000cd4 <USB_EP_dispatchEvent+0x128>)
+ 8000cd0:	f852 f023 	ldr.w	pc, [r2, r3, lsl #2]
+ 8000cd4:	08000de1 	.word	0x08000de1
+ 8000cd8:	08000bef 	.word	0x08000bef
+ 8000cdc:	08000c2d 	.word	0x08000c2d
+ 8000ce0:	08000cb7 	.word	0x08000cb7
+ 8000ce4:	08000d59 	.word	0x08000d59
+ 8000ce8:	08000dc1 	.word	0x08000dc1
+                    count = USB_GetSEPxRXFDC(EPx);
+ 8000cec:	4628      	mov	r0, r5
+ 8000cee:	f7ff fc4b 	bl	8000588 <USB_GetSEPxRXFDC>
+                    for (i = 0; i < count; i++)
+ 8000cf2:	4606      	mov	r6, r0
+ 8000cf4:	b150      	cbz	r0, 8000d0c <USB_EP_dispatchEvent+0x160>
+                        ep->Buffer.IO_Buffer.pBuffer[ep->Buffer.IO_Buffer.offset + i] = EPx_RX_FIFO_DATA(EPx);
+ 8000cf6:	4628      	mov	r0, r5
+ 8000cf8:	f7ff fc3e 	bl	8000578 <USB_GetSEPxRXFD>
+ 8000cfc:	6863      	ldr	r3, [r4, #4]
+ 8000cfe:	68e2      	ldr	r2, [r4, #12]
+ 8000d00:	4453      	add	r3, sl
+ 8000d02:	5498      	strb	r0, [r3, r2]
+                    for (i = 0; i < count; i++)
+ 8000d04:	f10a 0a01 	add.w	sl, sl, #1
+ 8000d08:	4556      	cmp	r6, sl
+ 8000d0a:	d1f4      	bne.n	8000cf6 <USB_EP_dispatchEvent+0x14a>
+                    RX_FIFO_FORCE_EMPTY(EPx);
+ 8000d0c:	2101      	movs	r1, #1
+ 8000d0e:	4628      	mov	r0, r5
+ 8000d10:	f7ff fc42 	bl	8000598 <USB_SetSEPxRXFC>
+                    ep->Buffer.IO_Buffer.offset += count;
+ 8000d14:	68e3      	ldr	r3, [r4, #12]
+ 8000d16:	18f2      	adds	r2, r6, r3
+ 8000d18:	60e2      	str	r2, [r4, #12]
+                    if (ep->Buffer.IO_Buffer.offset >= ep->Buffer.IO_Buffer.length)
+ 8000d1a:	68a3      	ldr	r3, [r4, #8]
+ 8000d1c:	429a      	cmp	r2, r3
+ 8000d1e:	d316      	bcc.n	8000d4e <USB_EP_dispatchEvent+0x1a2>
+                        ep->EP_State = USB_EP_NAK;
+ 8000d20:	2300      	movs	r3, #0
+ 8000d22:	4e42      	ldr	r6, [pc, #264]	; (8000e2c <USB_EP_dispatchEvent+0x280>)
+ 8000d24:	f806 3009 	strb.w	r3, [r6, r9]
+                        if (ep->OutHandler != 0)
+ 8000d28:	6a23      	ldr	r3, [r4, #32]
+ 8000d2a:	2b00      	cmp	r3, #0
+ 8000d2c:	d075      	beq.n	8000e1a <USB_EP_dispatchEvent+0x26e>
+                            result = ep->OutHandler(EPx, ep->Buffer.IO_Buffer.pBuffer, ep->Buffer.IO_Buffer.offset);
+ 8000d2e:	6861      	ldr	r1, [r4, #4]
+ 8000d30:	4628      	mov	r0, r5
+ 8000d32:	4798      	blx	r3
+                        if (result == USB_SUCCESS)
+ 8000d34:	4680      	mov	r8, r0
+ 8000d36:	2800      	cmp	r0, #0
+ 8000d38:	d172      	bne.n	8000e20 <USB_EP_dispatchEvent+0x274>
+                            if (ep->EP_State == USB_EP_NAK)
+ 8000d3a:	f816 3009 	ldrb.w	r3, [r6, r9]
+ 8000d3e:	2b00      	cmp	r3, #0
+ 8000d40:	d150      	bne.n	8000de4 <USB_EP_dispatchEvent+0x238>
+                                USB_EP_Idle(EPx);
+ 8000d42:	4628      	mov	r0, r5
+ 8000d44:	f7ff fe96 	bl	8000a74 <USB_EP_Idle>
+ 8000d48:	f04f 0800 	mov.w	r8, #0
+ 8000d4c:	e04a      	b.n	8000de4 <USB_EP_dispatchEvent+0x238>
+                        USB_EP_SetReady(EPx, USB_SEPx_CTRL_EPRDY_Ready);
+ 8000d4e:	2102      	movs	r1, #2
+ 8000d50:	4628      	mov	r0, r5
+ 8000d52:	f7ff fe1f 	bl	8000994 <USB_EP_SetReady>
+ 8000d56:	e045      	b.n	8000de4 <USB_EP_dispatchEvent+0x238>
+                if (ep->EP_WasScdone)
+ 8000d58:	7e23      	ldrb	r3, [r4, #24]
+ 8000d5a:	2b00      	cmp	r3, #0
+ 8000d5c:	d042      	beq.n	8000de4 <USB_EP_dispatchEvent+0x238>
+                    count = USB_GetSEPxRXFDC(EPx);
+ 8000d5e:	4628      	mov	r0, r5
+ 8000d60:	f7ff fc12 	bl	8000588 <USB_GetSEPxRXFDC>
+                    if (count == 8)
+ 8000d64:	2808      	cmp	r0, #8
+ 8000d66:	d120      	bne.n	8000daa <USB_EP_dispatchEvent+0x1fe>
+                        for (i = 0; i < count; i++)
+ 8000d68:	2600      	movs	r6, #0
+                            ((uint8_t*)ep->Buffer.pSetupPacket)[i] = EPx_RX_FIFO_DATA(EPx);
+ 8000d6a:	4628      	mov	r0, r5
+ 8000d6c:	f7ff fc04 	bl	8000578 <USB_GetSEPxRXFD>
+ 8000d70:	6963      	ldr	r3, [r4, #20]
+ 8000d72:	5598      	strb	r0, [r3, r6]
+                        for (i = 0; i < count; i++)
+ 8000d74:	3601      	adds	r6, #1
+ 8000d76:	2e08      	cmp	r6, #8
+ 8000d78:	d1f7      	bne.n	8000d6a <USB_EP_dispatchEvent+0x1be>
+                        RX_FIFO_FORCE_EMPTY(EPx);
+ 8000d7a:	2101      	movs	r1, #1
+ 8000d7c:	4628      	mov	r0, r5
+ 8000d7e:	f7ff fc0b 	bl	8000598 <USB_SetSEPxRXFC>
+                        result = ep->SetupHandler(EPx, ep->Buffer.pSetupPacket);
+ 8000d82:	6a63      	ldr	r3, [r4, #36]	; 0x24
+ 8000d84:	6961      	ldr	r1, [r4, #20]
+ 8000d86:	4628      	mov	r0, r5
+ 8000d88:	4798      	blx	r3
+                        if (result == USB_SUCCESS)
+ 8000d8a:	4680      	mov	r8, r0
+ 8000d8c:	b940      	cbnz	r0, 8000da0 <USB_EP_dispatchEvent+0x1f4>
+                            if (ep->EP_State == USB_EP_SETUP)
+ 8000d8e:	4b27      	ldr	r3, [pc, #156]	; (8000e2c <USB_EP_dispatchEvent+0x280>)
+ 8000d90:	f813 3009 	ldrb.w	r3, [r3, r9]
+ 8000d94:	2b04      	cmp	r3, #4
+ 8000d96:	d125      	bne.n	8000de4 <USB_EP_dispatchEvent+0x238>
+                                USB_EP_Idle(EPx);
+ 8000d98:	4628      	mov	r0, r5
+ 8000d9a:	f7ff fe6b 	bl	8000a74 <USB_EP_Idle>
+ 8000d9e:	e021      	b.n	8000de4 <USB_EP_dispatchEvent+0x238>
+                            USB_EP_Stall(EPx, USB_STALL_PROTO);
+ 8000da0:	2100      	movs	r1, #0
+ 8000da2:	4628      	mov	r0, r5
+ 8000da4:	f7ff fe88 	bl	8000ab8 <USB_EP_Stall>
+ 8000da8:	e01c      	b.n	8000de4 <USB_EP_dispatchEvent+0x238>
+                        RX_FIFO_FORCE_EMPTY(EPx);
+ 8000daa:	2101      	movs	r1, #1
+ 8000dac:	4628      	mov	r0, r5
+ 8000dae:	f7ff fbf3 	bl	8000598 <USB_SetSEPxRXFC>
+                        USB_EP_Stall(EPx, USB_STALL_PROTO);
+ 8000db2:	2100      	movs	r1, #0
+ 8000db4:	4628      	mov	r0, r5
+ 8000db6:	f7ff fe7f 	bl	8000ab8 <USB_EP_Stall>
+                        result = USB_ERROR;
+ 8000dba:	f04f 0801 	mov.w	r8, #1
+ 8000dbe:	e011      	b.n	8000de4 <USB_EP_dispatchEvent+0x238>
+                if (!(tmpCTRL & USB_SEP_CTRL_EPRDY))
+ 8000dc0:	f017 0f02 	tst.w	r7, #2
+ 8000dc4:	f47f af7c 	bne.w	8000cc0 <USB_EP_dispatchEvent+0x114>
+                    if (ep->EP_Halt == USB_STALL_HALT)
+ 8000dc8:	7863      	ldrb	r3, [r4, #1]
+ 8000dca:	2b01      	cmp	r3, #1
+ 8000dcc:	d003      	beq.n	8000dd6 <USB_EP_dispatchEvent+0x22a>
+                        USB_EP_Idle(EPx);
+ 8000dce:	4628      	mov	r0, r5
+ 8000dd0:	f7ff fe50 	bl	8000a74 <USB_EP_Idle>
+ 8000dd4:	e774      	b.n	8000cc0 <USB_EP_dispatchEvent+0x114>
+                        USB_EP_Stall(EPx, USB_STALL_HALT);
+ 8000dd6:	2101      	movs	r1, #1
+ 8000dd8:	4628      	mov	r0, r5
+ 8000dda:	f7ff fe6d 	bl	8000ab8 <USB_EP_Stall>
+ 8000dde:	e76f      	b.n	8000cc0 <USB_EP_dispatchEvent+0x114>
+        switch (ep->EP_State)
+ 8000de0:	f04f 0800 	mov.w	r8, #0
+}
+ 8000de4:	4640      	mov	r0, r8
+ 8000de6:	b003      	add	sp, #12
+ 8000de8:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+                        if (result == USB_SUCCESS)
+ 8000dec:	f1b8 0f00 	cmp.w	r8, #0
+ 8000df0:	f47f af52 	bne.w	8000c98 <USB_EP_dispatchEvent+0xec>
+                                USB_EP_Idle(EPx);
+ 8000df4:	4628      	mov	r0, r5
+ 8000df6:	f7ff fe3d 	bl	8000a74 <USB_EP_Idle>
+ 8000dfa:	f04f 0800 	mov.w	r8, #0
+ 8000dfe:	e75f      	b.n	8000cc0 <USB_EP_dispatchEvent+0x114>
+                    if (result == USB_SUCCESS)
+ 8000e00:	f1b8 0f00 	cmp.w	r8, #0
+ 8000e04:	f47f af52 	bne.w	8000cac <USB_EP_dispatchEvent+0x100>
+                            ep->EP_State = USB_EP_IN;
+ 8000e08:	2302      	movs	r3, #2
+ 8000e0a:	7023      	strb	r3, [r4, #0]
+                            USB_EP_sendInDataPortion(EPx, USB_DATA_BIT_KEEP);
+ 8000e0c:	2100      	movs	r1, #0
+ 8000e0e:	4628      	mov	r0, r5
+ 8000e10:	f7ff fdd4 	bl	80009bc <USB_EP_sendInDataPortion>
+ 8000e14:	f04f 0800 	mov.w	r8, #0
+ 8000e18:	e752      	b.n	8000cc0 <USB_EP_dispatchEvent+0x114>
+                        if (result == USB_SUCCESS)
+ 8000e1a:	f1b8 0f00 	cmp.w	r8, #0
+ 8000e1e:	d090      	beq.n	8000d42 <USB_EP_dispatchEvent+0x196>
+                            USB_EP_Stall(EPx, USB_STALL_PROTO);
+ 8000e20:	2100      	movs	r1, #0
+ 8000e22:	4628      	mov	r0, r5
+ 8000e24:	f7ff fe48 	bl	8000ab8 <USB_EP_Stall>
+ 8000e28:	e7dc      	b.n	8000de4 <USB_EP_dispatchEvent+0x238>
+ 8000e2a:	bf00      	nop
+ 8000e2c:	200000fc 	.word	0x200000fc
+
+08000e30 <USB_DeviceInit>:
+{
+ 8000e30:	b510      	push	{r4, lr}
+ 8000e32:	460c      	mov	r4, r1
+    USB_BRGInit(USB_Clock_InitStruct);
+ 8000e34:	f7ff fb22 	bl	800047c <USB_BRGInit>
+    USB_Reset();
+ 8000e38:	f7ff fb42 	bl	80004c0 <USB_Reset>
+    USB_SetHSCR(USB_HSCR_HOST_MODE_Device);
+ 8000e3c:	f44f 3080 	mov.w	r0, #65536	; 0x10000
+ 8000e40:	f7ff fb32 	bl	80004a8 <USB_SetHSCR>
+    USB_SetHSCR(USB_DeviceBUSParam->PULL);
+ 8000e44:	6820      	ldr	r0, [r4, #0]
+ 8000e46:	f7ff fb2f 	bl	80004a8 <USB_SetHSCR>
+    USB_SetSC(USB_DeviceBUSParam->SPEED | USB_DeviceBUSParam->MODE | USB_SC_SCGEN_Set);
+ 8000e4a:	6860      	ldr	r0, [r4, #4]
+ 8000e4c:	68a3      	ldr	r3, [r4, #8]
+ 8000e4e:	4318      	orrs	r0, r3
+ 8000e50:	f040 0001 	orr.w	r0, r0, #1
+ 8000e54:	f7ff fb66 	bl	8000524 <USB_SetSC>
+    USB_EP_Init(USB_EP0, USB_SEPx_CTRL_EPEN_Enable | USB_SEPx_CTRL_EPDATASEQ_Data1, 0);
+ 8000e58:	2200      	movs	r2, #0
+ 8000e5a:	2105      	movs	r1, #5
+ 8000e5c:	4610      	mov	r0, r2
+ 8000e5e:	f7ff fded 	bl	8000a3c <USB_EP_Init>
+    USB_EP_setSetupHandler(USB_EP0, &USB_CurrentSetupPacket, USB_DEVICE_HANDLE_SETUP);
+ 8000e62:	4a05      	ldr	r2, [pc, #20]	; (8000e78 <USB_DeviceInit+0x48>)
+ 8000e64:	4905      	ldr	r1, [pc, #20]	; (8000e7c <USB_DeviceInit+0x4c>)
+ 8000e66:	2000      	movs	r0, #0
+ 8000e68:	f7ff fe8a 	bl	8000b80 <USB_EP_setSetupHandler>
+    USB_DeviceContext.USB_DeviceState = USB_DEV_STATE_UNKNOWN;
+ 8000e6c:	4b04      	ldr	r3, [pc, #16]	; (8000e80 <USB_DeviceInit+0x50>)
+ 8000e6e:	2000      	movs	r0, #0
+ 8000e70:	7018      	strb	r0, [r3, #0]
+    USB_DeviceContext.Address         = 0;
+ 8000e72:	6098      	str	r0, [r3, #8]
+}
+ 8000e74:	bd10      	pop	{r4, pc}
+ 8000e76:	bf00      	nop
+ 8000e78:	08000ee1 	.word	0x08000ee1
+ 8000e7c:	200000f4 	.word	0x200000f4
+ 8000e80:	200000e8 	.word	0x200000e8
+
+08000e84 <USB_DevicePowerOn>:
+{
+ 8000e84:	b508      	push	{r3, lr}
+    USB_SetHSCR(USB_HSCR_EN_RX_Set | USB_HSCR_EN_TX_Set);
+ 8000e86:	200c      	movs	r0, #12
+ 8000e88:	f7ff fb0e 	bl	80004a8 <USB_SetHSCR>
+    USB_DeviceContext.USB_DeviceState = USB_DEV_STATE_POWERED;
+ 8000e8c:	4b02      	ldr	r3, [pc, #8]	; (8000e98 <USB_DevicePowerOn+0x14>)
+ 8000e8e:	2202      	movs	r2, #2
+ 8000e90:	701a      	strb	r2, [r3, #0]
+}
+ 8000e92:	2000      	movs	r0, #0
+ 8000e94:	bd08      	pop	{r3, pc}
+ 8000e96:	bf00      	nop
+ 8000e98:	200000e8 	.word	0x200000e8
+
+08000e9c <USB_DeviceReset>:
+    USB_DeviceContext.USB_DeviceState = USB_DEV_STATE_DEFAULT;
+ 8000e9c:	4b02      	ldr	r3, [pc, #8]	; (8000ea8 <USB_DeviceReset+0xc>)
+ 8000e9e:	2203      	movs	r2, #3
+ 8000ea0:	701a      	strb	r2, [r3, #0]
+}
+ 8000ea2:	2000      	movs	r0, #0
+ 8000ea4:	4770      	bx	lr
+ 8000ea6:	bf00      	nop
+ 8000ea8:	200000e8 	.word	0x200000e8
+
+08000eac <USB_DeviceClearFeature>:
+    if ((Recipient == USB_RECIPIENT_ENDPOINT) && (wVALUE == USB_ENDPOINT_HALT))
+ 8000eac:	2802      	cmp	r0, #2
+ 8000eae:	d107      	bne.n	8000ec0 <USB_DeviceClearFeature+0x14>
+ 8000eb0:	b109      	cbz	r1, 8000eb6 <USB_DeviceClearFeature+0xa>
+        return USB_ERROR;
+ 8000eb2:	2001      	movs	r0, #1
+}
+ 8000eb4:	4770      	bx	lr
+{
+ 8000eb6:	b508      	push	{r3, lr}
+        return USB_EP_Idle((USB_EP_TypeDef)wINDEX);
+ 8000eb8:	b2d0      	uxtb	r0, r2
+ 8000eba:	f7ff fddb 	bl	8000a74 <USB_EP_Idle>
+}
+ 8000ebe:	bd08      	pop	{r3, pc}
+        return USB_ERROR;
+ 8000ec0:	2001      	movs	r0, #1
+ 8000ec2:	4770      	bx	lr
+
+08000ec4 <USB_DeviceSetFeature>:
+    if ((Recipient == USB_RECIPIENT_ENDPOINT) && (wVALUE == USB_ENDPOINT_HALT))
+ 8000ec4:	2802      	cmp	r0, #2
+ 8000ec6:	d108      	bne.n	8000eda <USB_DeviceSetFeature+0x16>
+ 8000ec8:	b109      	cbz	r1, 8000ece <USB_DeviceSetFeature+0xa>
+        return USB_ERROR;
+ 8000eca:	2001      	movs	r0, #1
+}
+ 8000ecc:	4770      	bx	lr
+{
+ 8000ece:	b508      	push	{r3, lr}
+        return USB_EP_Stall((USB_EP_TypeDef)wINDEX, USB_STALL_HALT);
+ 8000ed0:	2101      	movs	r1, #1
+ 8000ed2:	b2d0      	uxtb	r0, r2
+ 8000ed4:	f7ff fdf0 	bl	8000ab8 <USB_EP_Stall>
+}
+ 8000ed8:	bd08      	pop	{r3, pc}
+        return USB_ERROR;
+ 8000eda:	2001      	movs	r0, #1
+ 8000edc:	4770      	bx	lr
+	...
+
+08000ee0 <USB_DeviceSetupPacket>:
+{
+ 8000ee0:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+    requestType = (USB_RequestType_TypeDef)(USB_SetupPacket->mRequestTypeData & USB_REQUEST_TYPE_Msk);
+ 8000ee2:	780a      	ldrb	r2, [r1, #0]
+ 8000ee4:	f002 0360 	and.w	r3, r2, #96	; 0x60
+    switch (requestType)
+ 8000ee8:	2b20      	cmp	r3, #32
+ 8000eea:	f000 80c1 	beq.w	8001070 <USB_DeviceSetupPacket+0x190>
+ 8000eee:	4605      	mov	r5, r0
+ 8000ef0:	460c      	mov	r4, r1
+ 8000ef2:	2b40      	cmp	r3, #64	; 0x40
+ 8000ef4:	f000 80bf 	beq.w	8001076 <USB_DeviceSetupPacket+0x196>
+ 8000ef8:	b10b      	cbz	r3, 8000efe <USB_DeviceSetupPacket+0x1e>
+ 8000efa:	2002      	movs	r0, #2
+}
+ 8000efc:	bdf8      	pop	{r3, r4, r5, r6, r7, pc}
+            if (!IS_VALID_USB_RECIPIENT(recipient))
+ 8000efe:	f012 0f1c 	tst.w	r2, #28
+ 8000f02:	f040 80ba 	bne.w	800107a <USB_DeviceSetupPacket+0x19a>
+            wValue = USB_SetupPacket->wValue;
+ 8000f06:	884f      	ldrh	r7, [r1, #2]
+            wIndex = USB_SetupPacket->wIndex;
+ 8000f08:	8889      	ldrh	r1, [r1, #4]
+            wLength = USB_SetupPacket->wLength;
+ 8000f0a:	88e6      	ldrh	r6, [r4, #6]
+            recipient = (USB_RequestRecipient_TypeDef)(USB_SetupPacket->mRequestTypeData & USB_RECIPIENT_TYPE_Msk);
+ 8000f0c:	f002 001f 	and.w	r0, r2, #31
+            switch (USB_SetupPacket->bRequest)
+ 8000f10:	7863      	ldrb	r3, [r4, #1]
+ 8000f12:	2b0c      	cmp	r3, #12
+ 8000f14:	f200 80b3 	bhi.w	800107e <USB_DeviceSetupPacket+0x19e>
+ 8000f18:	e8df f003 	tbb	[pc, r3]
+ 8000f1c:	49b13809 	.word	0x49b13809
+ 8000f20:	075e5ab1 	.word	0x075e5ab1
+ 8000f24:	9c8d7e71 	.word	0x9c8d7e71
+ 8000f28:	07          	.byte	0x07
+ 8000f29:	00          	.byte	0x00
+                    result = USB_DEVICE_HANDLE_SET_DESCRIPTOR(wValue, wIndex, wLength);
+ 8000f2a:	2001      	movs	r0, #1
+ 8000f2c:	e7e6      	b.n	8000efc <USB_DeviceSetupPacket+0x1c>
+                    if (requestDirection != USB_DEVICE_TO_HOST ||
+ 8000f2e:	f012 0f80 	tst.w	r2, #128	; 0x80
+ 8000f32:	d101      	bne.n	8000f38 <USB_DeviceSetupPacket+0x58>
+                        result = USB_ERROR;
+ 8000f34:	2001      	movs	r0, #1
+ 8000f36:	e7e1      	b.n	8000efc <USB_DeviceSetupPacket+0x1c>
+                    (USB_DeviceContext.USB_DeviceState == USB_DEV_STATE_ADDRESS && (recipient == USB_RECIPIENT_INTERFACE ||
+ 8000f38:	4b59      	ldr	r3, [pc, #356]	; (80010a0 <USB_DeviceSetupPacket+0x1c0>)
+                    if (requestDirection != USB_DEVICE_TO_HOST ||
+ 8000f3a:	781b      	ldrb	r3, [r3, #0]
+ 8000f3c:	2b04      	cmp	r3, #4
+ 8000f3e:	d00d      	beq.n	8000f5c <USB_DeviceSetupPacket+0x7c>
+                            switch (recipient)
+ 8000f40:	2801      	cmp	r0, #1
+ 8000f42:	d01f      	beq.n	8000f84 <USB_DeviceSetupPacket+0xa4>
+ 8000f44:	2802      	cmp	r0, #2
+ 8000f46:	d011      	beq.n	8000f6c <USB_DeviceSetupPacket+0x8c>
+ 8000f48:	b1c0      	cbz	r0, 8000f7c <USB_DeviceSetupPacket+0x9c>
+                            SetupPacketData[1] = 0;
+ 8000f4a:	4956      	ldr	r1, [pc, #344]	; (80010a4 <USB_DeviceSetupPacket+0x1c4>)
+ 8000f4c:	2300      	movs	r3, #0
+ 8000f4e:	704b      	strb	r3, [r1, #1]
+                            result = USB_EP_doDataIn(EPx, SetupPacketData, 2, USB_DeviceDoStatusOutAck);
+ 8000f50:	4b55      	ldr	r3, [pc, #340]	; (80010a8 <USB_DeviceSetupPacket+0x1c8>)
+ 8000f52:	2202      	movs	r2, #2
+ 8000f54:	4628      	mov	r0, r5
+ 8000f56:	f7ff fdcd 	bl	8000af4 <USB_EP_doDataIn>
+ 8000f5a:	e041      	b.n	8000fe0 <USB_DeviceSetupPacket+0x100>
+                    (USB_DeviceContext.USB_DeviceState == USB_DEV_STATE_ADDRESS && (recipient == USB_RECIPIENT_INTERFACE ||
+ 8000f5c:	2801      	cmp	r0, #1
+ 8000f5e:	f000 8090 	beq.w	8001082 <USB_DeviceSetupPacket+0x1a2>
+ 8000f62:	2802      	cmp	r0, #2
+ 8000f64:	d1f0      	bne.n	8000f48 <USB_DeviceSetupPacket+0x68>
+                    (recipient == USB_RECIPIENT_ENDPOINT && wIndex >= Num_USB_EndPoints))))
+ 8000f66:	2903      	cmp	r1, #3
+ 8000f68:	f200 808d 	bhi.w	8001086 <USB_DeviceSetupPacket+0x1a6>
+                                    SetupPacketData[0] = USB_EPContext[wIndex].EP_Halt;
+ 8000f6c:	4b4f      	ldr	r3, [pc, #316]	; (80010ac <USB_DeviceSetupPacket+0x1cc>)
+ 8000f6e:	222c      	movs	r2, #44	; 0x2c
+ 8000f70:	fb02 3301 	mla	r3, r2, r1, r3
+ 8000f74:	785a      	ldrb	r2, [r3, #1]
+ 8000f76:	4b4b      	ldr	r3, [pc, #300]	; (80010a4 <USB_DeviceSetupPacket+0x1c4>)
+ 8000f78:	701a      	strb	r2, [r3, #0]
+                                    break;
+ 8000f7a:	e7e6      	b.n	8000f4a <USB_DeviceSetupPacket+0x6a>
+                                    SetupPacketData[0] = 0
+ 8000f7c:	4b49      	ldr	r3, [pc, #292]	; (80010a4 <USB_DeviceSetupPacket+0x1c4>)
+ 8000f7e:	2200      	movs	r2, #0
+ 8000f80:	701a      	strb	r2, [r3, #0]
+                                    break;
+ 8000f82:	e7e2      	b.n	8000f4a <USB_DeviceSetupPacket+0x6a>
+                                    SetupPacketData[0] = 0;
+ 8000f84:	4b47      	ldr	r3, [pc, #284]	; (80010a4 <USB_DeviceSetupPacket+0x1c4>)
+ 8000f86:	2200      	movs	r2, #0
+ 8000f88:	701a      	strb	r2, [r3, #0]
+                                    break;
+ 8000f8a:	e7de      	b.n	8000f4a <USB_DeviceSetupPacket+0x6a>
+                    if (USB_DeviceContext.USB_DeviceState == USB_DEV_STATE_ADDRESS && (recipient == USB_RECIPIENT_INTERFACE ||
+ 8000f8c:	4b44      	ldr	r3, [pc, #272]	; (80010a0 <USB_DeviceSetupPacket+0x1c0>)
+ 8000f8e:	781b      	ldrb	r3, [r3, #0]
+ 8000f90:	2b04      	cmp	r3, #4
+ 8000f92:	d103      	bne.n	8000f9c <USB_DeviceSetupPacket+0xbc>
+ 8000f94:	2801      	cmp	r0, #1
+ 8000f96:	d078      	beq.n	800108a <USB_DeviceSetupPacket+0x1aa>
+ 8000f98:	2802      	cmp	r0, #2
+ 8000f9a:	d004      	beq.n	8000fa6 <USB_DeviceSetupPacket+0xc6>
+                        result = USB_DEVICE_HANDLE_CLEAR_FEATURE(recipient, wValue, wIndex);
+ 8000f9c:	460a      	mov	r2, r1
+ 8000f9e:	4639      	mov	r1, r7
+ 8000fa0:	f7ff ff84 	bl	8000eac <USB_DeviceClearFeature>
+ 8000fa4:	e01c      	b.n	8000fe0 <USB_DeviceSetupPacket+0x100>
+                    (recipient == USB_RECIPIENT_ENDPOINT && wIndex >= Num_USB_EndPoints)))
+ 8000fa6:	2903      	cmp	r1, #3
+ 8000fa8:	d9f8      	bls.n	8000f9c <USB_DeviceSetupPacket+0xbc>
+                        result = USB_ERROR;
+ 8000faa:	2001      	movs	r0, #1
+ 8000fac:	e7a6      	b.n	8000efc <USB_DeviceSetupPacket+0x1c>
+                    if (USB_DeviceContext.USB_DeviceState == USB_DEV_STATE_ADDRESS && (recipient == USB_RECIPIENT_INTERFACE ||
+ 8000fae:	4b3c      	ldr	r3, [pc, #240]	; (80010a0 <USB_DeviceSetupPacket+0x1c0>)
+ 8000fb0:	781b      	ldrb	r3, [r3, #0]
+ 8000fb2:	2b04      	cmp	r3, #4
+ 8000fb4:	d103      	bne.n	8000fbe <USB_DeviceSetupPacket+0xde>
+ 8000fb6:	2801      	cmp	r0, #1
+ 8000fb8:	d069      	beq.n	800108e <USB_DeviceSetupPacket+0x1ae>
+ 8000fba:	2802      	cmp	r0, #2
+ 8000fbc:	d004      	beq.n	8000fc8 <USB_DeviceSetupPacket+0xe8>
+                        result = USB_DEVICE_HANDLE_SET_FEATURE(recipient, wValue, wIndex);
+ 8000fbe:	460a      	mov	r2, r1
+ 8000fc0:	4639      	mov	r1, r7
+ 8000fc2:	f7ff ff7f 	bl	8000ec4 <USB_DeviceSetFeature>
+ 8000fc6:	e00b      	b.n	8000fe0 <USB_DeviceSetupPacket+0x100>
+                    (recipient == USB_RECIPIENT_ENDPOINT && wIndex >= Num_USB_EndPoints)))
+ 8000fc8:	2903      	cmp	r1, #3
+ 8000fca:	d9f8      	bls.n	8000fbe <USB_DeviceSetupPacket+0xde>
+                        result = USB_ERROR;
+ 8000fcc:	2001      	movs	r0, #1
+ 8000fce:	e795      	b.n	8000efc <USB_DeviceSetupPacket+0x1c>
+                    USB_DeviceContext.Address = wValue;
+ 8000fd0:	4b33      	ldr	r3, [pc, #204]	; (80010a0 <USB_DeviceSetupPacket+0x1c0>)
+ 8000fd2:	609f      	str	r7, [r3, #8]
+                    statusAckHandler = USB_Device_setAddressWork;
+ 8000fd4:	4b36      	ldr	r3, [pc, #216]	; (80010b0 <USB_DeviceSetupPacket+0x1d0>)
+ 8000fd6:	e006      	b.n	8000fe6 <USB_DeviceSetupPacket+0x106>
+                    result = USB_DEVICE_HANDLE_GET_DESCRIPTOR(wValue, wIndex, wLength);
+ 8000fd8:	4632      	mov	r2, r6
+ 8000fda:	4638      	mov	r0, r7
+ 8000fdc:	f7ff fc62 	bl	80008a4 <USB_CDC_GetDescriptor>
+            if (result == USB_SUCCESS && wLength == 0)
+ 8000fe0:	2800      	cmp	r0, #0
+ 8000fe2:	d18b      	bne.n	8000efc <USB_DeviceSetupPacket+0x1c>
+ 8000fe4:	2300      	movs	r3, #0
+ 8000fe6:	2e00      	cmp	r6, #0
+ 8000fe8:	d157      	bne.n	800109a <USB_DeviceSetupPacket+0x1ba>
+                            USB_EP_doDataOut(EPx, 0, 0, statusAckHandler) :
+ 8000fea:	f994 2000 	ldrsb.w	r2, [r4]
+ 8000fee:	2a00      	cmp	r2, #0
+ 8000ff0:	db38      	blt.n	8001064 <USB_DeviceSetupPacket+0x184>
+                            USB_EP_doDataIn(EPx, 0, 0, statusAckHandler);
+ 8000ff2:	2200      	movs	r2, #0
+ 8000ff4:	4611      	mov	r1, r2
+ 8000ff6:	4628      	mov	r0, r5
+ 8000ff8:	f7ff fd7c 	bl	8000af4 <USB_EP_doDataIn>
+ 8000ffc:	e77e      	b.n	8000efc <USB_DeviceSetupPacket+0x1c>
+                    if (USB_DeviceContext.USB_DeviceState == USB_DEV_STATE_ADDRESS)
+ 8000ffe:	4929      	ldr	r1, [pc, #164]	; (80010a4 <USB_DeviceSetupPacket+0x1c4>)
+ 8001000:	4b27      	ldr	r3, [pc, #156]	; (80010a0 <USB_DeviceSetupPacket+0x1c0>)
+ 8001002:	781b      	ldrb	r3, [r3, #0]
+ 8001004:	3b04      	subs	r3, #4
+ 8001006:	bf18      	it	ne
+ 8001008:	2301      	movne	r3, #1
+ 800100a:	700b      	strb	r3, [r1, #0]
+                    result = USB_EP_doDataIn(EPx, SetupPacketData, 1, USB_DeviceDoStatusOutAck);
+ 800100c:	4b26      	ldr	r3, [pc, #152]	; (80010a8 <USB_DeviceSetupPacket+0x1c8>)
+ 800100e:	2201      	movs	r2, #1
+ 8001010:	4628      	mov	r0, r5
+ 8001012:	f7ff fd6f 	bl	8000af4 <USB_EP_doDataIn>
+                    break;
+ 8001016:	e7e3      	b.n	8000fe0 <USB_DeviceSetupPacket+0x100>
+                    if (wValue == 0)
+ 8001018:	b927      	cbnz	r7, 8001024 <USB_DeviceSetupPacket+0x144>
+                        USB_DeviceContext.USB_DeviceState = USB_DEV_STATE_ADDRESS;
+ 800101a:	4b21      	ldr	r3, [pc, #132]	; (80010a0 <USB_DeviceSetupPacket+0x1c0>)
+ 800101c:	2204      	movs	r2, #4
+ 800101e:	701a      	strb	r2, [r3, #0]
+            USB_EP_IO_Handler statusAckHandler = 0;
+ 8001020:	2300      	movs	r3, #0
+ 8001022:	e7e0      	b.n	8000fe6 <USB_DeviceSetupPacket+0x106>
+                        result = USB_DEVICE_HANDLE_SET_CONFIGURATION(wValue);
+ 8001024:	2f01      	cmp	r7, #1
+ 8001026:	bf14      	ite	ne
+ 8001028:	2001      	movne	r0, #1
+ 800102a:	2000      	moveq	r0, #0
+                        if (result == USB_SUCCESS)
+ 800102c:	d1d8      	bne.n	8000fe0 <USB_DeviceSetupPacket+0x100>
+                            USB_DeviceContext.USB_DeviceState = USB_DEV_STATE_CONFIGURED;
+ 800102e:	4b1c      	ldr	r3, [pc, #112]	; (80010a0 <USB_DeviceSetupPacket+0x1c0>)
+ 8001030:	2205      	movs	r2, #5
+ 8001032:	701a      	strb	r2, [r3, #0]
+ 8001034:	e7d4      	b.n	8000fe0 <USB_DeviceSetupPacket+0x100>
+                    if (USB_DeviceContext.USB_DeviceState == USB_DEV_STATE_ADDRESS)
+ 8001036:	4b1a      	ldr	r3, [pc, #104]	; (80010a0 <USB_DeviceSetupPacket+0x1c0>)
+ 8001038:	781b      	ldrb	r3, [r3, #0]
+ 800103a:	2b04      	cmp	r3, #4
+ 800103c:	d101      	bne.n	8001042 <USB_DeviceSetupPacket+0x162>
+                        result = USB_ERROR;
+ 800103e:	2001      	movs	r0, #1
+ 8001040:	e75c      	b.n	8000efc <USB_DeviceSetupPacket+0x1c>
+                        SetupPacketData[0] = (uint8_t)USB_DEVICE_HANDLE_GET_INTERFACE(wIndex);
+ 8001042:	4918      	ldr	r1, [pc, #96]	; (80010a4 <USB_DeviceSetupPacket+0x1c4>)
+ 8001044:	2300      	movs	r3, #0
+ 8001046:	700b      	strb	r3, [r1, #0]
+                        result = USB_EP_doDataIn(EPx, SetupPacketData, 1, USB_DeviceDoStatusOutAck);
+ 8001048:	4b17      	ldr	r3, [pc, #92]	; (80010a8 <USB_DeviceSetupPacket+0x1c8>)
+ 800104a:	2201      	movs	r2, #1
+ 800104c:	4628      	mov	r0, r5
+ 800104e:	f7ff fd51 	bl	8000af4 <USB_EP_doDataIn>
+ 8001052:	e7c5      	b.n	8000fe0 <USB_DeviceSetupPacket+0x100>
+                    if (USB_DeviceContext.USB_DeviceState == USB_DEV_STATE_ADDRESS)
+ 8001054:	4b12      	ldr	r3, [pc, #72]	; (80010a0 <USB_DeviceSetupPacket+0x1c0>)
+ 8001056:	781b      	ldrb	r3, [r3, #0]
+ 8001058:	2b04      	cmp	r3, #4
+ 800105a:	d01a      	beq.n	8001092 <USB_DeviceSetupPacket+0x1b2>
+                        result = USB_DEVICE_HANDLE_SET_INTERFACE(wValue, wIndex);
+ 800105c:	4339      	orrs	r1, r7
+ 800105e:	d11a      	bne.n	8001096 <USB_DeviceSetupPacket+0x1b6>
+            USB_EP_IO_Handler statusAckHandler = 0;
+ 8001060:	2300      	movs	r3, #0
+ 8001062:	e7c0      	b.n	8000fe6 <USB_DeviceSetupPacket+0x106>
+                            USB_EP_doDataOut(EPx, 0, 0, statusAckHandler) :
+ 8001064:	2200      	movs	r2, #0
+ 8001066:	4611      	mov	r1, r2
+ 8001068:	4628      	mov	r0, r5
+ 800106a:	f7ff fd67 	bl	8000b3c <USB_EP_doDataOut>
+ 800106e:	e745      	b.n	8000efc <USB_DeviceSetupPacket+0x1c>
+            result = USB_DEVICE_HANDLE_CLASS_REQUEST;
+ 8001070:	f7ff fc48 	bl	8000904 <USB_CDC_ClassRequest>
+            break;
+ 8001074:	e742      	b.n	8000efc <USB_DeviceSetupPacket+0x1c>
+            result = USB_DEVICE_HANDLE_VENDOR_REQUEST;
+ 8001076:	2001      	movs	r0, #1
+ 8001078:	e740      	b.n	8000efc <USB_DeviceSetupPacket+0x1c>
+                result = USB_ERR_INV_REQ;
+ 800107a:	2002      	movs	r0, #2
+ 800107c:	e73e      	b.n	8000efc <USB_DeviceSetupPacket+0x1c>
+ 800107e:	2002      	movs	r0, #2
+ 8001080:	e73c      	b.n	8000efc <USB_DeviceSetupPacket+0x1c>
+                        result = USB_ERROR;
+ 8001082:	2001      	movs	r0, #1
+ 8001084:	e73a      	b.n	8000efc <USB_DeviceSetupPacket+0x1c>
+ 8001086:	2001      	movs	r0, #1
+ 8001088:	e738      	b.n	8000efc <USB_DeviceSetupPacket+0x1c>
+                        result = USB_ERROR;
+ 800108a:	2001      	movs	r0, #1
+ 800108c:	e736      	b.n	8000efc <USB_DeviceSetupPacket+0x1c>
+                        result = USB_ERROR;
+ 800108e:	2001      	movs	r0, #1
+ 8001090:	e734      	b.n	8000efc <USB_DeviceSetupPacket+0x1c>
+                        result = USB_ERROR;
+ 8001092:	2001      	movs	r0, #1
+ 8001094:	e732      	b.n	8000efc <USB_DeviceSetupPacket+0x1c>
+                        result = USB_DEVICE_HANDLE_SET_INTERFACE(wValue, wIndex);
+ 8001096:	2001      	movs	r0, #1
+ 8001098:	e730      	b.n	8000efc <USB_DeviceSetupPacket+0x1c>
+ 800109a:	2000      	movs	r0, #0
+ 800109c:	e72e      	b.n	8000efc <USB_DeviceSetupPacket+0x1c>
+ 800109e:	bf00      	nop
+ 80010a0:	200000e8 	.word	0x200000e8
+ 80010a4:	200000e4 	.word	0x200000e4
+ 80010a8:	08000b71 	.word	0x08000b71
+ 80010ac:	200000fc 	.word	0x200000fc
+ 80010b0:	08000a1d 	.word	0x08000a1d
+
+080010b4 <USB_DeviceDispatchEvent>:
+  *         for each EndPoint in use.
+  * @param  None
+  * @retval @ref USB_Result.
+  */
+USB_Result USB_DeviceDispatchEvent(void)
+{
+ 80010b4:	b538      	push	{r3, r4, r5, lr}
+
+    \param [in]      IRQn  External interrupt number. Value cannot be negative.
+ */
+__STATIC_INLINE void NVIC_DisableIRQ(IRQn_Type IRQn)
+{
+  NVIC->ICER[((uint32_t)(IRQn) >> 5)] = (1 << ((uint32_t)(IRQn) & 0x1F)); /* disable interrupt */
+ 80010b6:	4b15      	ldr	r3, [pc, #84]	; (800110c <USB_DeviceDispatchEvent+0x58>)
+ 80010b8:	2204      	movs	r2, #4
+ 80010ba:	f8c3 2080 	str.w	r2, [r3, #128]	; 0x80
+    /* Disable USB interrupts */
+#ifdef USB_INT_HANDLE_REQUIRED
+    NVIC_DisableIRQ(USB_IRQn);
+#endif /* USB_INT_HANDLE_REQUIRED */
+
+    if (!bHandling)
+ 80010be:	4b14      	ldr	r3, [pc, #80]	; (8001110 <USB_DeviceDispatchEvent+0x5c>)
+ 80010c0:	681c      	ldr	r4, [r3, #0]
+ 80010c2:	b10c      	cbz	r4, 80010c8 <USB_DeviceDispatchEvent+0x14>
+        NVIC_EnableIRQ(USB_IRQn);
+#endif /* #ifdef USB_INT_HANDLE_REQUIRED */
+    }
+
+    return result;
+}
+ 80010c4:	2000      	movs	r0, #0
+ 80010c6:	bd38      	pop	{r3, r4, r5, pc}
+        bHandling = SET;
+ 80010c8:	2201      	movs	r2, #1
+ 80010ca:	601a      	str	r2, [r3, #0]
+        USB_IT = USB_GetSIS();
+ 80010cc:	f7ff fa36 	bl	800053c <USB_GetSIS>
+ 80010d0:	4605      	mov	r5, r0
+        if (USB_IT & USB_SIS_SCRESETEV)
+ 80010d2:	f010 0f04 	tst.w	r0, #4
+ 80010d6:	d111      	bne.n	80010fc <USB_DeviceDispatchEvent+0x48>
+            USB_EP_dispatchEvent((USB_EP_TypeDef)i, USB_IT);
+ 80010d8:	4629      	mov	r1, r5
+ 80010da:	b2e0      	uxtb	r0, r4
+ 80010dc:	f7ff fd66 	bl	8000bac <USB_EP_dispatchEvent>
+        for (i = USB_EP0; i < Num_USB_EndPoints; i++)
+ 80010e0:	3401      	adds	r4, #1
+ 80010e2:	2c04      	cmp	r4, #4
+ 80010e4:	d1f8      	bne.n	80010d8 <USB_DeviceDispatchEvent+0x24>
+        USB_SetSIS(USB_IT & (~USB_SIS_SCTDONE_Set));
+ 80010e6:	f025 0001 	bic.w	r0, r5, #1
+ 80010ea:	f7ff fa2d 	bl	8000548 <USB_SetSIS>
+        bHandling = RESET;
+ 80010ee:	4b08      	ldr	r3, [pc, #32]	; (8001110 <USB_DeviceDispatchEvent+0x5c>)
+ 80010f0:	2200      	movs	r2, #0
+ 80010f2:	601a      	str	r2, [r3, #0]
+  NVIC->ISER[((uint32_t)(IRQn) >> 5)] = (1 << ((uint32_t)(IRQn) & 0x1F)); /* enable interrupt */
+ 80010f4:	4b05      	ldr	r3, [pc, #20]	; (800110c <USB_DeviceDispatchEvent+0x58>)
+ 80010f6:	2204      	movs	r2, #4
+ 80010f8:	601a      	str	r2, [r3, #0]
+}
+ 80010fa:	e7e3      	b.n	80010c4 <USB_DeviceDispatchEvent+0x10>
+    USB_DeviceContext.USB_DeviceState = USB_DEV_STATE_DEFAULT;
+ 80010fc:	4b05      	ldr	r3, [pc, #20]	; (8001114 <USB_DeviceDispatchEvent+0x60>)
+ 80010fe:	2203      	movs	r2, #3
+ 8001100:	701a      	strb	r2, [r3, #0]
+            USB_DeviceContext.Address = 0;
+ 8001102:	2000      	movs	r0, #0
+ 8001104:	6098      	str	r0, [r3, #8]
+            USB_SetSA(USB_DeviceContext.Address);
+ 8001106:	f7ff fa31 	bl	800056c <USB_SetSA>
+        for (i = USB_EP0; i < Num_USB_EndPoints; i++)
+ 800110a:	e7e5      	b.n	80010d8 <USB_DeviceDispatchEvent+0x24>
+ 800110c:	e000e100 	.word	0xe000e100
+ 8001110:	200000e0 	.word	0x200000e0
+ 8001114:	200000e8 	.word	0x200000e8
+
+08001118 <USB_IRQHandler>:
+  *         undefined.
+  * @param  None
+  * @retval None
+  */
+void USB_IRQHandler(void)
+{
+ 8001118:	b508      	push	{r3, lr}
+    USB_DeviceDispatchEvent();
+ 800111a:	f7ff ffcb 	bl	80010b4 <USB_DeviceDispatchEvent>
+}
+ 800111e:	bd08      	pop	{r3, pc}
+
+08001120 <boardInit>:
+#include "board.h"
+#include "led.h"
+
+void boardInit(void)
+{
+ 8001120:	b508      	push	{r3, lr}
+    // инициализация тактирования портов 
+    //RST_CLK_PCLKcmd(RST_CLK_PCLK_PORTA, ENABLE);
+    //RST_CLK_PCLKcmd(RST_CLK_PCLK_PORTB, ENABLE);
+    //RST_CLK_PCLKcmd(RST_CLK_PCLK_PORTC, ENABLE);
+    RST_CLK_PCLKcmd(RST_CLK_PCLK_PORTD, ENABLE);
+ 8001122:	2101      	movs	r1, #1
+ 8001124:	f04f 7080 	mov.w	r0, #16777216	; 0x1000000
+ 8001128:	f7ff f8a4 	bl	8000274 <RST_CLK_PCLKcmd>
+    RST_CLK_PCLKcmd(RST_CLK_PCLK_PORTE, ENABLE);
+ 800112c:	2101      	movs	r1, #1
+ 800112e:	f04f 7000 	mov.w	r0, #33554432	; 0x2000000
+ 8001132:	f7ff f89f 	bl	8000274 <RST_CLK_PCLKcmd>
+    RST_CLK_PCLKcmd(RST_CLK_PCLK_PORTF, ENABLE);
+ 8001136:	2101      	movs	r1, #1
+ 8001138:	f04f 5000 	mov.w	r0, #536870912	; 0x20000000
+ 800113c:	f7ff f89a 	bl	8000274 <RST_CLK_PCLKcmd>
+
+    led_init(LED_RED); 
+ 8001140:	2000      	movs	r0, #0
+ 8001142:	f000 f88f 	bl	8001264 <led_init>
+    led_init(LED_GREEN);
+ 8001146:	2001      	movs	r0, #1
+ 8001148:	f000 f88c 	bl	8001264 <led_init>
+}
+ 800114c:	bd08      	pop	{r3, pc}
+
+0800114e <initClk>:
+
+RST_CLK_FreqTypeDef CLK_FrequencyStructure; 
+
+
+int initClk(void) // 8mhz (hse)
+{
+ 800114e:	b508      	push	{r3, lr}
+	// clk 
+	RST_CLK_DeInit(); 
+ 8001150:	f7ff f900 	bl	8000354 <RST_CLK_DeInit>
+	/* Enable HSI clock source */
+	RST_CLK_HSIcmd(ENABLE);
+ 8001154:	2001      	movs	r0, #1
+ 8001156:	f7ff f84b 	bl	80001f0 <RST_CLK_HSIcmd>
+	if (RST_CLK_HSIstatus() == SUCCESS)                     /* Good HSI clock */
+ 800115a:	f7ff f8c6 	bl	80002ea <RST_CLK_HSIstatus>
+ 800115e:	2801      	cmp	r0, #1
+ 8001160:	d001      	beq.n	8001166 <initClk+0x18>
+            }				 
+	    }	
+	}
+	else
+    {                                                    /* HSI timeout */
+        return 0;
+ 8001162:	2000      	movs	r0, #0
+    }
+	return 1;
+}	
+ 8001164:	bd08      	pop	{r3, pc}
+		RST_CLK_HSEconfig(RST_CLK_HSE_ON); // MDR_RST_CLK->HS_CONTROL  = 1 
+ 8001166:	f7ff f82b 	bl	80001c0 <RST_CLK_HSEconfig>
+		if(RST_CLK_HSEstatus() == SUCCESS) // MDR_RST_CLK->CLOCK_STATUS
+ 800116a:	f7ff f8a5 	bl	80002b8 <RST_CLK_HSEstatus>
+ 800116e:	2801      	cmp	r0, #1
+ 8001170:	d001      	beq.n	8001176 <initClk+0x28>
+	return 1;
+ 8001172:	2001      	movs	r0, #1
+ 8001174:	e7f6      	b.n	8001164 <initClk+0x16>
+			RST_CLK_CPU_PLLconfig(RST_CLK_CPU_PLLsrcHSEdiv1, RST_CLK_CPU_PLLmul10);//10 - 80
+ 8001176:	2109      	movs	r1, #9
+ 8001178:	2002      	movs	r0, #2
+ 800117a:	f7ff f83f 	bl	80001fc <RST_CLK_CPU_PLLconfig>
+			RST_CLK_CPU_PLLcmd(ENABLE);
+ 800117e:	2001      	movs	r0, #1
+ 8001180:	f7ff f85e 	bl	8000240 <RST_CLK_CPU_PLLcmd>
+			if (RST_CLK_HSEstatus() == SUCCESS)                     /* Good CPU PLL */
+ 8001184:	f7ff f898 	bl	80002b8 <RST_CLK_HSEstatus>
+ 8001188:	2801      	cmp	r0, #1
+ 800118a:	d001      	beq.n	8001190 <initClk+0x42>
+				return 0;
+ 800118c:	2000      	movs	r0, #0
+ 800118e:	e7e9      	b.n	8001164 <initClk+0x16>
+				RST_CLK_CPUclkPrescaler(RST_CLK_CPUclkDIV1); // set CPU_C3_SEL (CPU_CLOCK)
+ 8001190:	2000      	movs	r0, #0
+ 8001192:	f7ff f85b 	bl	800024c <RST_CLK_CPUclkPrescaler>
+                RST_CLK_CPU_PLLuse(ENABLE);  									// CPU_C2_SEL
+ 8001196:	2001      	movs	r0, #1
+ 8001198:	f7ff f84c 	bl	8000234 <RST_CLK_CPU_PLLuse>
+				RST_CLK_PCLKcmd(RST_CLK_PCLK_EEPROM, ENABLE);
+ 800119c:	2101      	movs	r1, #1
+ 800119e:	2008      	movs	r0, #8
+ 80011a0:	f7ff f868 	bl	8000274 <RST_CLK_PCLKcmd>
+				EEPROM_SetLatency(EEPROM_Latency_3);
+ 80011a4:	2018      	movs	r0, #24
+ 80011a6:	f7ff f805 	bl	80001b4 <EEPROM_SetLatency>
+				RST_CLK_PCLKcmd(RST_CLK_PCLK_EEPROM, DISABLE);
+ 80011aa:	2100      	movs	r1, #0
+ 80011ac:	2008      	movs	r0, #8
+ 80011ae:	f7ff f861 	bl	8000274 <RST_CLK_PCLKcmd>
+				RST_CLK_PCLKcmd(RST_CLK_PCLK_BKP, ENABLE);
+ 80011b2:	2101      	movs	r1, #1
+ 80011b4:	f04f 6000 	mov.w	r0, #134217728	; 0x8000000
+ 80011b8:	f7ff f85c 	bl	8000274 <RST_CLK_PCLKcmd>
+				BKP_DUccMode(BKP_DUcc_upto_80MHz);
+ 80011bc:	2036      	movs	r0, #54	; 0x36
+ 80011be:	f7fe ffed 	bl	800019c <BKP_DUccMode>
+                RST_CLK_CPUclkSelection(RST_CLK_CPUclkCPU_C3); //CPU_HCLK_SEL (CPU_CLOCK)
+ 80011c2:	f44f 7080 	mov.w	r0, #256	; 0x100
+ 80011c6:	f7ff f84b 	bl	8000260 <RST_CLK_CPUclkSelection>
+	return 1;
+ 80011ca:	2001      	movs	r0, #1
+ 80011cc:	e7ca      	b.n	8001164 <initClk+0x16>
+	...
+
+080011d0 <initSerialNumber>:
+    '0', 0x00,                  // '7'
+    '0', 0x00,                  // '8'
+};*/
+
+void initSerialNumber(void)
+{
+ 80011d0:	b570      	push	{r4, r5, r6, lr}
+    DELAY_Init(DELAY_MODE_PROGRAM); 
+ 80011d2:	2000      	movs	r0, #0
+ 80011d4:	f7ff fa62 	bl	800069c <DELAY_Init>
+    serialNumber = 0xFFFF; //*(uint32_t *)ID_ADDR; 
+ 80011d8:	4e20      	ldr	r6, [pc, #128]	; (800125c <initSerialNumber+0x8c>)
+ 80011da:	f64f 73ff 	movw	r3, #65535	; 0xffff
+ 80011de:	6033      	str	r3, [r6, #0]
+    ///serialNumber = EEPROM_ReadWord(ID_ADDR, EEPROM_Main_Bank_Select); 
+    serial_descriptor[0] = 0x12;
+ 80011e0:	4c1f      	ldr	r4, [pc, #124]	; (8001260 <initSerialNumber+0x90>)
+ 80011e2:	2312      	movs	r3, #18
+ 80011e4:	7023      	strb	r3, [r4, #0]
+    serial_descriptor[1] = 0x03;
+ 80011e6:	2303      	movs	r3, #3
+ 80011e8:	7063      	strb	r3, [r4, #1]
+    serial_descriptor[2] = intToChar((serialNumber>>28)&0x0F); 
+ 80011ea:	2000      	movs	r0, #0
+ 80011ec:	f000 f93a 	bl	8001464 <intToChar>
+ 80011f0:	70a0      	strb	r0, [r4, #2]
+    serial_descriptor[3] = 0; 
+ 80011f2:	2500      	movs	r5, #0
+ 80011f4:	70e5      	strb	r5, [r4, #3]
+    serial_descriptor[4] = intToChar((serialNumber>>24)&0x0F);//2
+ 80011f6:	78f0      	ldrb	r0, [r6, #3]
+ 80011f8:	f000 000f 	and.w	r0, r0, #15
+ 80011fc:	f000 f932 	bl	8001464 <intToChar>
+ 8001200:	7120      	strb	r0, [r4, #4]
+    serial_descriptor[5] = 0; 
+ 8001202:	7165      	strb	r5, [r4, #5]
+    serial_descriptor[6] = intToChar((serialNumber>>20)&0x0F);//3
+ 8001204:	6830      	ldr	r0, [r6, #0]
+ 8001206:	f3c0 5003 	ubfx	r0, r0, #20, #4
+ 800120a:	f000 f92b 	bl	8001464 <intToChar>
+ 800120e:	71a0      	strb	r0, [r4, #6]
+    serial_descriptor[7] = 0; 
+ 8001210:	71e5      	strb	r5, [r4, #7]
+    serial_descriptor[8] = intToChar((serialNumber>>16)&0x0F);//4
+ 8001212:	8870      	ldrh	r0, [r6, #2]
+ 8001214:	f000 000f 	and.w	r0, r0, #15
+ 8001218:	f000 f924 	bl	8001464 <intToChar>
+ 800121c:	7220      	strb	r0, [r4, #8]
+    serial_descriptor[9] = 0; 
+ 800121e:	7265      	strb	r5, [r4, #9]
+    serial_descriptor[10] = intToChar((serialNumber>>12)&0x0F);//5
+ 8001220:	6830      	ldr	r0, [r6, #0]
+ 8001222:	f3c0 3003 	ubfx	r0, r0, #12, #4
+ 8001226:	f000 f91d 	bl	8001464 <intToChar>
+ 800122a:	72a0      	strb	r0, [r4, #10]
+    serial_descriptor[11] = 0; 
+ 800122c:	72e5      	strb	r5, [r4, #11]
+    serial_descriptor[12] = intToChar((serialNumber>>8)&0x0F);//6
+ 800122e:	6830      	ldr	r0, [r6, #0]
+ 8001230:	f3c0 2003 	ubfx	r0, r0, #8, #4
+ 8001234:	f000 f916 	bl	8001464 <intToChar>
+ 8001238:	7320      	strb	r0, [r4, #12]
+    serial_descriptor[13] = 0; 
+ 800123a:	7365      	strb	r5, [r4, #13]
+    serial_descriptor[14] = intToChar((serialNumber>>4)&0x0F);//7
+ 800123c:	6830      	ldr	r0, [r6, #0]
+ 800123e:	f3c0 1003 	ubfx	r0, r0, #4, #4
+ 8001242:	f000 f90f 	bl	8001464 <intToChar>
+ 8001246:	73a0      	strb	r0, [r4, #14]
+    serial_descriptor[15] = 0; 
+ 8001248:	73e5      	strb	r5, [r4, #15]
+    serial_descriptor[16] = intToChar((serialNumber>>0)&0x0F);//8
+ 800124a:	6830      	ldr	r0, [r6, #0]
+ 800124c:	f000 000f 	and.w	r0, r0, #15
+ 8001250:	f000 f908 	bl	8001464 <intToChar>
+ 8001254:	7420      	strb	r0, [r4, #16]
+    serial_descriptor[17] = 0; 
+ 8001256:	7465      	strb	r5, [r4, #17]
+}
+ 8001258:	bd70      	pop	{r4, r5, r6, pc}
+ 800125a:	bf00      	nop
+ 800125c:	200001c0 	.word	0x200001c0
+ 8001260:	200001ac 	.word	0x200001ac
+
+08001264 <led_init>:
+};
+#undef ENTRY
+
+//  инициализация
+void led_init(led_id_t led)
+{
+ 8001264:	b538      	push	{r3, r4, r5, lr}
+    if (led < 0 || led >= LED_COUNT) return;
+ 8001266:	b2c3      	uxtb	r3, r0
+ 8001268:	2b01      	cmp	r3, #1
+ 800126a:	d900      	bls.n	800126e <led_init+0xa>
+    led_configs[led].current_state = false;
+    GPIO_InitOutput(&led_configs[led].pin);
+    GPIO_WritePin(&led_configs[led].pin, false);
+}
+ 800126c:	bd38      	pop	{r3, r4, r5, pc}
+    led_configs[led].current_state = false;
+ 800126e:	4c08      	ldr	r4, [pc, #32]	; (8001290 <led_init+0x2c>)
+ 8001270:	ebc0 03c0 	rsb	r3, r0, r0, lsl #3
+ 8001274:	eb04 0383 	add.w	r3, r4, r3, lsl #2
+ 8001278:	2500      	movs	r5, #0
+ 800127a:	761d      	strb	r5, [r3, #24]
+    GPIO_InitOutput(&led_configs[led].pin);
+ 800127c:	461c      	mov	r4, r3
+ 800127e:	4618      	mov	r0, r3
+ 8001280:	f000 f88c 	bl	800139c <GPIO_InitOutput>
+    GPIO_WritePin(&led_configs[led].pin, false);
+ 8001284:	4629      	mov	r1, r5
+ 8001286:	4620      	mov	r0, r4
+ 8001288:	f000 f8a1 	bl	80013ce <GPIO_WritePin>
+ 800128c:	e7ee      	b.n	800126c <led_init+0x8>
+ 800128e:	bf00      	nop
+ 8001290:	20000090 	.word	0x20000090
+
+08001294 <led_set>:
+//  установить состояние  
+void led_set(led_id_t led, bool state)
+{
+    if (led < 0 || led >= LED_COUNT) return;
+ 8001294:	b2c3      	uxtb	r3, r0
+ 8001296:	2b01      	cmp	r3, #1
+ 8001298:	d815      	bhi.n	80012c6 <led_set+0x32>
+{
+ 800129a:	b570      	push	{r4, r5, r6, lr}
+ 800129c:	4604      	mov	r4, r0
+ 800129e:	460d      	mov	r5, r1
+    if (state == led_configs[led].current_state) return;
+ 80012a0:	ebc0 02c0 	rsb	r2, r0, r0, lsl #3
+ 80012a4:	4b08      	ldr	r3, [pc, #32]	; (80012c8 <led_set+0x34>)
+ 80012a6:	eb03 0382 	add.w	r3, r3, r2, lsl #2
+ 80012aa:	7e1b      	ldrb	r3, [r3, #24]
+ 80012ac:	428b      	cmp	r3, r1
+ 80012ae:	d009      	beq.n	80012c4 <led_set+0x30>
+    GPIO_WritePin(&led_configs[led].pin, state);
+ 80012b0:	4e05      	ldr	r6, [pc, #20]	; (80012c8 <led_set+0x34>)
+ 80012b2:	eb06 0082 	add.w	r0, r6, r2, lsl #2
+ 80012b6:	f000 f88a 	bl	80013ce <GPIO_WritePin>
+    led_configs[led].current_state = state;
+ 80012ba:	ebc4 04c4 	rsb	r4, r4, r4, lsl #3
+ 80012be:	eb06 0684 	add.w	r6, r6, r4, lsl #2
+ 80012c2:	7635      	strb	r5, [r6, #24]
+}
+ 80012c4:	bd70      	pop	{r4, r5, r6, pc}
+ 80012c6:	4770      	bx	lr
+ 80012c8:	20000090 	.word	0x20000090
+
+080012cc <led_toggle>:
+//  переключить состояние  
+void led_toggle(led_id_t led) 
+{
+ 80012cc:	b508      	push	{r3, lr}
+    if (led < 0 || led >= LED_COUNT) return;
+ 80012ce:	b2c3      	uxtb	r3, r0
+ 80012d0:	2b01      	cmp	r3, #1
+ 80012d2:	d900      	bls.n	80012d6 <led_toggle+0xa>
+    led_set(led, !led_configs[led].current_state);
+}
+ 80012d4:	bd08      	pop	{r3, pc}
+    led_set(led, !led_configs[led].current_state);
+ 80012d6:	ebc0 02c0 	rsb	r2, r0, r0, lsl #3
+ 80012da:	4b04      	ldr	r3, [pc, #16]	; (80012ec <led_toggle+0x20>)
+ 80012dc:	eb03 0382 	add.w	r3, r3, r2, lsl #2
+ 80012e0:	7e19      	ldrb	r1, [r3, #24]
+ 80012e2:	f081 0101 	eor.w	r1, r1, #1
+ 80012e6:	f7ff ffd5 	bl	8001294 <led_set>
+ 80012ea:	e7f3      	b.n	80012d4 <led_toggle+0x8>
+ 80012ec:	20000090 	.word	0x20000090
+
+080012f0 <led_blink>:
+//  | светодиод выкл. | светодиод вкл.|
+//  |_________________|               |
+//  
+//  |<--полупериод--->|<-полупериод-->|
+void led_blink(led_id_t led, uint32_t current_time)
+{
+ 80012f0:	b538      	push	{r3, r4, r5, lr}
+    if (led < 0 || led >= LED_COUNT || led_configs[led].period == 0) return;
+ 80012f2:	b2c3      	uxtb	r3, r0
+ 80012f4:	2b01      	cmp	r3, #1
+ 80012f6:	d813      	bhi.n	8001320 <led_blink+0x30>
+ 80012f8:	4604      	mov	r4, r0
+ 80012fa:	460d      	mov	r5, r1
+ 80012fc:	ebc0 02c0 	rsb	r2, r0, r0, lsl #3
+ 8001300:	4b15      	ldr	r3, [pc, #84]	; (8001358 <led_blink+0x68>)
+ 8001302:	eb03 0382 	add.w	r3, r3, r2, lsl #2
+ 8001306:	695b      	ldr	r3, [r3, #20]
+ 8001308:	b153      	cbz	r3, 8001320 <led_blink+0x30>
+    
+    const uint32_t elapsed = (current_time - led_configs[led].blink_prev_time);
+ 800130a:	4611      	mov	r1, r2
+ 800130c:	4a12      	ldr	r2, [pc, #72]	; (8001358 <led_blink+0x68>)
+ 800130e:	eb02 0281 	add.w	r2, r2, r1, lsl #2
+ 8001312:	6912      	ldr	r2, [r2, #16]
+ 8001314:	1aaa      	subs	r2, r5, r2
+    const uint32_t half_period = led_configs[led].period;
+    const uint32_t full_period = (half_period<<1);
+
+    if (elapsed >= full_period) {
+ 8001316:	ebb2 0f43 	cmp.w	r2, r3, lsl #1
+ 800131a:	d202      	bcs.n	8001322 <led_blink+0x32>
+        if(led_configs[led].one_shot) {
+            led_configs[led].period = 0;
+            led_configs[led].one_shot = false;
+        }
+        led_configs[led].blink_prev_time = current_time;
+    }else if (elapsed >= half_period) {
+ 800131c:	4293      	cmp	r3, r2
+ 800131e:	d917      	bls.n	8001350 <led_blink+0x60>
+        // включаем светодиод
+        led_set(led, true);
+    }
+}
+ 8001320:	bd38      	pop	{r3, r4, r5, pc}
+        led_set(led, false);
+ 8001322:	2100      	movs	r1, #0
+ 8001324:	f7ff ffb6 	bl	8001294 <led_set>
+        if(led_configs[led].one_shot) {
+ 8001328:	ebc4 02c4 	rsb	r2, r4, r4, lsl #3
+ 800132c:	4b0a      	ldr	r3, [pc, #40]	; (8001358 <led_blink+0x68>)
+ 800132e:	eb03 0382 	add.w	r3, r3, r2, lsl #2
+ 8001332:	7b1b      	ldrb	r3, [r3, #12]
+ 8001334:	b12b      	cbz	r3, 8001342 <led_blink+0x52>
+            led_configs[led].period = 0;
+ 8001336:	4b08      	ldr	r3, [pc, #32]	; (8001358 <led_blink+0x68>)
+ 8001338:	eb03 0382 	add.w	r3, r3, r2, lsl #2
+ 800133c:	2200      	movs	r2, #0
+ 800133e:	615a      	str	r2, [r3, #20]
+            led_configs[led].one_shot = false;
+ 8001340:	731a      	strb	r2, [r3, #12]
+        led_configs[led].blink_prev_time = current_time;
+ 8001342:	ebc4 04c4 	rsb	r4, r4, r4, lsl #3
+ 8001346:	4b04      	ldr	r3, [pc, #16]	; (8001358 <led_blink+0x68>)
+ 8001348:	eb03 0384 	add.w	r3, r3, r4, lsl #2
+ 800134c:	611d      	str	r5, [r3, #16]
+ 800134e:	e7e7      	b.n	8001320 <led_blink+0x30>
+        led_set(led, true);
+ 8001350:	2101      	movs	r1, #1
+ 8001352:	f7ff ff9f 	bl	8001294 <led_set>
+ 8001356:	e7e3      	b.n	8001320 <led_blink+0x30>
+ 8001358:	20000090 	.word	0x20000090
+
+0800135c <led_blink_one_shot>:
+
+void led_blink_one_shot(led_id_t led, uint32_t period_ms, uint32_t current_time)
+{
+ 800135c:	b508      	push	{r3, lr}
+    // если светодиода нет или режим однократного мигания запущен выходим
+    if(led < 0 || led >= LED_COUNT || led_configs[led].one_shot) return;
+ 800135e:	b2c3      	uxtb	r3, r0
+ 8001360:	2b01      	cmp	r3, #1
+ 8001362:	d806      	bhi.n	8001372 <led_blink_one_shot+0x16>
+ 8001364:	ebc0 0cc0 	rsb	ip, r0, r0, lsl #3
+ 8001368:	4b0b      	ldr	r3, [pc, #44]	; (8001398 <led_blink_one_shot+0x3c>)
+ 800136a:	eb03 038c 	add.w	r3, r3, ip, lsl #2
+ 800136e:	7b1b      	ldrb	r3, [r3, #12]
+ 8001370:	b103      	cbz	r3, 8001374 <led_blink_one_shot+0x18>
+    led_configs[led].period = (period_ms>>1);
+    // сохраняем время запуска
+    led_configs[led].blink_prev_time = current_time;
+    // выключаем светодиод 
+    led_set(led, false);
+}
+ 8001372:	bd08      	pop	{r3, pc}
+    led_configs[led].one_shot = true; 
+ 8001374:	4b08      	ldr	r3, [pc, #32]	; (8001398 <led_blink_one_shot+0x3c>)
+ 8001376:	eb03 0c8c 	add.w	ip, r3, ip, lsl #2
+ 800137a:	f04f 0e01 	mov.w	lr, #1
+ 800137e:	f88c e00c 	strb.w	lr, [ip, #12]
+    led_configs[led].period = (period_ms>>1);
+ 8001382:	fa21 f10e 	lsr.w	r1, r1, lr
+ 8001386:	f8cc 1014 	str.w	r1, [ip, #20]
+    led_configs[led].blink_prev_time = current_time;
+ 800138a:	f8cc 2010 	str.w	r2, [ip, #16]
+    led_set(led, false);
+ 800138e:	2100      	movs	r1, #0
+ 8001390:	f7ff ff80 	bl	8001294 <led_set>
+ 8001394:	e7ed      	b.n	8001372 <led_blink_one_shot+0x16>
+ 8001396:	bf00      	nop
+ 8001398:	20000090 	.word	0x20000090
+
+0800139c <GPIO_InitOutput>:
+#define PORT_FUNC_ALTER		(0x2)
+#define PORT_FUNC_REDEF		(0x3)
+
+
+void GPIO_InitOutput(gpio_pin_t* pin)
+{
+ 800139c:	b410      	push	{r4}
+    pin->MDR_PORTx->ANALOG |= 1 << pin->pinMask;
+ 800139e:	6801      	ldr	r1, [r0, #0]
+ 80013a0:	68cc      	ldr	r4, [r1, #12]
+ 80013a2:	2301      	movs	r3, #1
+ 80013a4:	6842      	ldr	r2, [r0, #4]
+ 80013a6:	fa03 f202 	lsl.w	r2, r3, r2
+ 80013aa:	4322      	orrs	r2, r4
+ 80013ac:	60ca      	str	r2, [r1, #12]
+	pin->MDR_PORTx->OE 	  |= 1 << pin->pinMask;
+ 80013ae:	6802      	ldr	r2, [r0, #0]
+ 80013b0:	6851      	ldr	r1, [r2, #4]
+ 80013b2:	6844      	ldr	r4, [r0, #4]
+ 80013b4:	40a3      	lsls	r3, r4
+ 80013b6:	430b      	orrs	r3, r1
+ 80013b8:	6053      	str	r3, [r2, #4]
+	pin->MDR_PORTx->PWR 	  |= PORT_PWR_20NS << (pin->pinMask * 2);
+ 80013ba:	6801      	ldr	r1, [r0, #0]
+ 80013bc:	698c      	ldr	r4, [r1, #24]
+ 80013be:	6842      	ldr	r2, [r0, #4]
+ 80013c0:	0052      	lsls	r2, r2, #1
+ 80013c2:	2302      	movs	r3, #2
+ 80013c4:	4093      	lsls	r3, r2
+ 80013c6:	4323      	orrs	r3, r4
+ 80013c8:	618b      	str	r3, [r1, #24]
+}
+ 80013ca:	bc10      	pop	{r4}
+ 80013cc:	4770      	bx	lr
+
+080013ce <GPIO_WritePin>:
+	pin->MDR_PORTx->PWR 	  |= PORT_PWR_OFF << (pin->pinMask * 2);
+}
+
+void GPIO_WritePin(gpio_pin_t * pin, bool state)
+{
+	if(state)//включить 
+ 80013ce:	b191      	cbz	r1, 80013f6 <GPIO_WritePin+0x28>
+	{
+		// определяем какой уровень является включением и выключением
+		(pin->active_state)? (pin->MDR_PORTx->RXTX |= 1 << pin->pinMask) : (pin->MDR_PORTx->RXTX &= ~(1 << pin->pinMask));
+ 80013d0:	7a03      	ldrb	r3, [r0, #8]
+ 80013d2:	b13b      	cbz	r3, 80013e4 <GPIO_WritePin+0x16>
+ 80013d4:	6802      	ldr	r2, [r0, #0]
+ 80013d6:	6811      	ldr	r1, [r2, #0]
+ 80013d8:	6840      	ldr	r0, [r0, #4]
+ 80013da:	2301      	movs	r3, #1
+ 80013dc:	4083      	lsls	r3, r0
+ 80013de:	430b      	orrs	r3, r1
+ 80013e0:	6013      	str	r3, [r2, #0]
+ 80013e2:	4770      	bx	lr
+ 80013e4:	6801      	ldr	r1, [r0, #0]
+ 80013e6:	680b      	ldr	r3, [r1, #0]
+ 80013e8:	6840      	ldr	r0, [r0, #4]
+ 80013ea:	2201      	movs	r2, #1
+ 80013ec:	4082      	lsls	r2, r0
+ 80013ee:	ea23 0302 	bic.w	r3, r3, r2
+ 80013f2:	600b      	str	r3, [r1, #0]
+ 80013f4:	4770      	bx	lr
+	}
+	else //выключить
+	{   
+		// определяем какой уровень является включением и выключением
+		(pin->active_state)? (pin->MDR_PORTx->RXTX &= ~(1 << pin->pinMask)) : (pin->MDR_PORTx->RXTX |= 1 << pin->pinMask);
+ 80013f6:	7a03      	ldrb	r3, [r0, #8]
+ 80013f8:	b143      	cbz	r3, 800140c <GPIO_WritePin+0x3e>
+ 80013fa:	6801      	ldr	r1, [r0, #0]
+ 80013fc:	680b      	ldr	r3, [r1, #0]
+ 80013fe:	6840      	ldr	r0, [r0, #4]
+ 8001400:	2201      	movs	r2, #1
+ 8001402:	4082      	lsls	r2, r0
+ 8001404:	ea23 0302 	bic.w	r3, r3, r2
+ 8001408:	600b      	str	r3, [r1, #0]
+ 800140a:	4770      	bx	lr
+ 800140c:	6802      	ldr	r2, [r0, #0]
+ 800140e:	6811      	ldr	r1, [r2, #0]
+ 8001410:	6840      	ldr	r0, [r0, #4]
+ 8001412:	2301      	movs	r3, #1
+ 8001414:	4083      	lsls	r3, r0
+ 8001416:	430b      	orrs	r3, r1
+ 8001418:	6013      	str	r3, [r2, #0]
+	}
+}
+ 800141a:	4770      	bx	lr
+
+0800141c <initService>:
+
+const char hex_table[] = "0123456789ABCDEF";
+
+void initService(void)
+{
+  cpuId = SCB->CPUID&0xFFFFFFFFU;
+ 800141c:	4b02      	ldr	r3, [pc, #8]	; (8001428 <initService+0xc>)
+ 800141e:	681a      	ldr	r2, [r3, #0]
+ 8001420:	4b02      	ldr	r3, [pc, #8]	; (800142c <initService+0x10>)
+ 8001422:	601a      	str	r2, [r3, #0]
+}
+ 8001424:	4770      	bx	lr
+ 8001426:	bf00      	nop
+ 8001428:	e000ed00 	.word	0xe000ed00
+ 800142c:	200001c4 	.word	0x200001c4
+
+08001430 <IncTick>:
+
+/******************SysTimer************************/
+// задержка по системному таймеру 
+void IncTick(void)
+{
+    uwTick += 1; 
+ 8001430:	4a02      	ldr	r2, [pc, #8]	; (800143c <IncTick+0xc>)
+ 8001432:	6813      	ldr	r3, [r2, #0]
+ 8001434:	3301      	adds	r3, #1
+ 8001436:	6013      	str	r3, [r2, #0]
+}
+ 8001438:	4770      	bx	lr
+ 800143a:	bf00      	nop
+ 800143c:	200001c8 	.word	0x200001c8
+
+08001440 <GetTick>:
+
+uint32_t GetTick(void)
+{
+  return uwTick;
+ 8001440:	4b01      	ldr	r3, [pc, #4]	; (8001448 <GetTick+0x8>)
+ 8001442:	6818      	ldr	r0, [r3, #0]
+}
+ 8001444:	4770      	bx	lr
+ 8001446:	bf00      	nop
+ 8001448:	200001c8 	.word	0x200001c8
+
+0800144c <SysTick_Handler>:
+  {
+  }
+}
+
+void SysTick_Handler()
+{
+ 800144c:	b508      	push	{r3, lr}
+	IncTick(); 	
+ 800144e:	f7ff ffef 	bl	8001430 <IncTick>
+}
+ 8001452:	bd08      	pop	{r3, pc}
+
+08001454 <system_irq_disable>:
+  This function disables IRQ interrupts by setting the I-bit in the CPSR.
+  Can only be executed in Privileged modes.
+ */
+__attribute__( ( always_inline ) ) __STATIC_INLINE void __disable_irq(void)
+{
+  __ASM volatile ("cpsid i" : : : "memory");
+ 8001454:	b672      	cpsid	i
+    This function acts as a special kind of Data Memory Barrier.
+    It completes when all explicit memory accesses before this instruction complete.
+ */
+__attribute__( ( always_inline ) ) __STATIC_INLINE void __DSB(void)
+{
+  __ASM volatile ("dsb");
+ 8001456:	f3bf 8f4f 	dsb	sy
+  __ASM volatile ("isb");
+ 800145a:	f3bf 8f6f 	isb	sy
+void system_irq_disable(void)
+{
+        __disable_irq();
+        __DSB();
+        __ISB();
+}
+ 800145e:	4770      	bx	lr
+
+08001460 <system_irq_enable>:
+  __ASM volatile ("cpsie i" : : : "memory");
+ 8001460:	b662      	cpsie	i
+
+// Enable all interrupts
+void system_irq_enable(void)
+{
+        __enable_irq();
+}
+ 8001462:	4770      	bx	lr
+
+08001464 <intToChar>:
+    s[8] = 0;
+
+    return s;
+}*/
+uint8_t intToChar(uint32_t num) {
+  return hex_table[num&0xF]; 
+ 8001464:	f000 000f 	and.w	r0, r0, #15
+}
+ 8001468:	4b01      	ldr	r3, [pc, #4]	; (8001470 <intToChar+0xc>)
+ 800146a:	5c18      	ldrb	r0, [r3, r0]
+ 800146c:	4770      	bx	lr
+ 800146e:	bf00      	nop
+ 8001470:	080018bc 	.word	0x080018bc
+
+08001474 <usb_echo_handler>:
+    can_send(&frame);*/
+}
+
+void usb_echo_handler(const uint8_t *data, uint32_t size, void *user_data)
+{
+    if (size <= 64) {
+ 8001474:	2940      	cmp	r1, #64	; 0x40
+ 8001476:	d900      	bls.n	800147a <usb_echo_handler+0x6>
+ 8001478:	4770      	bx	lr
+{
+ 800147a:	b510      	push	{r4, lr}
+ 800147c:	460c      	mov	r4, r1
+        memcpy(usb_msg_buf, data, size);
+ 800147e:	460a      	mov	r2, r1
+ 8001480:	4601      	mov	r1, r0
+ 8001482:	4804      	ldr	r0, [pc, #16]	; (8001494 <usb_echo_handler+0x20>)
+ 8001484:	f000 f9f4 	bl	8001870 <memcpy>
+		size_rx_data = size;
+ 8001488:	4b03      	ldr	r3, [pc, #12]	; (8001498 <usb_echo_handler+0x24>)
+ 800148a:	601c      	str	r4, [r3, #0]
+        fl_usb_send = true;  // Флаг для отправки в основном цикле
+ 800148c:	4b03      	ldr	r3, [pc, #12]	; (800149c <usb_echo_handler+0x28>)
+ 800148e:	2201      	movs	r2, #1
+ 8001490:	701a      	strb	r2, [r3, #0]
+    }
+}
+ 8001492:	bd10      	pop	{r4, pc}
+ 8001494:	200001d0 	.word	0x200001d0
+ 8001498:	200001cc 	.word	0x200001cc
+ 800149c:	20000218 	.word	0x20000218
+
+080014a0 <Timer3_IRQHandler>:
+{
+ 80014a0:	b508      	push	{r3, lr}
+	if (TIMER_GetITStatus(MDR_TIMER3, TIMER_STATUS_CNT_ZERO)==SET)
+ 80014a2:	2101      	movs	r1, #1
+ 80014a4:	4805      	ldr	r0, [pc, #20]	; (80014bc <Timer3_IRQHandler+0x1c>)
+ 80014a6:	f7fe ffb7 	bl	8000418 <TIMER_GetITStatus>
+ 80014aa:	2801      	cmp	r0, #1
+ 80014ac:	d000      	beq.n	80014b0 <Timer3_IRQHandler+0x10>
+}
+ 80014ae:	bd08      	pop	{r3, pc}
+		TIMER_ClearITPendingBit(MDR_TIMER3, TIMER_STATUS_CNT_ZERO); 
+ 80014b0:	2101      	movs	r1, #1
+ 80014b2:	4802      	ldr	r0, [pc, #8]	; (80014bc <Timer3_IRQHandler+0x1c>)
+ 80014b4:	f7fe ffa5 	bl	8000402 <TIMER_ClearFlag>
+}
+ 80014b8:	e7f9      	b.n	80014ae <Timer3_IRQHandler+0xe>
+ 80014ba:	bf00      	nop
+ 80014bc:	40080000 	.word	0x40080000
+
+080014c0 <main>:
+
+
+int main(){
+ 80014c0:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+	SystemInit(); 
+ 80014c2:	f7fe fe35 	bl	8000130 <SystemInit>
+	//инициализация тактовой частоты 
+	if( !initClk() ) { while(1) {} }
+ 80014c6:	f7ff fe42 	bl	800114e <initClk>
+ 80014ca:	b900      	cbnz	r0, 80014ce <main+0xe>
+ 80014cc:	e7fe      	b.n	80014cc <main+0xc>
+
+	mUsb = (MDR_USB_TypeDef*)USB_ADR;
+ 80014ce:	4b45      	ldr	r3, [pc, #276]	; (80015e4 <main+0x124>)
+ 80014d0:	4a45      	ldr	r2, [pc, #276]	; (80015e8 <main+0x128>)
+ 80014d2:	601a      	str	r2, [r3, #0]
+	SystemCoreClockUpdate();
+ 80014d4:	f7fe fdf4 	bl	80000c0 <SystemCoreClockUpdate>
+ */
+__STATIC_INLINE uint32_t SysTick_Config(uint32_t ticks)
+{
+  if ((ticks - 1) > SysTick_LOAD_RELOAD_Msk)  return (1);      /* Reload value impossible */
+
+  SysTick->LOAD  = ticks - 1;                                  /* set reload register */
+ 80014d8:	f04f 22e0 	mov.w	r2, #3758153728	; 0xe000e000
+ 80014dc:	4b43      	ldr	r3, [pc, #268]	; (80015ec <main+0x12c>)
+ 80014de:	6153      	str	r3, [r2, #20]
+    SCB->SHP[((uint32_t)(IRQn) & 0xF)-4] = ((priority << (8 - __NVIC_PRIO_BITS)) & 0xff); } /* set Priority for Cortex-M  System Interrupts */
+ 80014e0:	4b43      	ldr	r3, [pc, #268]	; (80015f0 <main+0x130>)
+ 80014e2:	21e0      	movs	r1, #224	; 0xe0
+ 80014e4:	f883 1023 	strb.w	r1, [r3, #35]	; 0x23
+  NVIC_SetPriority (SysTick_IRQn, (1<<__NVIC_PRIO_BITS) - 1);  /* set Priority for Systick Interrupt */
+  SysTick->VAL   = 0;                                          /* Load the SysTick Counter Value */
+ 80014e8:	2400      	movs	r4, #0
+ 80014ea:	6194      	str	r4, [r2, #24]
+  SysTick->CTRL  = SysTick_CTRL_CLKSOURCE_Msk |
+ 80014ec:	2107      	movs	r1, #7
+ 80014ee:	6111      	str	r1, [r2, #16]
+
+	// системный таймер 
+	SysTick_Config(SYSCLOCK/1000); 
+	//init Nvic 
+	SCB->AIRCR = 0x05FA0000 | ((uint32_t)0x500); 
+ 80014f0:	4a40      	ldr	r2, [pc, #256]	; (80015f4 <main+0x134>)
+ 80014f2:	60da      	str	r2, [r3, #12]
+	SCB->VTOR = 0x08000000; 
+ 80014f4:	f04f 6200 	mov.w	r2, #134217728	; 0x8000000
+ 80014f8:	609a      	str	r2, [r3, #8]
+	//disable all interrupt 
+	NVIC->ICPR[0] = 0xFFFFFFFF; 
+ 80014fa:	4d3f      	ldr	r5, [pc, #252]	; (80015f8 <main+0x138>)
+ 80014fc:	f04f 33ff 	mov.w	r3, #4294967295	; 0xffffffff
+ 8001500:	f8c5 3180 	str.w	r3, [r5, #384]	; 0x180
+	NVIC->ICER[0] = 0xFFFFFFFF; 
+ 8001504:	f8c5 3080 	str.w	r3, [r5, #128]	; 0x80
+	// начальное состояние железа 
+	initService();
+ 8001508:	f7ff ff88 	bl	800141c <initService>
+	boardInit();
+ 800150c:	f7ff fe08 	bl	8001120 <boardInit>
+	initSerialNumber();
+ 8001510:	f7ff fe5e 	bl	80011d0 <initSerialNumber>
+	
+	initMUSB(); 
+ 8001514:	f000 f87e 	bl	8001614 <initMUSB>
+	initTimer();
+ 8001518:	f000 f95a 	bl	80017d0 <initTimer>
+    NVIC->IP[(uint32_t)(IRQn)] = ((priority << (8 - __NVIC_PRIO_BITS)) & 0xff);    }        /* set Priority for device specific Interrupts  */
+ 800151c:	f885 4302 	strb.w	r4, [r5, #770]	; 0x302
+	//NVIC_SetPriority(CAN1_IRQn, 3); 
+	//NVIC_SetPriority(Timer3_IRQn, 5); 
+	NVIC_SetPriority(USB_IRQn, 0);
+
+	//Однократно промигиваем при включении
+	led_set(LED_GREEN, true);
+ 8001520:	2101      	movs	r1, #1
+ 8001522:	4608      	mov	r0, r1
+ 8001524:	f7ff feb6 	bl	8001294 <led_set>
+	led_set(LED_RED, true);
+ 8001528:	2101      	movs	r1, #1
+ 800152a:	4620      	mov	r0, r4
+ 800152c:	f7ff feb2 	bl	8001294 <led_set>
+	led_blink_one_shot(LED_GREEN, 100, GetTick());
+ 8001530:	f7ff ff86 	bl	8001440 <GetTick>
+ 8001534:	4602      	mov	r2, r0
+ 8001536:	2164      	movs	r1, #100	; 0x64
+ 8001538:	2001      	movs	r0, #1
+ 800153a:	f7ff ff0f 	bl	800135c <led_blink_one_shot>
+	led_blink_one_shot(LED_RED, 100, GetTick());
+ 800153e:	f7ff ff7f 	bl	8001440 <GetTick>
+ 8001542:	4602      	mov	r2, r0
+ 8001544:	2164      	movs	r1, #100	; 0x64
+ 8001546:	4620      	mov	r0, r4
+ 8001548:	f7ff ff08 	bl	800135c <led_blink_one_shot>
+	
+	#ifdef TEST_MODE_USB
+		set_usb_rx_callback(usb_echo_handler, NULL);
+ 800154c:	4621      	mov	r1, r4
+ 800154e:	482b      	ldr	r0, [pc, #172]	; (80015fc <main+0x13c>)
+ 8001550:	f000 f8a4 	bl	800169c <set_usb_rx_callback>
+	{
+		cdc_process();
+		
+		if(USB_CDC_SendDataReady()==USB_SUCCESS)
+		{
+			if(fl_usb_send)
+ 8001554:	4c2a      	ldr	r4, [pc, #168]	; (8001600 <main+0x140>)
+			{
+				system_irq_disable();
+				USB_Result result = USB_CDC_SendData((uint8_t *)usb_msg_buf, size_rx_data); 
+ 8001556:	4d2b      	ldr	r5, [pc, #172]	; (8001604 <main+0x144>)
+ 8001558:	4e2b      	ldr	r6, [pc, #172]	; (8001608 <main+0x148>)
+ 800155a:	e023      	b.n	80015a4 <main+0xe4>
+					if (size_rx_data == 64) {
+						// Отправляем ZLP для завершения передачи
+						while (USB_CDC_SendDataReady() != USB_SUCCESS);
+						USB_CDC_SendData(NULL, 0);
+					}
+					fl_usb_send = false;
+ 800155c:	2300      	movs	r3, #0
+ 800155e:	7023      	strb	r3, [r4, #0]
+					led_blink_one_shot(LED_GREEN, 100, GetTick());	
+ 8001560:	f7ff ff6e 	bl	8001440 <GetTick>
+ 8001564:	4602      	mov	r2, r0
+ 8001566:	2164      	movs	r1, #100	; 0x64
+ 8001568:	2001      	movs	r0, #1
+ 800156a:	f7ff fef7 	bl	800135c <led_blink_one_shot>
+				}	
+			}
+		}
+		current_time = GetTick();
+ 800156e:	f7ff ff67 	bl	8001440 <GetTick>
+ 8001572:	4b26      	ldr	r3, [pc, #152]	; (800160c <main+0x14c>)
+ 8001574:	6018      	str	r0, [r3, #0]
+		uint32_t elapsed = current_time-prev_time_tick;
+ 8001576:	4b26      	ldr	r3, [pc, #152]	; (8001610 <main+0x150>)
+ 8001578:	681b      	ldr	r3, [r3, #0]
+ 800157a:	1ac3      	subs	r3, r0, r3
+		if(elapsed>500)
+ 800157c:	f5b3 7ffa 	cmp.w	r3, #500	; 0x1f4
+ 8001580:	d904      	bls.n	800158c <main+0xcc>
+		{
+			prev_time_tick = current_time;
+ 8001582:	4b23      	ldr	r3, [pc, #140]	; (8001610 <main+0x150>)
+ 8001584:	6018      	str	r0, [r3, #0]
+			led_toggle(LED_RED);
+ 8001586:	2000      	movs	r0, #0
+ 8001588:	f7ff fea0 	bl	80012cc <led_toggle>
+		}
+
+		led_blink(LED_RED, GetTick()); 
+ 800158c:	f7ff ff58 	bl	8001440 <GetTick>
+ 8001590:	4601      	mov	r1, r0
+ 8001592:	2000      	movs	r0, #0
+ 8001594:	f7ff feac 	bl	80012f0 <led_blink>
+		led_blink(LED_GREEN, GetTick());
+ 8001598:	f7ff ff52 	bl	8001440 <GetTick>
+ 800159c:	4601      	mov	r1, r0
+ 800159e:	2001      	movs	r0, #1
+ 80015a0:	f7ff fea6 	bl	80012f0 <led_blink>
+		cdc_process();
+ 80015a4:	f000 f8ce 	bl	8001744 <cdc_process>
+		if(USB_CDC_SendDataReady()==USB_SUCCESS)
+ 80015a8:	f7ff f938 	bl	800081c <USB_CDC_SendDataReady>
+ 80015ac:	2800      	cmp	r0, #0
+ 80015ae:	d1de      	bne.n	800156e <main+0xae>
+			if(fl_usb_send)
+ 80015b0:	7823      	ldrb	r3, [r4, #0]
+ 80015b2:	2b00      	cmp	r3, #0
+ 80015b4:	d0db      	beq.n	800156e <main+0xae>
+				system_irq_disable();
+ 80015b6:	f7ff ff4d 	bl	8001454 <system_irq_disable>
+				USB_Result result = USB_CDC_SendData((uint8_t *)usb_msg_buf, size_rx_data); 
+ 80015ba:	6829      	ldr	r1, [r5, #0]
+ 80015bc:	4630      	mov	r0, r6
+ 80015be:	f7ff f933 	bl	8000828 <USB_CDC_SendData>
+ 80015c2:	4607      	mov	r7, r0
+				system_irq_enable(); 
+ 80015c4:	f7ff ff4c 	bl	8001460 <system_irq_enable>
+				if(result==USB_SUCCESS)
+ 80015c8:	2f00      	cmp	r7, #0
+ 80015ca:	d1d0      	bne.n	800156e <main+0xae>
+					if (size_rx_data == 64) {
+ 80015cc:	682b      	ldr	r3, [r5, #0]
+ 80015ce:	2b40      	cmp	r3, #64	; 0x40
+ 80015d0:	d1c4      	bne.n	800155c <main+0x9c>
+						while (USB_CDC_SendDataReady() != USB_SUCCESS);
+ 80015d2:	f7ff f923 	bl	800081c <USB_CDC_SendDataReady>
+ 80015d6:	2800      	cmp	r0, #0
+ 80015d8:	d1fb      	bne.n	80015d2 <main+0x112>
+						USB_CDC_SendData(NULL, 0);
+ 80015da:	2100      	movs	r1, #0
+ 80015dc:	4608      	mov	r0, r1
+ 80015de:	f7ff f923 	bl	8000828 <USB_CDC_SendData>
+ 80015e2:	e7bb      	b.n	800155c <main+0x9c>
+ 80015e4:	2000021c 	.word	0x2000021c
+ 80015e8:	40010000 	.word	0x40010000
+ 80015ec:	0001387f 	.word	0x0001387f
+ 80015f0:	e000ed00 	.word	0xe000ed00
+ 80015f4:	05fa0500 	.word	0x05fa0500
+ 80015f8:	e000e100 	.word	0xe000e100
+ 80015fc:	08001475 	.word	0x08001475
+ 8001600:	20000218 	.word	0x20000218
+ 8001604:	200001cc 	.word	0x200001cc
+ 8001608:	200001d0 	.word	0x200001d0
+ 800160c:	20000214 	.word	0x20000214
+ 8001610:	20000210 	.word	0x20000210
+
+08001614 <initMUSB>:
+static usb_rx_callback_t g_usb_rx_callback = NULL;
+static void *g_usb_rx_user_data = NULL;
+
+
+void initMUSB(void)
+{
+ 8001614:	b510      	push	{r4, lr}
+}
+
+static void VCom_Configuration(void)
+{
+#ifdef USB_CDC_LINE_CODING_SUPPORTED
+    LineCoding.dwDTERate = 921600; //460800; //115200;
+ 8001616:	4b1b      	ldr	r3, [pc, #108]	; (8001684 <initMUSB+0x70>)
+ 8001618:	f44f 2261 	mov.w	r2, #921600	; 0xe1000
+ 800161c:	601a      	str	r2, [r3, #0]
+    LineCoding.bCharFormat = 0;
+ 800161e:	2400      	movs	r4, #0
+ 8001620:	711c      	strb	r4, [r3, #4]
+    LineCoding.bParityType = 0;
+ 8001622:	715c      	strb	r4, [r3, #5]
+    LineCoding.bDataBits = 8;
+ 8001624:	2208      	movs	r2, #8
+ 8001626:	719a      	strb	r2, [r3, #6]
+    USB_CDC_Init((uint8_t *)rxbuf_usb.buf[rxbuf_usb.head], 1, SET);
+ 8001628:	4b17      	ldr	r3, [pc, #92]	; (8001688 <initMUSB+0x74>)
+ 800162a:	f893 0220 	ldrb.w	r0, [r3, #544]	; 0x220
+ 800162e:	2201      	movs	r2, #1
+ 8001630:	4611      	mov	r1, r2
+ 8001632:	eb03 1080 	add.w	r0, r3, r0, lsl #6
+ 8001636:	f7ff f8cb 	bl	80007d0 <USB_CDC_Init>
+    RST_CLK_PCLKcmd(RST_CLK_PCLK_USB, ENABLE);
+ 800163a:	2101      	movs	r1, #1
+ 800163c:	2004      	movs	r0, #4
+ 800163e:	f7fe fe19 	bl	8000274 <RST_CLK_PCLKcmd>
+    USB_Clock_InitStruct.USB_USBC1_Source = USB_C1HSEdiv1;
+ 8001642:	4812      	ldr	r0, [pc, #72]	; (800168c <initMUSB+0x78>)
+ 8001644:	2302      	movs	r3, #2
+ 8001646:	7003      	strb	r3, [r0, #0]
+    USB_Clock_InitStruct.USB_PLLUSBMUL = USB_PLLUSBMUL6;
+ 8001648:	2305      	movs	r3, #5
+ 800164a:	7043      	strb	r3, [r0, #1]
+    USB_DeviceBUSParam.MODE = USB_SC_SCFSP_Full;
+ 800164c:	4910      	ldr	r1, [pc, #64]	; (8001690 <initMUSB+0x7c>)
+ 800164e:	2310      	movs	r3, #16
+ 8001650:	608b      	str	r3, [r1, #8]
+    USB_DeviceBUSParam.SPEED = USB_SC_SCFSR_12Mb;
+ 8001652:	2220      	movs	r2, #32
+ 8001654:	604a      	str	r2, [r1, #4]
+    USB_DeviceBUSParam.PULL = USB_HSCR_DP_PULLUP_Set;
+ 8001656:	600b      	str	r3, [r1, #0]
+    USB_DeviceInit(&USB_Clock_InitStruct, &USB_DeviceBUSParam);
+ 8001658:	f7ff fbea 	bl	8000e30 <USB_DeviceInit>
+    USB_SetSIM(USB_SIS_Msk);
+ 800165c:	201f      	movs	r0, #31
+ 800165e:	f7fe ff79 	bl	8000554 <USB_SetSIM>
+    USB_DevicePowerOn();
+ 8001662:	f7ff fc0f 	bl	8000e84 <USB_DevicePowerOn>
+  NVIC->ISER[((uint32_t)(IRQn) >> 5)] = (1 << ((uint32_t)(IRQn) & 0x1F)); /* enable interrupt */
+ 8001666:	4b0b      	ldr	r3, [pc, #44]	; (8001694 <initMUSB+0x80>)
+ 8001668:	2204      	movs	r2, #4
+ 800166a:	601a      	str	r2, [r3, #0]
+    USB_DEVICE_HANDLE_RESET;
+ 800166c:	f7ff f8f2 	bl	8000854 <USB_CDC_Reset>
+    debugUsb.countRead = 0;
+ 8001670:	4b09      	ldr	r3, [pc, #36]	; (8001698 <initMUSB+0x84>)
+ 8001672:	601c      	str	r4, [r3, #0]
+    debugUsb.sizeRead = 0;
+ 8001674:	605c      	str	r4, [r3, #4]
+    debugUsb.countError = 0;
+ 8001676:	609c      	str	r4, [r3, #8]
+    debugUsb.sizeError = 0;
+ 8001678:	60dc      	str	r4, [r3, #12]
+    debugUsb.countBusy = 0;
+ 800167a:	611c      	str	r4, [r3, #16]
+    debugUsb.countFullFifo = 0;
+ 800167c:	615c      	str	r4, [r3, #20]
+    debugUsb.countNotFullFifo = 0;
+ 800167e:	619c      	str	r4, [r3, #24]
+}
+ 8001680:	bd10      	pop	{r4, pc}
+ 8001682:	bf00      	nop
+ 8001684:	20000228 	.word	0x20000228
+ 8001688:	20000230 	.word	0x20000230
+ 800168c:	2000047c 	.word	0x2000047c
+ 8001690:	20000470 	.word	0x20000470
+ 8001694:	e000e100 	.word	0xe000e100
+ 8001698:	20000454 	.word	0x20000454
+
+0800169c <set_usb_rx_callback>:
+    g_usb_rx_callback = callback;
+ 800169c:	4b02      	ldr	r3, [pc, #8]	; (80016a8 <set_usb_rx_callback+0xc>)
+ 800169e:	6018      	str	r0, [r3, #0]
+    g_usb_rx_user_data = user_data;
+ 80016a0:	4b02      	ldr	r3, [pc, #8]	; (80016ac <set_usb_rx_callback+0x10>)
+ 80016a2:	6019      	str	r1, [r3, #0]
+}
+ 80016a4:	4770      	bx	lr
+ 80016a6:	bf00      	nop
+ 80016a8:	20000224 	.word	0x20000224
+ 80016ac:	20000220 	.word	0x20000220
+
+080016b0 <StateBufUsbFull>:
+      if(((rxbuf_usb.head+1)&(NUM_RX_BUFS-1)) == rxbuf_usb.tail )
+ 80016b0:	4a0b      	ldr	r2, [pc, #44]	; (80016e0 <StateBufUsbFull+0x30>)
+ 80016b2:	f892 3220 	ldrb.w	r3, [r2, #544]	; 0x220
+ 80016b6:	f892 2221 	ldrb.w	r2, [r2, #545]	; 0x221
+ 80016ba:	b2d2      	uxtb	r2, r2
+ 80016bc:	3301      	adds	r3, #1
+ 80016be:	f003 0307 	and.w	r3, r3, #7
+ 80016c2:	4293      	cmp	r3, r2
+ 80016c4:	d005      	beq.n	80016d2 <StateBufUsbFull+0x22>
+        debugUsb.countNotFullFifo++;
+ 80016c6:	4a07      	ldr	r2, [pc, #28]	; (80016e4 <StateBufUsbFull+0x34>)
+ 80016c8:	6993      	ldr	r3, [r2, #24]
+ 80016ca:	3301      	adds	r3, #1
+ 80016cc:	6193      	str	r3, [r2, #24]
+        return USB_ERROR;
+ 80016ce:	2001      	movs	r0, #1
+}
+ 80016d0:	4770      	bx	lr
+        debugUsb.countFullFifo++;
+ 80016d2:	4a04      	ldr	r2, [pc, #16]	; (80016e4 <StateBufUsbFull+0x34>)
+ 80016d4:	6953      	ldr	r3, [r2, #20]
+ 80016d6:	3301      	adds	r3, #1
+ 80016d8:	6153      	str	r3, [r2, #20]
+        return USB_SUCCESS;
+ 80016da:	2000      	movs	r0, #0
+ 80016dc:	4770      	bx	lr
+ 80016de:	bf00      	nop
+ 80016e0:	20000230 	.word	0x20000230
+ 80016e4:	20000454 	.word	0x20000454
+
+080016e8 <USB_CDC_RecieveData>:
+ * @param  Length: Length of data
+ * @retval @ref USB_Result.
+ */
+
+USB_Result USB_CDC_RecieveData(uint8_t *Buffer, uint32_t Length)
+{
+ 80016e8:	b510      	push	{r4, lr}
+ 80016ea:	460c      	mov	r4, r1
+
+
+     rxbuf_usb.msglen[rxbuf_usb.head] = Length;
+ 80016ec:	4a13      	ldr	r2, [pc, #76]	; (800173c <USB_CDC_RecieveData+0x54>)
+ 80016ee:	f892 3220 	ldrb.w	r3, [r2, #544]	; 0x220
+ 80016f2:	3380      	adds	r3, #128	; 0x80
+ 80016f4:	f842 1023 	str.w	r1, [r2, r3, lsl #2]
+     uint8_t index_new = (rxbuf_usb.head+1)&(NUM_RX_BUFS-1);
+ 80016f8:	f892 3220 	ldrb.w	r3, [r2, #544]	; 0x220
+ 80016fc:	3301      	adds	r3, #1
+ 80016fe:	f003 0307 	and.w	r3, r3, #7
+     rxbuf_usb.head = index_new;
+ 8001702:	f882 3220 	strb.w	r3, [r2, #544]	; 0x220
+
+     if(StateBufUsbFull()==USB_SUCCESS)
+ 8001706:	f7ff ffd3 	bl	80016b0 <StateBufUsbFull>
+ 800170a:	b930      	cbnz	r0, 800171a <USB_CDC_RecieveData+0x32>
+     //if(((rxbuf_usb.head+1)&(NUM_RX_BUFS-1)) == rxbuf_usb.tail )
+     {
+        #ifdef DEBUG_MY_USB
+        debugUsb.countError++;
+ 800170c:	4b0c      	ldr	r3, [pc, #48]	; (8001740 <USB_CDC_RecieveData+0x58>)
+ 800170e:	689a      	ldr	r2, [r3, #8]
+ 8001710:	3201      	adds	r2, #1
+ 8001712:	609a      	str	r2, [r3, #8]
+        debugUsb.sizeError = Length;
+ 8001714:	60dc      	str	r4, [r3, #12]
+        #endif /* DEBUG_MY_USB */
+        return USB_ERROR;
+ 8001716:	2001      	movs	r0, #1
+     }  
+
+
+    
+    return USB_SUCCESS;
+}
+ 8001718:	bd10      	pop	{r4, pc}
+        USB_CDC_SetReceiveBuffer((uint8_t *)rxbuf_usb.buf[rxbuf_usb.head], 1);
+ 800171a:	4b08      	ldr	r3, [pc, #32]	; (800173c <USB_CDC_RecieveData+0x54>)
+ 800171c:	f893 0220 	ldrb.w	r0, [r3, #544]	; 0x220
+ 8001720:	2101      	movs	r1, #1
+ 8001722:	eb03 1080 	add.w	r0, r3, r0, lsl #6
+ 8001726:	f7ff f861 	bl	80007ec <USB_CDC_SetReceiveBuffer>
+        USB_CDC_ReceiveStart();
+ 800172a:	f7ff f867 	bl	80007fc <USB_CDC_ReceiveStart>
+        debugUsb.countRead++;
+ 800172e:	4b04      	ldr	r3, [pc, #16]	; (8001740 <USB_CDC_RecieveData+0x58>)
+ 8001730:	681a      	ldr	r2, [r3, #0]
+ 8001732:	3201      	adds	r2, #1
+ 8001734:	601a      	str	r2, [r3, #0]
+        debugUsb.sizeRead = Length;
+ 8001736:	605c      	str	r4, [r3, #4]
+    return USB_SUCCESS;
+ 8001738:	2000      	movs	r0, #0
+ 800173a:	e7ed      	b.n	8001718 <USB_CDC_RecieveData+0x30>
+ 800173c:	20000230 	.word	0x20000230
+ 8001740:	20000454 	.word	0x20000454
+
+08001744 <cdc_process>:
+
+
+void cdc_process(void)
+{
+ 8001744:	b538      	push	{r3, r4, r5, lr}
+	if(rxbuf_usb.tail == rxbuf_usb.head){
+ 8001746:	4a12      	ldr	r2, [pc, #72]	; (8001790 <cdc_process+0x4c>)
+ 8001748:	f892 3221 	ldrb.w	r3, [r2, #545]	; 0x221
+ 800174c:	f892 2220 	ldrb.w	r2, [r2, #544]	; 0x220
+ 8001750:	b2db      	uxtb	r3, r3
+ 8001752:	4293      	cmp	r3, r2
+ 8001754:	d01b      	beq.n	800178e <cdc_process+0x4a>
+    }
+    uint8_t*data_ptr; 
+    uint32_t data_size; 
+    uint8_t tail_index; 
+
+    system_irq_disable(); 
+ 8001756:	f7ff fe7d 	bl	8001454 <system_irq_disable>
+    {
+        tail_index = rxbuf_usb.tail;
+ 800175a:	4a0d      	ldr	r2, [pc, #52]	; (8001790 <cdc_process+0x4c>)
+ 800175c:	f892 3221 	ldrb.w	r3, [r2, #545]	; 0x221
+ 8001760:	b2dd      	uxtb	r5, r3
+        data_size = rxbuf_usb.msglen[tail_index];
+ 8001762:	f103 0180 	add.w	r1, r3, #128	; 0x80
+ 8001766:	f852 4021 	ldr.w	r4, [r2, r1, lsl #2]
+        data_ptr = rxbuf_usb.buf[tail_index];
+        rxbuf_usb.tail = (tail_index + 1) & (NUM_RX_BUFS - 1); 
+ 800176a:	3301      	adds	r3, #1
+ 800176c:	f003 0307 	and.w	r3, r3, #7
+ 8001770:	f882 3221 	strb.w	r3, [r2, #545]	; 0x221
+    }
+    system_irq_enable(); 
+ 8001774:	f7ff fe74 	bl	8001460 <system_irq_enable>
+    if (g_usb_rx_callback && data_size > 0) {
+ 8001778:	4b06      	ldr	r3, [pc, #24]	; (8001794 <cdc_process+0x50>)
+ 800177a:	681b      	ldr	r3, [r3, #0]
+ 800177c:	b13b      	cbz	r3, 800178e <cdc_process+0x4a>
+ 800177e:	b134      	cbz	r4, 800178e <cdc_process+0x4a>
+        g_usb_rx_callback(data_ptr, data_size, g_usb_rx_user_data);
+ 8001780:	4a05      	ldr	r2, [pc, #20]	; (8001798 <cdc_process+0x54>)
+ 8001782:	6812      	ldr	r2, [r2, #0]
+ 8001784:	4621      	mov	r1, r4
+ 8001786:	4802      	ldr	r0, [pc, #8]	; (8001790 <cdc_process+0x4c>)
+ 8001788:	eb00 1085 	add.w	r0, r0, r5, lsl #6
+ 800178c:	4798      	blx	r3
+    }
+}
+ 800178e:	bd38      	pop	{r3, r4, r5, pc}
+ 8001790:	20000230 	.word	0x20000230
+ 8001794:	20000224 	.word	0x20000224
+ 8001798:	20000220 	.word	0x20000220
+
+0800179c <USB_CDC_GetLineCoding>:
+ * @param  wINDEX: Request value 2nd word (wIndex)
+ * @param  DATA: Pointer to the USB_CDC Line Coding Structure
+ * @retval @ref USB_Result.
+ */
+USB_Result USB_CDC_GetLineCoding(uint16_t wINDEX, USB_CDC_LineCoding_TypeDef *DATA)
+{
+ 800179c:	460b      	mov	r3, r1
+    assert_param(DATA);
+
+    if (wINDEX != 0)
+ 800179e:	4602      	mov	r2, r0
+ 80017a0:	b928      	cbnz	r0, 80017ae <USB_CDC_GetLineCoding+0x12>
+        /* Invalid interface */
+        return USB_ERR_INV_REQ;
+    }
+
+    /* Just store received settings */
+    *DATA = LineCoding;
+ 80017a2:	4904      	ldr	r1, [pc, #16]	; (80017b4 <USB_CDC_GetLineCoding+0x18>)
+ 80017a4:	c903      	ldmia	r1, {r0, r1}
+ 80017a6:	e883 0003 	stmia.w	r3, {r0, r1}
+
+    return USB_SUCCESS;
+ 80017aa:	4610      	mov	r0, r2
+ 80017ac:	4770      	bx	lr
+        return USB_ERR_INV_REQ;
+ 80017ae:	2002      	movs	r0, #2
+}
+ 80017b0:	4770      	bx	lr
+ 80017b2:	bf00      	nop
+ 80017b4:	20000228 	.word	0x20000228
+
+080017b8 <USB_CDC_SetLineCoding>:
+ */
+USB_Result USB_CDC_SetLineCoding(uint16_t wINDEX, const USB_CDC_LineCoding_TypeDef *DATA)
+{
+    assert_param(DATA);
+
+    if (wINDEX != 0)
+ 80017b8:	4603      	mov	r3, r0
+ 80017ba:	b928      	cbnz	r0, 80017c8 <USB_CDC_SetLineCoding+0x10>
+        /* Invalid interface */
+        return USB_ERR_INV_REQ;
+    }
+
+    /* Just send back settings stored earlier */
+    LineCoding = *DATA;
+ 80017bc:	4a03      	ldr	r2, [pc, #12]	; (80017cc <USB_CDC_SetLineCoding+0x14>)
+ 80017be:	c903      	ldmia	r1, {r0, r1}
+ 80017c0:	e882 0003 	stmia.w	r2, {r0, r1}
+
+    return USB_SUCCESS;
+ 80017c4:	4618      	mov	r0, r3
+ 80017c6:	4770      	bx	lr
+        return USB_ERR_INV_REQ;
+ 80017c8:	2002      	movs	r0, #2
+}
+ 80017ca:	4770      	bx	lr
+ 80017cc:	20000228 	.word	0x20000228
+
+080017d0 <initTimer>:
+#include "timer.h"
+TIMER_CntInitTypeDef sTIM_CntInit;
+
+void initTimer(void)
+{
+ 80017d0:	b538      	push	{r3, r4, r5, lr}
+    PORT_InitStructure.PORT_MODE  = PORT_MODE_DIGITAL;
+    PORT_InitStructure.PORT_SPEED = PORT_SPEED_FAST;
+    PORT_Init(MDR_PORTA, &PORT_InitStructure); */
+
+    // timer 
+    RST_CLK_PCLKcmd(RST_CLK_PCLK_TIMER3, ENABLE);
+ 80017d2:	2101      	movs	r1, #1
+ 80017d4:	f44f 3080 	mov.w	r0, #65536	; 0x10000
+ 80017d8:	f7fe fd4c 	bl	8000274 <RST_CLK_PCLKcmd>
+    //Делитель тактовой частоты ядра на таймер регистр MDR_RST_CLK->TIM_CLOCK
+    TIMER_BRGInit(MDR_TIMER3, TIMER_HCLKdiv1);
+ 80017dc:	4d12      	ldr	r5, [pc, #72]	; (8001828 <initTimer+0x58>)
+ 80017de:	2100      	movs	r1, #0
+ 80017e0:	4628      	mov	r0, r5
+ 80017e2:	f7fe fe21 	bl	8000428 <TIMER_BRGInit>
+
+    TIMER_DeInit(MDR_TIMER3);
+ 80017e6:	4628      	mov	r0, r5
+ 80017e8:	f7fe fdc4 	bl	8000374 <TIMER_DeInit>
+    /* Initializes the TIMERx Counter */
+
+    //Делитель частоты при счете основного счетчика PSG
+    sTIM_CntInit.TIMER_Prescaler = 1600-1; //20us
+ 80017ec:	490f      	ldr	r1, [pc, #60]	; (800182c <initTimer+0x5c>)
+ 80017ee:	f240 633f 	movw	r3, #1599	; 0x63f
+ 80017f2:	804b      	strh	r3, [r1, #2]
+    //Основание счета основного счетчика ARR
+    sTIM_CntInit.TIMER_Period = 49999; 
+ 80017f4:	f24c 334f 	movw	r3, #49999	; 0xc34f
+ 80017f8:	808b      	strh	r3, [r1, #4]
+    //Режим счета основного счетчика, фиксированное направление 
+    // MDR_TIMERx->CNTRL [7..6] биты(CNT_MODE)
+    sTIM_CntInit.TIMER_CounterMode = TIMER_CntMode_ClkFixedDir; 
+ 80017fa:	2400      	movs	r4, #0
+ 80017fc:	80cc      	strh	r4, [r1, #6]
+    //Направление счета основного счетчика: // MDR_TIMERx->CNTRL 3 бит
+    sTIM_CntInit.TIMER_CounterDirection = TIMER_CntDir_Up; 
+ 80017fe:	810c      	strh	r4, [r1, #8]
+    //Сигналом для изменения CNT, Биты выбора источника событий:
+    /// MDR_TIMERx->CNTRL 11..8 биты(EVENT_SEL)
+    sTIM_CntInit.TIMER_EventSource = TIMER_EvSrc_TIM_CLK;
+ 8001800:	814c      	strh	r4, [r1, #10]
+    //Частота семплирования данных FDTS:
+    /// MDR_TIMERx->CNTRL 5..4 биты(FDTS)
+    sTIM_CntInit.TIMER_FilterSampling = TIMER_FDTS_TIMER_CLK_div_1; 
+ 8001802:	818c      	strh	r4, [r1, #12]
+    //Разрешение обновления ARR при завершении счета CNT
+    /// MDR_TIMERx->CNTRL 1 бит (ARRB_EN)
+    sTIM_CntInit.TIMER_ARR_UpdateMode = TIMER_ARR_Update_Immediately; 
+ 8001804:	81cc      	strh	r4, [r1, #14]
+
+    //Цифровой фильтр на входе ETR.
+    // MDR_BRKETR_CNTRL 1 бит (ETR FILTER[3:0])
+    sTIM_CntInit.TIMER_ETR_FilterConf = TIMER_Filter_1FF_at_TIMER_CLK;
+ 8001806:	820c      	strh	r4, [r1, #16]
+    //Асинхронный предделитель внешней частоты:    
+    // MDR_BRKETR_CNTRL 1 бит (ETRPSC[1:0])
+    sTIM_CntInit.TIMER_ETR_Prescaler = TIMER_ETR_Prescaler_None; 
+ 8001808:	824c      	strh	r4, [r1, #18]
+    //Инверсия входа ETR:
+    // MDR_BRKETR_CNTRL 1 бит (ETR INV)
+    sTIM_CntInit.TIMER_ETR_Polarity = TIMER_ETRPolarity_NonInverted;
+ 800180a:	828c      	strh	r4, [r1, #20]
+    //Инверсия входа BRK:
+    // MDR_BRKETR_CNTRL 0 бит (BRK INV)
+    sTIM_CntInit.TIMER_BRK_Polarity = TIMER_BRKPolarity_NonInverted; 
+ 800180c:	82cc      	strh	r4, [r1, #22]
+    TIMER_CntInit(MDR_TIMER3, &sTIM_CntInit);
+ 800180e:	4628      	mov	r0, r5
+ 8001810:	f7fe fdd2 	bl	80003b8 <TIMER_CntInit>
+   
+    TIMER_ITConfig(MDR_TIMER3, TIMER_STATUS_CNT_ZERO, DISABLE); 
+ 8001814:	4622      	mov	r2, r4
+ 8001816:	2101      	movs	r1, #1
+ 8001818:	4628      	mov	r0, r5
+ 800181a:	f7fe fdf5 	bl	8000408 <TIMER_ITConfig>
+
+    TIMER_Cmd(MDR_TIMER3, ENABLE);
+ 800181e:	2101      	movs	r1, #1
+ 8001820:	4628      	mov	r0, r5
+ 8001822:	f7fe fde5 	bl	80003f0 <TIMER_Cmd>
+    
+}
+ 8001826:	bd38      	pop	{r3, r4, r5, pc}
+ 8001828:	40080000 	.word	0x40080000
+ 800182c:	20000480 	.word	0x20000480
+
+08001830 <Reset_Handler>:
+ *    __data_start__: VMA of start of the section to copy to
+ *    __data_end__: VMA of end of the section to copy to
+ *
+ *  All addresses must be aligned to 4 bytes boundary.
+ */
+	ldr	r1, =__etext
+ 8001830:	4909      	ldr	r1, [pc, #36]	; (8001858 <Reset_Handler+0x28>)
+	ldr	r2, =__data_start__
+ 8001832:	4a0a      	ldr	r2, [pc, #40]	; (800185c <Reset_Handler+0x2c>)
+	ldr	r3, =__data_end__
+ 8001834:	4b0a      	ldr	r3, [pc, #40]	; (8001860 <Reset_Handler+0x30>)
+
+.L_loop1:
+	cmp	r2, r3
+ 8001836:	429a      	cmp	r2, r3
+	ittt	lt
+ 8001838:	bfbe      	ittt	lt
+	ldrlt	r0, [r1], #4
+ 800183a:	f851 0b04 	ldrlt.w	r0, [r1], #4
+	strlt	r0, [r2], #4
+ 800183e:	f842 0b04 	strlt.w	r0, [r2], #4
+	blt	.L_loop1
+ 8001842:	e7f8      	blt.n	8001836 <Reset_Handler+0x6>
+ *    __bss_start__: start of the BSS section.
+ *    __bss_end__: end of the BSS section.
+ *
+ *  Both addresses must be aligned to 4 bytes boundary.
+ */
+	ldr	r1, =__bss_start__
+ 8001844:	4907      	ldr	r1, [pc, #28]	; (8001864 <Reset_Handler+0x34>)
+	ldr	r2, =__bss_end__
+ 8001846:	4a08      	ldr	r2, [pc, #32]	; (8001868 <Reset_Handler+0x38>)
+
+	movs	r0, #0
+ 8001848:	2000      	movs	r0, #0
+.L_loop3:
+	cmp	r1, r2
+ 800184a:	4291      	cmp	r1, r2
+	itt	lt
+ 800184c:	bfbc      	itt	lt
+	strlt	r0, [r1], #4
+ 800184e:	f841 0b04 	strlt.w	r0, [r1], #4
+	blt	.L_loop3
+ 8001852:	e7fa      	blt.n	800184a <Reset_Handler+0x1a>
+#endif
+
+#ifndef __START
+#define __START _start
+#endif
+	bl	__START
+ 8001854:	f7ff fe34 	bl	80014c0 <main>
+	ldr	r1, =__etext
+ 8001858:	0801ff04 	.word	0x0801ff04
+	ldr	r2, =__data_start__
+ 800185c:	20000000 	.word	0x20000000
+	ldr	r3, =__data_end__
+ 8001860:	200000c8 	.word	0x200000c8
+	ldr	r1, =__bss_start__
+ 8001864:	200000c8 	.word	0x200000c8
+	ldr	r2, =__bss_end__
+ 8001868:	20000498 	.word	0x20000498
+
+0800186c <Default_Handler>:
+	.align	1
+	.thumb_func
+	.weak	Default_Handler
+	.type	Default_Handler, %function
+Default_Handler:
+	b	.
+ 800186c:	e7fe      	b.n	800186c <Default_Handler>
+ 800186e:	bf00      	nop
+
+08001870 <memcpy>:
+ 8001870:	440a      	add	r2, r1
+ 8001872:	4291      	cmp	r1, r2
+ 8001874:	f100 33ff 	add.w	r3, r0, #4294967295	; 0xffffffff
+ 8001878:	d100      	bne.n	800187c <memcpy+0xc>
+ 800187a:	4770      	bx	lr
+ 800187c:	b510      	push	{r4, lr}
+ 800187e:	f811 4b01 	ldrb.w	r4, [r1], #1
+ 8001882:	4291      	cmp	r1, r2
+ 8001884:	f803 4f01 	strb.w	r4, [r3, #1]!
+ 8001888:	d1f9      	bne.n	800187e <memcpy+0xe>
+ 800188a:	bd10      	pop	{r4, pc}
+
+0800188c <prod_descriptor>:
+ 800188c:	0312 0055 0053 0042 0074 006f 0043 0041     ..U.S.B.t.o.C.A.
+ 800189c:	004e 0000                                   N...
+
+080018a0 <manuf_descriptor>:
+ 80018a0:	0318 0053 0070 0065 007a 0074 0065 0068     ..S.p.e.z.t.e.h.
+ 80018b0:	006e 0069 006b 0061                         n.i.k.a.
+
+080018b8 <langid_descriptor>:
+ 80018b8:	0304 0409                                   ....
+
+080018bc <hex_table>:
+ 80018bc:	3130 3332 3534 3736 3938 4241 4443 4645     0123456789ABCDEF
+	...
